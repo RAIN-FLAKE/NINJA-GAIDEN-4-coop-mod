@@ -1,0 +1,22 @@
+{
+  "spec": "ng4mm-mod/1",
+  "id": "ng4-readonly-diag-a11",
+  "name": "NG4 阶段A · 只读诊断 A1.1（核心 AOB 门）",
+  "version": "1.0.1",
+  "author": "NG4 Co-op project",
+  "kind": "ng4-steam-coop",
+  "description": "A1.1：继续观察 PlayerManager::update、实体登记核心和 Pl0000 工厂；只要求实际要 Hook 的 3 条主 AOB + 2 条解析辅助 AOB 唯一命中，其余 11 条仍逐条记录并对缺失处 dump 字节（用于定位被其它 Mod 改写的入口）。不生成 NPC、不改对象、不联网。",
+  "tags": ["诊断", "只读", "阶段A", "A1.1"],
+  "sortOrder": 62,
+  "gameBuild": "22187166",
+  "dependencies": [],
+  "modules": [
+    {
+      "id": "winmm-readonly-diag-a11",
+      "type": "native-proxy",
+      "description": "独立 WINMM 只读诊断代理 A1.1：仅转发系统 WINMM 导出，运行一个诊断 worker 线程。",
+      "targetPath": "WINMM.dll",
+      "sourcePath": "modules/winmm-readonly-diag-a11/payload/WINMM.dll"
+    }
+  ]
+}

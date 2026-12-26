@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Ng4ModManager.App/Ng4ModManager.App.csproj" />
+    <Project Path="src/Ng4ModManager.Core/Ng4ModManager.Core.csproj" />
+    <Project Path="src/Ng4ModManager.UI/Ng4ModManager.UI.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Ng4ModManager.SelfTest/Ng4ModManager.SelfTest.csproj" />
+    <Project Path="tests/Ng4ModManager.UiSnapshot/Ng4ModManager.UiSnapshot.csproj" />
+  </Folder>
+</Solution>

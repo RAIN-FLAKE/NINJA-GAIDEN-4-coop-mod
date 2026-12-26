@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <RootNamespace>Ng4ModManager.Core</RootNamespace>
+    <AssemblyName>Ng4ModManager.Core</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Resources\collision_target_blob.bin" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,29 @@
+{
+  "spec": "ng4mm-mod/1",
+  "id": "ng4-p2-probe-x11",
+  "name": "NG4 P2 Probe X11（X10 但不清 0x60）",
+  "version": "0.22.0",
+  "author": "NG4 Co-op project",
+  "kind": "ng4-steam-coop",
+  "description": "X11：基于 X10（完全独立输入: flags + vec1清0），仅去掉 [0x60] 上一帧copy的清零 → 验菜单锁是否由0x60引起。仍保持移动/攻击/跳/武器独立。",
+  "tags": [
+    "功能实验",
+    "阶段C",
+    "P2探针",
+    "X11",
+    "0x60对照",
+    "基于X10"
+  ],
+  "sortOrder": 100,
+  "gameBuild": "22187166",
+  "dependencies": [],
+  "modules": [
+    {
+      "id": "winmm-p2-probe-x11",
+      "type": "native-proxy",
+      "description": "X11：只清[0x48]不清[0x60]",
+      "targetPath": "WINMM.dll",
+      "sourcePath": "modules/winmm-p2-probe-x11/payload/WINMM.dll"
+    }
+  ]
+}

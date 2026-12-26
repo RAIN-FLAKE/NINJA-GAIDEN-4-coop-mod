@@ -1,0 +1,29 @@
+[2026-12-24 17:22:50.362] [DEVHOST] LOG_OPEN path=J:\content\DSHWorkFlow\忍龙4MOD管理器\多人联机项目\artifacts\ui-prototype\data\ng4coop-dev.log
+[2026-12-24 17:22:50.363] [DEVHOST] INFO devhost.start
+[2026-12-24 17:22:50.375] [DEVHOST] INFO devhost.snapshots failed
+[2026-12-24 17:23:20.232] [DEVHOST] LOG_OPEN path=J:\content\DSHWorkFlow\忍龙4MOD管理器\多人联机项目\artifacts\ui-prototype\data\ng4coop-dev.log
+[2026-12-24 17:23:20.233] [DEVHOST] INFO devhost.start
+[2026-12-24 17:23:20.246] [DEVHOST] ERROR snapshot.overlay_create_failed error=1400
+[2026-12-24 17:23:20.247] [DEVHOST] INFO devhost.snapshots failed
+[2026-12-24 17:23:36.063] [DEVHOST] LOG_OPEN path=J:\content\DSHWorkFlow\忍龙4MOD管理器\多人联机项目\artifacts\ui-prototype\data\ng4coop-dev.log
+[2026-12-24 17:23:36.063] [DEVHOST] INFO devhost.start
+[2026-12-24 17:23:36.337] [DEVHOST] INFO snapshot.write path=J:\content\DSHWorkFlow\忍龙4MOD管理器\多人联机项目\artifacts\ui-prototype\01-home.bmp ok=1
+[2026-12-24 17:23:36.427] [DEVHOST] INFO snapshot.write path=J:\content\DSHWorkFlow\忍龙4MOD管理器\多人联机项目\artifacts\ui-prototype\02-waiting-room-ready.bmp ok=1
+[2026-12-24 17:23:36.509] [DEVHOST] INFO snapshot.write path=J:\content\DSHWorkFlow\忍龙4MOD管理器\多人联机项目\artifacts\ui-prototype\03-story-save-select.bmp ok=1
+[2026-12-24 17:23:36.552] [DEVHOST] INFO snapshot.write path=J:\content\DSHWorkFlow\忍龙4MOD管理器\多人联机项目\artifacts\ui-prototype\04-challenge-character-preset.bmp ok=1
+[2026-12-24 17:23:36.593] [DEVHOST] INFO snapshot.write path=J:\content\DSHWorkFlow\忍龙4MOD管理器\多人联机项目\artifacts\ui-prototype\05-sortie-waiting-confirm.bmp ok=1
+[2026-12-24 17:23:36.632] [DEVHOST] INFO snapshot.write path=J:\content\DSHWorkFlow\忍龙4MOD管理器\多人联机项目\artifacts\ui-prototype\06-cutscene-host-controls.bmp ok=1
+[2026-12-24 17:23:36.697] [DEVHOST] INFO snapshot.write path=J:\content\DSHWorkFlow\忍龙4MOD管理器\多人联机项目\artifacts\ui-prototype\07-world-gate-waiting.bmp ok=1
+[2026-12-24 17:23:36.729] [DEVHOST] INFO snapshot.write path=J:\content\DSHWorkFlow\忍龙4MOD管理器\多人联机项目\artifacts\ui-prototype\08-in-game.bmp ok=1
+[2026-12-24 17:23:36.730] [DEVHOST] INFO devhost.snapshots ok
+[2026-12-24 17:34:28.239] [DEVHOST] LOG_OPEN path=J:\content\DSHWorkFlow\忍龙4MOD管理器\多人联机项目\artifacts\ui-prototype\data\ng4coop-dev.log
+[2026-12-24 17:34:28.239] [DEVHOST] INFO devhost.start
+[2026-12-24 17:34:28.272] [DEVHOST] INFO snapshot.write path=J:\content\DSHWorkFlow\忍龙4MOD管理器\多人联机项目\artifacts\ui-prototype\01-home.bmp ok=1
+[2026-12-24 17:34:28.283] [DEVHOST] INFO snapshot.write path=J:\content\DSHWorkFlow\忍龙4MOD管理器\多人联机项目\artifacts\ui-prototype\02-waiting-room-ready.bmp ok=1
+[2026-12-24 17:34:28.296] [DEVHOST] INFO snapshot.write path=J:\content\DSHWorkFlow\忍龙4MOD管理器\多人联机项目\artifacts\ui-prototype\03-story-save-select.bmp ok=1
+[2026-12-24 17:34:28.308] [DEVHOST] INFO snapshot.write path=J:\content\DSHWorkFlow\忍龙4MOD管理器\多人联机项目\artifacts\ui-prototype\04-challenge-character-preset.bmp ok=1
+[2026-12-24 17:34:28.319] [DEVHOST] INFO snapshot.write path=J:\content\DSHWorkFlow\忍龙4MOD管理器\多人联机项目\artifacts\ui-prototype\05-sortie-waiting-confirm.bmp ok=1
+[2026-12-24 17:34:28.330] [DEVHOST] INFO snapshot.write path=J:\content\DSHWorkFlow\忍龙4MOD管理器\多人联机项目\artifacts\ui-prototype\06-cutscene-host-controls.bmp ok=1
+[2026-12-24 17:34:28.341] [DEVHOST] INFO snapshot.write path=J:\content\DSHWorkFlow\忍龙4MOD管理器\多人联机项目\artifacts\ui-prototype\07-world-gate-waiting.bmp ok=1
+[2026-12-24 17:34:28.351] [DEVHOST] INFO snapshot.write path=J:\content\DSHWorkFlow\忍龙4MOD管理器\多人联机项目\artifacts\ui-prototype\08-in-game.bmp ok=1
+[2026-12-24 17:34:28.354] [DEVHOST] INFO devhost.snapshots ok

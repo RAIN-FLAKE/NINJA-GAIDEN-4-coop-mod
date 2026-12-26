@@ -1,0 +1,6 @@
+STAGE steam_init ok self=2034487459840
+STAGE lobby_created id=109775244274572477 type=friends
+STAGE listening port=42424
+STAGE invite_overlay_requested; send a Steam friend invite or join lobby 109775244274572477
+HANDSHAKE_TIMEOUT role=host lobby=109775244274572477 connected=0
+RESULT FAIL

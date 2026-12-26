@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <RootNamespace>Ng4ModManager.UI</RootNamespace>
+    <AssemblyName>Ng4ModManager.UI</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Ng4ModManager.Core\Ng4ModManager.Core.csproj" />
+  </ItemGroup>
+</Project>

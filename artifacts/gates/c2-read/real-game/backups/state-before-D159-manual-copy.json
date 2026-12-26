@@ -1,0 +1,1723 @@
+{
+  "schemaVersion": 1,
+  "gameRoot": "J:\\SteamLibrary\\steamapps\\common\\NINJAGAIDEN4",
+  "gameBuildId": "22187166",
+  "gameExecutableSha256": "3e3ecfe254c33aac2d906126f3b7a0ee9ac92e01ec414f6b7f77ec2f79e8c83a",
+  "catalog": [
+    {
+      "id": "replace-yakumo",
+      "name": "绫音替换八云",
+      "author": "Haluuu",
+      "version": "1.0",
+      "kind": "replace-yakumo",
+      "sha256": "142cd9c357f41d83a652bec9f435719276e0c9c8003b3fbc7dd0d68931206fe2",
+      "archiveSizeBytes": 520268269,
+      "unpackedSizeBytes": 525610774,
+      "fileCount": 5,
+      "originalFileName": "NG4AyaneReplaceYakumo 123 1.0 2026-10-25T19-58Z zGRBTpixV.zip",
+      "sourcePath": "J:\\content\\DSHWorkFlow\\忍龙4MOD管理器\\Mod文件\\NG4AyaneReplaceYakumo 123 1.0 2026-10-25T19-58Z zGRBTpixV.zip",
+      "libraryRelPath": ".ng4mm/library/packages/142cd9c357f41d83a652bec9f435719276e0c9c8003b3fbc7dd0d68931206fe2.zip",
+      "description": "用绫音替换八云的外观、动作与过场模型。管理器会把补丁对写入连续空闲的补丁槽，并额外生成小型碰撞覆盖包；不会运行包内批处理，也不会改写 24.5GB 的 @image0.dat。",
+      "tags": [
+        "八云外观替换",
+        "补丁包",
+        "碰撞覆盖"
+      ],
+      "sortOrder": 10,
+      "importedUtc": "2026-12-24T04:19:04.6235569+00:00"
+    },
+    {
+      "id": "ayane-voice",
+      "name": "绫音语音包（八云日语）",
+      "author": "Haluuu",
+      "version": "1.0",
+      "kind": "voice",
+      "sha256": "da2d556669db3f78739ebbed252ea8348c575ffccd7be0f599b848027186ebf7",
+      "archiveSizeBytes": 683252,
+      "unpackedSizeBytes": 715165,
+      "fileCount": 1,
+      "originalFileName": "AyaneVoiceline 123 1.0 2026-10-25T20-00Z cUej1kDob.zip",
+      "sourcePath": "J:\\content\\DSHWorkFlow\\忍龙4MOD管理器\\Mod文件\\AyaneVoiceline 123 1.0 2026-10-25T20-00Z cUej1kDob.zip",
+      "libraryRelPath": ".ng4mm/library/packages/da2d556669db3f78739ebbed252ea8348c575ffccd7be0f599b848027186ebf7.zip",
+      "description": "把八云的日语语音银行替换成绫音语音。与 Playable Ayane 同时启用时，两者指向同一个八云日语语音目标，只写入其中一份；可在右侧“八云日语语音来源”中选择当前来源。",
+      "tags": [
+        "语音",
+        "仅日语"
+      ],
+      "sortOrder": 20,
+      "importedUtc": "2026-12-24T04:19:03.8968613+00:00"
+    },
+    {
+      "id": "playable-ayane",
+      "name": "Playable Ayane Overhaul",
+      "author": "PerfectDark023",
+      "version": "2.3.2",
+      "kind": "playable-overhaul",
+      "sha256": "79105a5b73caaf90e7974dbd981ebd06540b34ab823d0ee43c14ffbfa29c1bc4",
+      "archiveSizeBytes": 1495159564,
+      "unpackedSizeBytes": 2846914161,
+      "fileCount": 104,
+      "originalFileName": "Playable Ayane Overhaul V2.3.2 Manual install 79 2.3.2 2026-12-15T01-55Z h5XGJsuzH.zip",
+      "sourcePath": "J:\\content\\DSHWorkFlow\\忍龙4MOD管理器\\Mod文件\\Playable Ayane Overhaul V2.3.2 Manual install 79 2.3.2 2026-12-15T01-55Z h5XGJsuzH.zip",
+      "libraryRelPath": ".ng4mm/library/packages/79105a5b73caaf90e7974dbd981ebd06540b34ab823d0ee43c14ffbfa29c1bc4.zip",
+      "description": "把绫音作为独立可玩角色加入游戏：独立槽位、Rouge Ninja、Boss、剧情过场、角色档案、音效与 DINPUT8 加载器。要求 Steam 游戏构建 22187166。它与“替换八云”互补，可同时启用。",
+      "tags": [
+        "独立角色槽位",
+        "完整内容",
+        "DINPUT8 加载器"
+      ],
+      "sortOrder": 30,
+      "importedUtc": "2026-12-24T04:19:06.6842267+00:00"
+    },
+    {
+      "id": "seori-mode-unlocker",
+      "name": "Seori · 多模式解锁器",
+      "author": "Ng4ModManager 本地原型",
+      "version": "0.1.0",
+      "kind": "seori-mode-unlocker",
+      "sha256": "83b67a89f7789f0f5f9f4d09c1bb8792f8e01a6df78c06939c9b1abaf1d0ff68",
+      "archiveSizeBytes": 2002182,
+      "unpackedSizeBytes": 6123612,
+      "fileCount": 4,
+      "originalFileName": "Seori Mode Unlocker 0.1.0 proto.zip",
+      "sourcePath": "J:\\content\\DSHWorkFlow\\忍龙4MOD管理器\\mods\\seori-mode-unlocker\\dist\\Seori Mode Unlocker 0.1.0 proto.zip",
+      "libraryRelPath": ".ng4mm/library/packages/83b67a89f7789f0f5f9f4d09c1bb8792f8e01a6df78c06939c9b1abaf1d0ff68.zip",
+      "description": "依赖 Playable Ayane 2.3.2：给 DINPUT8.dll 打补丁，放开 Seori 选人门槛、修复普通训练场确认，并把启动完整性校验里的 seori_slot.dat 预期哈希同步为修补后的值；同时把 Seori 的 14 个待机键从 PL2200 NPC 待机改指向 Ayane 的逐武器待机动作。",
+      "tags": [
+        "解锁器",
+        "Seori",
+        "原型",
+        "依赖 Playable Ayane 2.3.2"
+      ],
+      "sortOrder": 45,
+      "importedUtc": "2026-12-24T07:02:37.4966277+00:00",
+      "manifest": {
+        "spec": "ng4mm-mod/1",
+        "id": "seori-mode-unlocker",
+        "name": "Seori · 多模式解锁器",
+        "version": "0.1.0",
+        "author": "Ng4ModManager 本地原型",
+        "kind": "seori-mode-unlocker",
+        "description": "依赖 Playable Ayane 2.3.2：给 DINPUT8.dll 打补丁，放开 Seori 选人门槛、修复普通训练场确认，并把启动完整性校验里的 seori_slot.dat 预期哈希同步为修补后的值；同时把 Seori 的 14 个待机键从 PL2200 NPC 待机改指向 Ayane 的逐武器待机动作。",
+        "tags": [
+          "解锁器",
+          "Seori",
+          "原型",
+          "依赖 Playable Ayane 2.3.2"
+        ],
+        "sortOrder": 45,
+        "gameBuild": "22187166",
+        "dependencies": [
+          {
+            "modId": "playable-ayane",
+            "version": "2.3.2",
+            "reason": "Seori 的模型、动作、面部、物理与可玩槽位都由 Playable Ayane 2.3.2 提供；解锁器只修补它自带的 DINPUT8.dll。"
+          }
+        ],
+        "modules": [
+          {
+            "id": "dinput8-seori-unlock",
+            "type": "supersede-file",
+            "description": "用绕过 Seori 角色选择门槛的定版 DINPUT8.dll 取代 Playable Ayane 2.3.2 的同名文件；不单独安装给其它版本。",
+            "indexPath": "",
+            "dataPath": "",
+            "targetPath": "DINPUT8.dll",
+            "sourcePath": "modules/dinput8-seori-unlock/payload/DINPUT8.dll",
+            "baseModId": "playable-ayane",
+            "baseSha256": "d502495c923f3357382de36624f94f12f00fd0b1fcf2d9bc485ac460c7dcc78b",
+            "resultSha256": "",
+            "resultSize": 0
+          },
+          {
+            "id": "seori-idle-motionmap",
+            "type": "delta-supersede-file",
+            "description": "对 Playable Ayane 的 Assets/seori_slot.dat 做 14 条 16 字节差分：Seori MotionList 7099056e… 的 14 个待机键从 c57c…（PL2200 NPC idle）改为 Ayane 378f… MotionList 的逐武器待机动作。",
+            "indexPath": "",
+            "dataPath": "",
+            "targetPath": "Assets/seori_slot.dat",
+            "sourcePath": "modules/seori-idle-motionmap/payload/seori-idle-motions.patch.json",
+            "baseModId": "playable-ayane",
+            "baseSha256": "e7b16c7f2872217df76f335b27feae77211bca6d9a9fb64057aa5ab23b4789e3",
+            "resultSha256": "9cf648ef08f29a6f4b4dd86f96d1ab87f88fff035a822b4dc287dd4d3607b46b",
+            "resultSize": 278145631
+          }
+        ]
+      }
+    },
+    {
+      "id": "ng4-steam-coop",
+      "name": "NG4 Co-op · 基础验证 0.1",
+      "author": "NG4 Co-op project",
+      "version": "0.1.0",
+      "kind": "ng4-steam-coop",
+      "sha256": "d159b632527a5478cbbdd1d020467b42b940d8549777142c622829b6a8b74760",
+      "archiveSizeBytes": 401915,
+      "unpackedSizeBytes": 1047419,
+      "fileCount": 2,
+      "originalFileName": "Ng4Coop-0.1.0-ABC.zip",
+      "sourcePath": "J:\\content\\DSHWorkFlow\\忍龙4MOD管理器\\多人联机项目\\dist\\Ng4Coop-0.1.0-ABC.zip",
+      "libraryRelPath": ".ng4mm/library/packages/d159b632527a5478cbbdd1d020467b42b940d8549777142c622829b6a8b74760.zip",
+      "description": "B2 真实 Steam 好友房入口：独立 WINMM 代理 + Insert 面板，支持创建/加入好友房、成员/准备与面板流程同步。原版菜单 Hook/锁定（C2）、存档隔离与战斗同步尚未接入。",
+      "tags": [
+        "联机",
+        "基础验证",
+        "Insert 面板"
+      ],
+      "sortOrder": 60,
+      "importedUtc": "2026-12-24T11:32:36.5446944+00:00",
+      "manifest": {
+        "spec": "ng4mm-mod/1",
+        "id": "ng4-steam-coop",
+        "name": "NG4 Co-op · 基础验证 0.1",
+        "version": "0.1.0",
+        "author": "NG4 Co-op project",
+        "kind": "ng4-steam-coop",
+        "description": "B2 真实 Steam 好友房入口：独立 WINMM 代理 + Insert 面板，支持创建/加入好友房、成员/准备与面板流程同步。原版菜单 Hook/锁定（C2）、存档隔离与战斗同步尚未接入。",
+        "tags": [
+          "联机",
+          "基础验证",
+          "Insert 面板"
+        ],
+        "sortOrder": 60,
+        "gameBuild": "22187166",
+        "dependencies": [],
+        "modules": [
+          {
+            "id": "winmm-coop-proxy",
+            "type": "native-proxy",
+            "description": "独立受管 WINMM 入口：转发 WINMM 导出，加载进程内 Insert 面板与 Steam 房间后端；不接管 DINPUT8 或 dxgi。",
+            "indexPath": "",
+            "dataPath": "",
+            "targetPath": "WINMM.dll",
+            "sourcePath": "modules/winmm-coop-proxy/payload/WINMM.dll",
+            "baseModId": "",
+            "baseSha256": "",
+            "resultSha256": "",
+            "resultSize": 0
+          }
+        ]
+      }
+    }
+  ],
+  "desired": {
+    "enabledModIds": [
+      "replace-yakumo",
+      "playable-ayane",
+      "seori-mode-unlocker",
+      "ng4-steam-coop"
+    ],
+    "voiceSourceChoice": "auto"
+  },
+  "applied": {
+    "enabledModIds": [
+      "replace-yakumo",
+      "playable-ayane",
+      "seori-mode-unlocker",
+      "ng4-steam-coop"
+    ],
+    "effectiveVoiceProvider": "playable-builtin",
+    "voiceSourceChoice": "auto",
+    "files": [
+      {
+        "relativePath": "Assets/@patch_image2.csv",
+        "ownerModId": "replace-yakumo",
+        "ownerName": "绫音替换八云",
+        "role": "replace-yakumo.patch-index",
+        "sourceKey": "zip:.ng4mm/library/packages/142cd9c357f41d83a652bec9f435719276e0c9c8003b3fbc7dd0d68931206fe2.zip:@patch_image2.csv",
+        "contentSha256": "e4e02be7c38a2c0bbc1db88697510e3abfdc65f3495041ebaf978c75e7c25901",
+        "size": 605088,
+        "originalExisted": false
+      },
+      {
+        "relativePath": "Assets/@patch_image2.dat",
+        "ownerModId": "replace-yakumo",
+        "ownerName": "绫音替换八云",
+        "role": "replace-yakumo.patch-payload",
+        "sourceKey": "zip:.ng4mm/library/packages/142cd9c357f41d83a652bec9f435719276e0c9c8003b3fbc7dd0d68931206fe2.zip:@patch_image2.dat",
+        "contentSha256": "e851de8358cb1b82b8d5d096f8ca8555b4e172d503b2e274a96da2fe60159c9a",
+        "size": 524957128,
+        "originalExisted": false
+      },
+      {
+        "relativePath": "Assets/@patch_image3.csv",
+        "ownerModId": "replace-yakumo",
+        "ownerName": "绫音替换八云",
+        "role": "replace-yakumo.collision-index",
+        "sourceKey": "generated:collision-csv",
+        "contentSha256": "35fa0ab895f04c992c155e54262e7959de4d2473c4fb25261488e5c36ba48732",
+        "size": 138,
+        "originalExisted": false
+      },
+      {
+        "relativePath": "Assets/@patch_image3.dat",
+        "ownerModId": "replace-yakumo",
+        "ownerName": "绫音替换八云",
+        "role": "replace-yakumo.collision-payload",
+        "sourceKey": "generated:collision-dat",
+        "contentSha256": "8474bc004b96ea8c9173c9a081f8916556ae2a8d70f5eb2a4fb09d8fde96162d",
+        "size": 5616,
+        "originalExisted": false
+      },
+      {
+        "relativePath": "Assets/AssetDatabase.dat",
+        "ownerModId": "playable-ayane",
+        "ownerName": "Playable Ayane Overhaul",
+        "role": "playable-overhaul.payload",
+        "sourceKey": "zip:.ng4mm/library/packages/79105a5b73caaf90e7974dbd981ebd06540b34ab823d0ee43c14ffbfa29c1bc4.zip:Assets/AssetDatabase.dat",
+        "contentSha256": "e9b516dc175aae4e5b1dba51746ab134a1b82e214c633a40e1022aeb53d61f15",
+        "size": 140501420,
+        "originalExisted": true,
+        "originalSha256": "f5651466aa4be2bd2a098c11d7811b5757839a213c15376b80be53257471dffa",
+        "snapshotRel": ".ng4mm/snapshots/f5651466aa4be2bd2a098c11d7811b5757839a213c15376b80be53257471dffa.bin"
+      },
+      {
+        "relativePath": "Assets/ayane_slot.csv",
+        "ownerModId": "playable-ayane",
+        "ownerName": "Playable Ayane Overhaul",
+        "role": "playable-overhaul.payload",
+        "sourceKey": "zip:.ng4mm/library/packages/79105a5b73caaf90e7974dbd981ebd06540b34ab823d0ee43c14ffbfa29c1bc4.zip:Assets/ayane_slot.csv",
+        "contentSha256": "dd976ffa9c17f709aa7ead0458edb1973db3d5694b86e24329ff602a68c05999",
+        "size": 979987,
+        "originalExisted": false
+      },
+      {
+        "relativePath": "Assets/ayane_slot.dat",
+        "ownerModId": "playable-ayane",
+        "ownerName": "Playable Ayane Overhaul",
+        "role": "playable-overhaul.payload",
+        "sourceKey": "zip:.ng4mm/library/packages/79105a5b73caaf90e7974dbd981ebd06540b34ab823d0ee43c14ffbfa29c1bc4.zip:Assets/ayane_slot.dat",
+        "contentSha256": "7f7959ef2cd849ff139af676267f9b3e141800d45bcfce684900263cc00e5406",
+        "size": 1862161285,
+        "originalExisted": false
+      },
+      {
+        "relativePath": "Assets/Movies/49989ea7-482b82d8-18a6f38d-bdc2eeea.msd",
+        "ownerModId": "playable-ayane",
+        "ownerName": "Playable Ayane Overhaul",
+        "role": "playable-overhaul.payload",
+        "sourceKey": "zip:.ng4mm/library/packages/79105a5b73caaf90e7974dbd981ebd06540b34ab823d0ee43c14ffbfa29c1bc4.zip:Assets/Movies/49989ea7-482b82d8-18a6f38d-bdc2eeea.msd",
+        "contentSha256": "c5ebf34a4859f1588bf59efe3c16d50120c6ff7cd78f7f0fe0db175d2982c453",
+        "size": 67117095,
+        "originalExisted": false
+      },
+      {
+        "relativePath": "Assets/Movies/8222b57a-0ea0cf32-a44629e3-b9b51f1a.msd",
+        "ownerModId": "playable-ayane",
+        "ownerName": "Playable Ayane Overhaul",
+        "role": "playable-overhaul.payload",
+        "sourceKey": "zip:.ng4mm/library/packages/79105a5b73caaf90e7974dbd981ebd06540b34ab823d0ee43c14ffbfa29c1bc4.zip:Assets/Movies/8222b57a-0ea0cf32-a44629e3-b9b51f1a.msd",
+        "contentSha256": "ca2e16f49a4fd07b36a3d905bc1d8f60968341c907dc3850ff794cec6894806e",
+        "size": 69244969,
+        "originalExisted": false
+      },
+      {
+        "relativePath": "Assets/Movies/902e8a4c-d13d67df-af168b60-9524f61b.msd",
+        "ownerModId": "playable-ayane",
+        "ownerName": "Playable Ayane Overhaul",
+        "role": "playable-overhaul.payload",
+        "sourceKey": "zip:.ng4mm/library/packages/79105a5b73caaf90e7974dbd981ebd06540b34ab823d0ee43c14ffbfa29c1bc4.zip:Assets/Movies/902e8a4c-d13d67df-af168b60-9524f61b.msd",
+        "contentSha256": "39eb7c73bd61e10a083f24e7649ebcd90b6123c473f2089ca69ac1bc0af5f15b",
+        "size": 66252720,
+        "originalExisted": false
+      },
+      {
+        "relativePath": "Assets/rouge_scroll.csv",
+        "ownerModId": "playable-ayane",
+        "ownerName": "Playable Ayane Overhaul",
+        "role": "playable-overhaul.payload",
+        "sourceKey": "zip:.ng4mm/library/packages/79105a5b73caaf90e7974dbd981ebd06540b34ab823d0ee43c14ffbfa29c1bc4.zip:Assets/rouge_scroll.csv",
+        "contentSha256": "dbec8fcf1b67706a615134b8b923464bcb6d939a7c85e4492c2793bfc82cd9e7",
+        "size": 573,
+        "originalExisted": false
+      },
+      {
+        "relativePath": "Assets/rouge_scroll.dat",
+        "ownerModId": "playable-ayane",
+        "ownerName": "Playable Ayane Overhaul",
+        "role": "playable-overhaul.payload",
+        "sourceKey": "zip:.ng4mm/library/packages/79105a5b73caaf90e7974dbd981ebd06540b34ab823d0ee43c14ffbfa29c1bc4.zip:Assets/rouge_scroll.dat",
+        "contentSha256": "572ed9cfad2af045a7f15690dc33c14e336e01607cb9357cf0ba9402ad3ec283",
+        "size": 18721350,
+        "originalExisted": false
+      },
+      {
+        "relativePath": "Assets/seori_slot.csv",
+        "ownerModId": "playable-ayane",
+        "ownerName": "Playable Ayane Overhaul",
+        "role": "playable-overhaul.payload",
+        "sourceKey": "zip:.ng4mm/library/packages/79105a5b73caaf90e7974dbd981ebd06540b34ab823d0ee43c14ffbfa29c1bc4.zip:Assets/seori_slot.csv",
+        "contentSha256": "519b8a1fb3743c32b24f529a3daec91fa0b82494a09309b21330b2259f5b823a",
+        "size": 343200,
+        "originalExisted": false
+      },
+      {
+        "relativePath": "Assets/seori_slot.dat",
+        "ownerModId": "seori-mode-unlocker",
+        "ownerName": "Seori · 多模式解锁器",
+        "role": "seori-idle-motionmap.patched-file",
+        "sourceKey": "zip-patch:.ng4mm/library/packages/83b67a89f7789f0f5f9f4d09c1bb8792f8e01a6df78c06939c9b1abaf1d0ff68.zip:modules/seori-idle-motionmap/payload/seori-idle-motions.patch.json|.ng4mm/library/packages/79105a5b73caaf90e7974dbd981ebd06540b34ab823d0ee43c14ffbfa29c1bc4.zip:Assets/seori_slot.dat",
+        "contentSha256": "9cf648ef08f29a6f4b4dd86f96d1ab87f88fff035a822b4dc287dd4d3607b46b",
+        "size": 278145631,
+        "originalExisted": false
+      },
+      {
+        "relativePath": "Assets/Sounds/2219585109.bnk",
+        "ownerModId": "playable-ayane",
+        "ownerName": "Playable Ayane Overhaul",
+        "role": "playable-overhaul.payload",
+        "sourceKey": "zip:.ng4mm/library/packages/79105a5b73caaf90e7974dbd981ebd06540b34ab823d0ee43c14ffbfa29c1bc4.zip:Assets/Sounds/2219585109.bnk",
+        "contentSha256": "2767f1ec0423660ab9e9ba772bf7fd7f148d01db9aa8c08c919dbe2142d1a3c6",
+        "size": 377545,
+        "originalExisted": false
+      },
+      {
+        "relativePath": "Assets/Sounds/2464884769.bnk",
+        "ownerModId": "playable-ayane",
+        "ownerName": "Playable Ayane Overhaul",
+        "role": "playable-overhaul.payload",
+        "sourceKey": "zip:.ng4mm/library/packages/79105a5b73caaf90e7974dbd981ebd06540b34ab823d0ee43c14ffbfa29c1bc4.zip:Assets/Sounds/2464884769.bnk",
+        "contentSha256": "343c977f88864f4211e702cbdfd06fc3c34d78f25573b6c934ecad4930309ba9",
+        "size": 7155800,
+        "originalExisted": true,
+        "originalSha256": "078746ee8e199027e370335c862339298cd597c558d7199f4bab8c07d07272a3",
+        "snapshotRel": ".ng4mm/snapshots/078746ee8e199027e370335c862339298cd597c558d7199f4bab8c07d07272a3.bin"
+      },
+      {
+        "relativePath": "Assets/Sounds/3434433258.bnk",
+        "ownerModId": "playable-ayane",
+        "ownerName": "Playable Ayane Overhaul",
+        "role": "playable-overhaul.payload",
+        "sourceKey": "zip:.ng4mm/library/packages/79105a5b73caaf90e7974dbd981ebd06540b34ab823d0ee43c14ffbfa29c1bc4.zip:Assets/Sounds/3434433258.bnk",
+        "contentSha256": "a9a54f6f71ecb9673d8f14ce930337ccaff48ca812bd7e4549a5f37854b49a09",
+        "size": 104176,
+        "originalExisted": false
+      },
+      {
+        "relativePath": "Assets/Sounds/3787826988.bnk",
+        "ownerModId": "playable-ayane",
+        "ownerName": "Playable Ayane Overhaul",
+        "role": "playable-overhaul.payload",
+        "sourceKey": "zip:.ng4mm/library/packages/79105a5b73caaf90e7974dbd981ebd06540b34ab823d0ee43c14ffbfa29c1bc4.zip:Assets/Sounds/3787826988.bnk",
+        "contentSha256": "50829792e2d529e43197cde28122b44ee0bc460de7d46d3369a69fb41a3f5ce2",
+        "size": 78131560,
+        "originalExisted": true,
+        "originalSha256": "50829792e2d529e43197cde28122b44ee0bc460de7d46d3369a69fb41a3f5ce2",
+        "snapshotRel": ".ng4mm/snapshots/50829792e2d529e43197cde28122b44ee0bc460de7d46d3369a69fb41a3f5ce2.bin"
+      },
+      {
+        "relativePath": "Assets/Sounds/76862079.bnk",
+        "ownerModId": "playable-ayane",
+        "ownerName": "Playable Ayane Overhaul",
+        "role": "playable-overhaul.payload",
+        "sourceKey": "zip:.ng4mm/library/packages/79105a5b73caaf90e7974dbd981ebd06540b34ab823d0ee43c14ffbfa29c1bc4.zip:Assets/Sounds/76862079.bnk",
+        "contentSha256": "6ca214f5e285fede0e18ba8ea6934e49ed098f6b55a9fdeb4209d1f7c7720bc9",
+        "size": 12749314,
+        "originalExisted": false
+      },
+      {
+        "relativePath": "Assets/Sounds/English(US)/1887787492.bnk",
+        "ownerModId": "playable-ayane",
+        "ownerName": "Playable Ayane Overhaul",
+        "role": "playable-overhaul.payload",
+        "sourceKey": "zip:.ng4mm/library/packages/79105a5b73caaf90e7974dbd981ebd06540b34ab823d0ee43c14ffbfa29c1bc4.zip:Assets/Sounds/English(US)/1887787492.bnk",
+        "contentSha256": "a598bfd5f57bb06db2c3b3427e87aeee9ad8082564a05002ee3bbbea03317e2d",
+        "size": 6014641,
+        "originalExisted": true,
+        "originalSha256": "ad89df82675893b01703b32c83a1a6863fff05963381652295d5cd4b64509214",
+        "snapshotRel": ".ng4mm/snapshots/ad89df82675893b01703b32c83a1a6863fff05963381652295d5cd4b64509214.bin"
+      },
+      {
+        "relativePath": "Assets/Sounds/English(US)/1887787493.bnk",
+        "ownerModId": "playable-ayane",
+        "ownerName": "Playable Ayane Overhaul",
+        "role": "playable-overhaul.payload",
+        "sourceKey": "zip:.ng4mm/library/packages/79105a5b73caaf90e7974dbd981ebd06540b34ab823d0ee43c14ffbfa29c1bc4.zip:Assets/Sounds/English(US)/1887787493.bnk",
+        "contentSha256": "71abf79ba4e5bfec50256f9c7805f6ce2f0c3ad6d3e1d0ec875a46348db9c5a3",
+        "size": 962343,
+        "originalExisted": true,
+        "originalSha256": "44a55bf9332dd29a7636dc22781fe5d668ec25aba5beb63ce8ee7dd0196fea45",
+        "snapshotRel": ".ng4mm/snapshots/44a55bf9332dd29a7636dc22781fe5d668ec25aba5beb63ce8ee7dd0196fea45.bin"
+      },
+      {
+        "relativePath": "Assets/Sounds/English(US)/1887787494.bnk",
+        "ownerModId": "playable-ayane",
+        "ownerName": "Playable Ayane Overhaul",
+        "role": "playable-overhaul.payload",
+        "sourceKey": "zip:.ng4mm/library/packages/79105a5b73caaf90e7974dbd981ebd06540b34ab823d0ee43c14ffbfa29c1bc4.zip:Assets/Sounds/English(US)/1887787494.bnk",
+        "contentSha256": "a0ed9ff36392a5b67a30feca8634ea005ca7eeadb76ec3aa27b0ca1d17a6774f",
+        "size": 3806951,
+        "originalExisted": true,
+        "originalSha256": "46edf845b8370a2e373c943eb3466941e41800b22439bc7b262e86770cd982b7",
+        "snapshotRel": ".ng4mm/snapshots/46edf845b8370a2e373c943eb3466941e41800b22439bc7b262e86770cd982b7.bin"
+      },
+      {
+        "relativePath": "Assets/Sounds/English(US)/1887787495.bnk",
+        "ownerModId": "playable-ayane",
+        "ownerName": "Playable Ayane Overhaul",
+        "role": "playable-overhaul.payload",
+        "sourceKey": "zip:.ng4mm/library/packages/79105a5b73caaf90e7974dbd981ebd06540b34ab823d0ee43c14ffbfa29c1bc4.zip:Assets/Sounds/English(US)/1887787495.bnk",
+        "contentSha256": "4a7b3232047efafc16aede3ab8f92933f480b4432718bd75fd9bcedef4e4bad6",
+        "size": 4484600,
+        "originalExisted": true,
+        "originalSha256": "f0dba91e7f8ded9c742cfc5b877f047afd72241f22c3c35f9c6859979de8ff9f",
+        "snapshotRel": ".ng4mm/snapshots/f0dba91e7f8ded9c742cfc5b877f047afd72241f22c3c35f9c6859979de8ff9f.bin"
+      },
+      {
+        "relativePath": "Assets/Sounds/English(US)/1887934557.bnk",
+        "ownerModId": "playable-ayane",
+        "ownerName": "Playable Ayane Overhaul",
+        "role": "playable-overhaul.payload",
+        "sourceKey": "zip:.ng4mm/library/packages/79105a5b73caaf90e7974dbd981ebd06540b34ab823d0ee43c14ffbfa29c1bc4.zip:Assets/Sounds/English(US)/1887934557.bnk",
+        "contentSha256": "1243374c43b9ce0d1bd057e8568fcc20ae219183c21459fe24e9fc71d2f3ad40",
+        "size": 4164980,
+        "originalExisted": true,
+        "originalSha256": "4bd2bb7d4a51df3e779d5ad4484a4ccf685105d389669d9e4cc187f0f20e5f3c",
+        "snapshotRel": ".ng4mm/snapshots/4bd2bb7d4a51df3e779d5ad4484a4ccf685105d389669d9e4cc187f0f20e5f3c.bin"
+      },
+      {
+        "relativePath": "Assets/Sounds/English(US)/1888228776.bnk",
+        "ownerModId": "playable-ayane",
+        "ownerName": "Playable Ayane Overhaul",
+        "role": "playable-overhaul.payload",
+        "sourceKey": "zip:.ng4mm/library/packages/79105a5b73caaf90e7974dbd981ebd06540b34ab823d0ee43c14ffbfa29c1bc4.zip:Assets/Sounds/English(US)/1888228776.bnk",
+        "contentSha256": "88c7fc2c9529b4624c4c9c46890a320bbb6b0cc30219f48306ebcd9dcf842f54",
+        "size": 3438957,
+        "originalExisted": true,
+        "originalSha256": "a38c93d2c8c9b6f1edf7db641de46280f449145f30ca413030daeaa9bb2ac0fe",
+        "snapshotRel": ".ng4mm/snapshots/a38c93d2c8c9b6f1edf7db641de46280f449145f30ca413030daeaa9bb2ac0fe.bin"
+      },
+      {
+        "relativePath": "Assets/Sounds/English(US)/1888228777.bnk",
+        "ownerModId": "playable-ayane",
+        "ownerName": "Playable Ayane Overhaul",
+        "role": "playable-overhaul.payload",
+        "sourceKey": "zip:.ng4mm/library/packages/79105a5b73caaf90e7974dbd981ebd06540b34ab823d0ee43c14ffbfa29c1bc4.zip:Assets/Sounds/English(US)/1888228777.bnk",
+        "contentSha256": "08fd423965004ae839469a5785b9972cfd0461558273c870e2e3b3ffa3633e9e",
+        "size": 2502684,
+        "originalExisted": true,
+        "originalSha256": "ed59a64f0c6bab43e2c2dfb82291676a6064bd21a3fadcc2bda8ad20c20243ba",
+        "snapshotRel": ".ng4mm/snapshots/ed59a64f0c6bab43e2c2dfb82291676a6064bd21a3fadcc2bda8ad20c20243ba.bin"
+      },
+      {
+        "relativePath": "Assets/Sounds/English(US)/1888228779.bnk",
+        "ownerModId": "playable-ayane",
+        "ownerName": "Playable Ayane Overhaul",
+        "role": "playable-overhaul.payload",
+        "sourceKey": "zip:.ng4mm/library/packages/79105a5b73caaf90e7974dbd981ebd06540b34ab823d0ee43c14ffbfa29c1bc4.zip:Assets/Sounds/English(US)/1888228779.bnk",
+        "contentSha256": "9639fa5c18a02cbce5ea94f2a8dcd09a706aa440024405bec8cfbacf75c703fb",
+        "size": 3607574,
+        "originalExisted": true,
+        "originalSha256": "847b1bba4e2540e6ab506714f2421b32930e1edd4b9b460731233a1265e955d8",
+        "snapshotRel": ".ng4mm/snapshots/847b1bba4e2540e6ab506714f2421b32930e1edd4b9b460731233a1265e955d8.bin"
+      },
+      {
+        "relativePath": "Assets/Sounds/English(US)/1888228782.bnk",
+        "ownerModId": "playable-ayane",
+        "ownerName": "Playable Ayane Overhaul",
+        "role": "playable-overhaul.payload",
+        "sourceKey": "zip:.ng4mm/library/packages/79105a5b73caaf90e7974dbd981ebd06540b34ab823d0ee43c14ffbfa29c1bc4.zip:Assets/Sounds/English(US)/1888228782.bnk",
+        "contentSha256": "236e2e665feebef2c3607e7708e1d129066b37d364d5e3221e412b00569863cb",
+        "size": 2671014,
+        "originalExisted": true,
+        "originalSha256": "ac5580dfda219f5fbadc92ea5dcdaa7625000c0a9917ea7fbd228519004fd881",
+        "snapshotRel": ".ng4mm/snapshots/ac5580dfda219f5fbadc92ea5dcdaa7625000c0a9917ea7fbd228519004fd881.bin"
+      },
+      {
+        "relativePath": "Assets/Sounds/English(US)/1888920260.bnk",
+        "ownerModId": "playable-ayane",
+        "ownerName": "Playable Ayane Overhaul",
+        "role": "playable-overhaul.payload",
+        "sourceKey": "zip:.ng4mm/library/packages/79105a5b73caaf90e7974dbd981ebd06540b34ab823d0ee43c14ffbfa29c1bc4.zip:Assets/Sounds/English(US)/1888920260.bnk",
+        "contentSha256": "bad8328e0cd3c7943d1088a61befcf4c60be59b99fc2bb17c80740b3d6631a9d",
+        "size": 2411031,
+        "originalExisted": true,
+        "originalSha256": "80140efb37bfce4500a8db0dd6842ecb2d8f8d205b3ec278bb6c4581e748fd73",
+        "snapshotRel": ".ng4mm/snapshots/80140efb37bfce4500a8db0dd6842ecb2d8f8d205b3ec278bb6c4581e748fd73.bin"
+      },
+      {
+        "relativePath": "Assets/Sounds/English(US)/1888920263.bnk",
+        "ownerModId": "playable-ayane",
+        "ownerName": "Playable Ayane Overhaul",
+        "role": "playable-overhaul.payload",
+        "sourceKey": "zip:.ng4mm/library/packages/79105a5b73caaf90e7974dbd981ebd06540b34ab823d0ee43c14ffbfa29c1bc4.zip:Assets/Sounds/English(US)/1888920263.bnk",
+        "contentSha256": "d386e818482302928cff83047a2b792c5f76c3026c17bd7508d72b60e91eab66",
+        "size": 976510,
+        "originalExisted": true,
+        "originalSha256": "846af6e6ea383604149ff5ffb290cd0051aa0ff32a6c4ed81337c318cc4b2029",
+        "snapshotRel": ".ng4mm/snapshots/846af6e6ea383604149ff5ffb290cd0051aa0ff32a6c4ed81337c318cc4b2029.bin"
+      },
+      {
+        "relativePath": "Assets/Sounds/English(US)/2690450041.bnk",
+        "ownerModId": "playable-ayane",
+        "ownerName": "Playable Ayane Overhaul",
+        "role": "playable-overhaul.payload",
+        "sourceKey": "zip:.ng4mm/library/packages/79105a5b73caaf90e7974dbd981ebd06540b34ab823d0ee43c14ffbfa29c1bc4.zip:Assets/Sounds/English(US)/2690450041.bnk",
+        "contentSha256": "0d13142699248c4077afb928a7aef328f42c55f4c5d51d01edebc536c76ce331",
+        "size": 364980,
+        "originalExisted": true,
+        "originalSha256": "48e34b1d21a101ff053e92ac60bb42d2a41cf9b9d862c64c870c9da3c02df81c",
+        "snapshotRel": ".ng4mm/snapshots/48e34b1d21a101ff053e92ac60bb42d2a41cf9b9d862c64c870c9da3c02df81c.bin"
+      },
+      {
+        "relativePath": "Assets/Sounds/English(US)/3005951782.bnk",
+        "ownerModId": "playable-ayane",
+        "ownerName": "Playable Ayane Overhaul",
+        "role": "playable-overhaul.payload",
+        "sourceKey": "zip:.ng4mm/library/packages/79105a5b73caaf90e7974dbd981ebd06540b34ab823d0ee43c14ffbfa29c1bc4.zip:Assets/Sounds/English(US)/3005951782.bnk",
+        "contentSha256": "7d5cf4202f06be0b636db2880a392f031797d8cffe5ebddc22dc92cfb5b67d5d",
+        "size": 5189431,
+        "originalExisted": true,
+        "originalSha256": "87de8799d0829dd2f740e554704da0930230a560859b25ca351f2aa528395b08",
+        "snapshotRel": ".ng4mm/snapshots/87de8799d0829dd2f740e554704da0930230a560859b25ca351f2aa528395b08.bin"
+      },
+      {
+        "relativePath": "Assets/Sounds/English(US)/3874080089.bnk",
+        "ownerModId": "playable-ayane",
+        "ownerName": "Playable Ayane Overhaul",
+        "role": "playable-overhaul.payload",
+        "sourceKey": "zip:.ng4mm/library/packages/79105a5b73caaf90e7974dbd981ebd06540b34ab823d0ee43c14ffbfa29c1bc4.zip:Assets/Sounds/English(US)/3874080089.bnk",
+        "contentSha256": "33a695232e0b505faba43925e74feea6944ef4e553aec5c06ad63e69d12c237b",
+        "size": 9589440,
+        "originalExisted": true,
+        "originalSha256": "8b81dae1c3c6a946781132caa37ccf9de1dcaaf5cf40ec11d69c9a571c000fbd",
+        "snapshotRel": ".ng4mm/snapshots/8b81dae1c3c6a946781132caa37ccf9de1dcaaf5cf40ec11d69c9a571c000fbd.bin"
+      },
+      {
+        "relativePath": "Assets/Sounds/English(US)/4126522167.bnk",
+        "ownerModId": "playable-ayane",
+        "ownerName": "Playable Ayane Overhaul",
+        "role": "playable-overhaul.payload",
+        "sourceKey": "zip:.ng4mm/library/packages/79105a5b73caaf90e7974dbd981ebd06540b34ab823d0ee43c14ffbfa29c1bc4.zip:Assets/Sounds/English(US)/4126522167.bnk",
+        "contentSha256": "197ad4d0670ce5808db231b814909f7fc57c7f169c9091c6dd164c865b6eab66",
+        "size": 534684,
+        "originalExisted": true,
+        "originalSha256": "4a47f4dd4494564f161182ac3afd3dda13b6eaf099ffcef4e553463ceef38248",
+        "snapshotRel": ".ng4mm/snapshots/4a47f4dd4494564f161182ac3afd3dda13b6eaf099ffcef4e553463ceef38248.bin"
+      },
+      {
+        "relativePath": "Assets/Sounds/English(US)/4250137336.bnk",
+        "ownerModId": "playable-ayane",
+        "ownerName": "Playable Ayane Overhaul",
+        "role": "playable-overhaul.payload",
+        "sourceKey": "zip:.ng4mm/library/packages/79105a5b73caaf90e7974dbd981ebd06540b34ab823d0ee43c14ffbfa29c1bc4.zip:Assets/Sounds/English(US)/4250137336.bnk",
+        "contentSha256": "fba583c4b36d6f6d60f1880890ebf941538171ddc8cb1842d59ff297751dde10",
+        "size": 3212434,
+        "originalExisted": true,
+        "originalSha256": "bae2e736f1b4cd6f899473354903c8f32781cc0c10fa92facdfbfbd8dbfc735d",
+        "snapshotRel": ".ng4mm/snapshots/bae2e736f1b4cd6f899473354903c8f32781cc0c10fa92facdfbfbd8dbfc735d.bin"
+      },
+      {
+        "relativePath": "Assets/Sounds/English(US)/577166254.bnk",
+        "ownerModId": "playable-ayane",
+        "ownerName": "Playable Ayane Overhaul",
+        "role": "playable-overhaul.payload",
+        "sourceKey": "zip:.ng4mm/library/packages/79105a5b73caaf90e7974dbd981ebd06540b34ab823d0ee43c14ffbfa29c1bc4.zip:Assets/Sounds/English(US)/577166254.bnk",
+        "contentSha256": "3bea601abeb82cfd757e412e58107e87ac13734fbe72fd8f96b8b4285f147318",
+        "size": 6640312,
+        "originalExisted": true,
+        "originalSha256": "b54d0abe333a10c2c3481c80aa8b01fc4abf604d931226c50d450f6221828c29",
+        "snapshotRel": ".ng4mm/snapshots/b54d0abe333a10c2c3481c80aa8b01fc4abf604d931226c50d450f6221828c29.bin"
+      },
+      {
+        "relativePath": "Assets/Sounds/English(US)/814314096.bnk",
+        "ownerModId": "playable-ayane",
+        "ownerName": "Playable Ayane Overhaul",
+        "role": "playable-overhaul.payload",
+        "sourceKey": "zip:.ng4mm/library/packages/79105a5b73caaf90e7974dbd981ebd06540b34ab823d0ee43c14ffbfa29c1bc4.zip:Assets/Sounds/English(US)/814314096.bnk",
+        "contentSha256": "38b5a2b85dd83e9fa36c09e953c96167c4d58a58bf41201d1b749a530bdd406f",
+        "size": 2283193,
+        "originalExisted": true,
+        "originalSha256": "50332b4b4c772f89b0524e68154e3378018a639ad72dbc6df7113c1d2a650c06",
+        "snapshotRel": ".ng4mm/snapshots/50332b4b4c772f89b0524e68154e3378018a639ad72dbc6df7113c1d2a650c06.bin"
+      },
+      {
+        "relativePath": "Assets/Sounds/English(US)/814314097.bnk",
+        "ownerModId": "playable-ayane",
+        "ownerName": "Playable Ayane Overhaul",
+        "role": "playable-overhaul.payload",
+        "sourceKey": "zip:.ng4mm/library/packages/79105a5b73caaf90e7974dbd981ebd06540b34ab823d0ee43c14ffbfa29c1bc4.zip:Assets/Sounds/English(US)/814314097.bnk",
+        "contentSha256": "619512d5b49c9be8bf1bc991ad0c99fedd87a2ec8217e593f65e7c66c1eefd38",
+        "size": 3747181,
+        "originalExisted": true,
+        "originalSha256": "c8cfa0bdcfee9b402816ee272437020f0f4fdc170894c8147ac5a43fb95418c5",
+        "snapshotRel": ".ng4mm/snapshots/c8cfa0bdcfee9b402816ee272437020f0f4fdc170894c8147ac5a43fb95418c5.bin"
+      },
+      {
+        "relativePath": "Assets/Sounds/English(US)/814314098.bnk",
+        "ownerModId": "playable-ayane",
+        "ownerName": "Playable Ayane Overhaul",
+        "role": "playable-overhaul.payload",
+        "sourceKey": "zip:.ng4mm/library/packages/79105a5b73caaf90e7974dbd981ebd06540b34ab823d0ee43c14ffbfa29c1bc4.zip:Assets/Sounds/English(US)/814314098.bnk",
+        "contentSha256": "a3080e2c43865b11232ec93033bd1b0dac2c8d27d6b2500235bd301fa3e9cdee",
+        "size": 4391417,
+        "originalExisted": true,
+        "originalSha256": "fbcc89f099ad978b1ec64f0bdddce5fd8ae546be19bedf8e1152224e5b3a7de8",
+        "snapshotRel": ".ng4mm/snapshots/fbcc89f099ad978b1ec64f0bdddce5fd8ae546be19bedf8e1152224e5b3a7de8.bin"
+      },
+      {
+        "relativePath": "Assets/Sounds/English(US)/814858553.bnk",
+        "ownerModId": "playable-ayane",
+        "ownerName": "Playable Ayane Overhaul",
+        "role": "playable-overhaul.payload",
+        "sourceKey": "zip:.ng4mm/library/packages/79105a5b73caaf90e7974dbd981ebd06540b34ab823d0ee43c14ffbfa29c1bc4.zip:Assets/Sounds/English(US)/814858553.bnk",
+        "contentSha256": "e46db50c45728c6ee0c0c9cfe866aebef5f9ac6a7bb685d34aaee8c803adf745",
+        "size": 2205820,
+        "originalExisted": true,
+        "originalSha256": "72b93064d19d034658c05614e076aecc25e5ffcc26babda95459a32b01162373",
+        "snapshotRel": ".ng4mm/snapshots/72b93064d19d034658c05614e076aecc25e5ffcc26babda95459a32b01162373.bin"
+      },
+      {
+        "relativePath": "Assets/Sounds/English(US)/814858554.bnk",
+        "ownerModId": "playable-ayane",
+        "ownerName": "Playable Ayane Overhaul",
+        "role": "playable-overhaul.payload",
+        "sourceKey": "zip:.ng4mm/library/packages/79105a5b73caaf90e7974dbd981ebd06540b34ab823d0ee43c14ffbfa29c1bc4.zip:Assets/Sounds/English(US)/814858554.bnk",
+        "contentSha256": "b5500114b5d1ba0c315e42c50601c3922e7dfe958adcdde9e948d8e3b760e9c5",
+        "size": 4055262,
+        "originalExisted": true,
+        "originalSha256": "7355efad9afd0fadda515899c2cc94d266560c1c7837f04cf016e6f8cd1ee7a7",
+        "snapshotRel": ".ng4mm/snapshots/7355efad9afd0fadda515899c2cc94d266560c1c7837f04cf016e6f8cd1ee7a7.bin"
+      },
+      {
+        "relativePath": "Assets/Sounds/English(US)/814858555.bnk",
+        "ownerModId": "playable-ayane",
+        "ownerName": "Playable Ayane Overhaul",
+        "role": "playable-overhaul.payload",
+        "sourceKey": "zip:.ng4mm/library/packages/79105a5b73caaf90e7974dbd981ebd06540b34ab823d0ee43c14ffbfa29c1bc4.zip:Assets/Sounds/English(US)/814858555.bnk",
+        "contentSha256": "38302a9462a2497f122389a291d73d02bc878b6637ab86819444ba58faf01cac",
+        "size": 3261910,
+        "originalExisted": true,
+        "originalSha256": "d79d873248cf9060359330920055318a75a1ccb6d364c17018c81c92ba65a929",
+        "snapshotRel": ".ng4mm/snapshots/d79d873248cf9060359330920055318a75a1ccb6d364c17018c81c92ba65a929.bin"
+      },
+      {
+        "relativePath": "Assets/Sounds/English(US)/848930854.bnk",
+        "ownerModId": "playable-ayane",
+        "ownerName": "Playable Ayane Overhaul",
+        "role": "playable-overhaul.payload",
+        "sourceKey": "zip:.ng4mm/library/packages/79105a5b73caaf90e7974dbd981ebd06540b34ab823d0ee43c14ffbfa29c1bc4.zip:Assets/Sounds/English(US)/848930854.bnk",
+        "contentSha256": "a28002ed792f942d46971d8fe3e2677f18ee90333810e1023bbd1e548b6031b4",
+        "size": 1655546,
+        "originalExisted": false
+      },
+      {
+        "relativePath": "Assets/Sounds/Japanese/1887787492.bnk",
+        "ownerModId": "playable-ayane",
+        "ownerName": "Playable Ayane Overhaul",
+        "role": "playable-overhaul.payload",
+        "sourceKey": "zip:.ng4mm/library/packages/79105a5b73caaf90e7974dbd981ebd06540b34ab823d0ee43c14ffbfa29c1bc4.zip:Assets/Sounds/Japanese/1887787492.bnk",
+        "contentSha256": "a30511226b3569ccb265bbcb6b4e3d035a784e467f4569a24e448d17cfd374a9",
+        "size": 5131781,
+        "originalExisted": true,
+        "originalSha256": "5012dab8569e28e4d0299d9030001cd582fb4feb519c5ea2ec1ee8042e4adc67",
+        "snapshotRel": ".ng4mm/snapshots/5012dab8569e28e4d0299d9030001cd582fb4feb519c5ea2ec1ee8042e4adc67.bin"
+      },
+      {
+        "relativePath": "Assets/Sounds/Japanese/1887787493.bnk",
+        "ownerModId": "playable-ayane",
+        "ownerName": "Playable Ayane Overhaul",
+        "role": "playable-overhaul.payload",
+        "sourceKey": "zip:.ng4mm/library/packages/79105a5b73caaf90e7974dbd981ebd06540b34ab823d0ee43c14ffbfa29c1bc4.zip:Assets/Sounds/Japanese/1887787493.bnk",
+        "contentSha256": "ad2480faaceff9ffb10d389740488b1344c700d5507b93ecf5b2438c42d25557",
+        "size": 635993,
+        "originalExisted": true,
+        "originalSha256": "27780a30833d8cb3ea56d97b8d63c054b20dff9272898b7f5e6d3ca075a95a97",
+        "snapshotRel": ".ng4mm/snapshots/27780a30833d8cb3ea56d97b8d63c054b20dff9272898b7f5e6d3ca075a95a97.bin"
+      },
+      {
+        "relativePath": "Assets/Sounds/Japanese/1887787494.bnk",
+        "ownerModId": "playable-ayane",
+        "ownerName": "Playable Ayane Overhaul",
+        "role": "playable-overhaul.payload",
+        "sourceKey": "zip:.ng4mm/library/packages/79105a5b73caaf90e7974dbd981ebd06540b34ab823d0ee43c14ffbfa29c1bc4.zip:Assets/Sounds/Japanese/1887787494.bnk",
+        "contentSha256": "ccadbbc5bd765e48ff15e71f6b85e2b15a438147d61c87e5e8af3bb2944853a1",
+        "size": 2776724,
+        "originalExisted": true,
+        "originalSha256": "b441cda05a6de2187e759d28e9d2217c9720e5192878706262d5951082aea856",
+        "snapshotRel": ".ng4mm/snapshots/b441cda05a6de2187e759d28e9d2217c9720e5192878706262d5951082aea856.bin"
+      },
+      {
+        "relativePath": "Assets/Sounds/Japanese/1887787495.bnk",
+        "ownerModId": "playable-ayane",
+        "ownerName": "Playable Ayane Overhaul",
+        "role": "playable-overhaul.payload",
+        "sourceKey": "zip:.ng4mm/library/packages/79105a5b73caaf90e7974dbd981ebd06540b34ab823d0ee43c14ffbfa29c1bc4.zip:Assets/Sounds/Japanese/1887787495.bnk",
+        "contentSha256": "688b71c5fb9c654f780a71499a697fd4e13949f908b5853a39a985aaad2ee6e7",
+        "size": 3205448,
+        "originalExisted": true,
+        "originalSha256": "530bbb9b6a2306cea59bb540c5482b32340e29422f3e69cccd4be531da4be589",
+        "snapshotRel": ".ng4mm/snapshots/530bbb9b6a2306cea59bb540c5482b32340e29422f3e69cccd4be531da4be589.bin"
+      },
+      {
+        "relativePath": "Assets/Sounds/Japanese/1887934557.bnk",
+        "ownerModId": "playable-ayane",
+        "ownerName": "Playable Ayane Overhaul",
+        "role": "playable-overhaul.payload",
+        "sourceKey": "zip:.ng4mm/library/packages/79105a5b73caaf90e7974dbd981ebd06540b34ab823d0ee43c14ffbfa29c1bc4.zip:Assets/Sounds/Japanese/1887934557.bnk",
+        "contentSha256": "bb1dfe75c01c176381209333eb1dd0d66e4dd51fce5cf5c9cfece1a59b56532e",
+        "size": 3217834,
+        "originalExisted": true,
+        "originalSha256": "a0c2a53ccc88243a578c866c63ef549c30df87871e7e6d20f463981e9ac1d1d8",
+        "snapshotRel": ".ng4mm/snapshots/a0c2a53ccc88243a578c866c63ef549c30df87871e7e6d20f463981e9ac1d1d8.bin"
+      },
+      {
+        "relativePath": "Assets/Sounds/Japanese/1888228776.bnk",
+        "ownerModId": "playable-ayane",
+        "ownerName": "Playable Ayane Overhaul",
+        "role": "playable-overhaul.payload",
+        "sourceKey": "zip:.ng4mm/library/packages/79105a5b73caaf90e7974dbd981ebd06540b34ab823d0ee43c14ffbfa29c1bc4.zip:Assets/Sounds/Japanese/1888228776.bnk",
+        "contentSha256": "22cd253d1ba9d9bbfc8f6f00cd6f2728a3e8b35859f9cb05ed1fc5631dabd47b",
+        "size": 2419171,
+        "originalExisted": true,
+        "originalSha256": "b034cb808ba3a6b806f279d9c5a1910de4435f2685f31c96575e9150ca89a28c",
+        "snapshotRel": ".ng4mm/snapshots/b034cb808ba3a6b806f279d9c5a1910de4435f2685f31c96575e9150ca89a28c.bin"
+      },
+      {
+        "relativePath": "Assets/Sounds/Japanese/1888228777.bnk",
+        "ownerModId": "playable-ayane",
+        "ownerName": "Playable Ayane Overhaul",
+        "role": "playable-overhaul.payload",
+        "sourceKey": "zip:.ng4mm/library/packages/79105a5b73caaf90e7974dbd981ebd06540b34ab823d0ee43c14ffbfa29c1bc4.zip:Assets/Sounds/Japanese/1888228777.bnk",
+        "contentSha256": "c4eddc13fb42195be248cc21458a2a8d5abc484d364488338b0adf61a01cb946",
+        "size": 2365183,
+        "originalExisted": true,
+        "originalSha256": "56fdc8f9c36732b2b571e9c310390d4885729b8bdfe4efb53fdee312312a32cd",
+        "snapshotRel": ".ng4mm/snapshots/56fdc8f9c36732b2b571e9c310390d4885729b8bdfe4efb53fdee312312a32cd.bin"
+      },
+      {
+        "relativePath": "Assets/Sounds/Japanese/1888228779.bnk",
+        "ownerModId": "playable-ayane",
+        "ownerName": "Playable Ayane Overhaul",
+        "role": "playable-overhaul.payload",
+        "sourceKey": "zip:.ng4mm/library/packages/79105a5b73caaf90e7974dbd981ebd06540b34ab823d0ee43c14ffbfa29c1bc4.zip:Assets/Sounds/Japanese/1888228779.bnk",
+        "contentSha256": "67c8f16aa2109b31661fd99bfcc2fad879ee4bd2556cdb1e70b008b3a16ad73d",
+        "size": 2893820,
+        "originalExisted": true,
+        "originalSha256": "71c42642b336527fe1bc21bef57d4ce229e923e22d379816c4107456f09e81b3",
+        "snapshotRel": ".ng4mm/snapshots/71c42642b336527fe1bc21bef57d4ce229e923e22d379816c4107456f09e81b3.bin"
+      },
+      {
+        "relativePath": "Assets/Sounds/Japanese/1888228782.bnk",
+        "ownerModId": "playable-ayane",
+        "ownerName": "Playable Ayane Overhaul",
+        "role": "playable-overhaul.payload",
+        "sourceKey": "zip:.ng4mm/library/packages/79105a5b73caaf90e7974dbd981ebd06540b34ab823d0ee43c14ffbfa29c1bc4.zip:Assets/Sounds/Japanese/1888228782.bnk",
+        "contentSha256": "e70a8b8e7c0cfef16c910493d81f862c89dd58f5fc46a151952aeb1116f4aa45",
+        "size": 1922972,
+        "originalExisted": true,
+        "originalSha256": "5ce08c0cd59d449e00bb9e43a30b560df1618332d6076b202efe4f303cb1632b",
+        "snapshotRel": ".ng4mm/snapshots/5ce08c0cd59d449e00bb9e43a30b560df1618332d6076b202efe4f303cb1632b.bin"
+      },
+      {
+        "relativePath": "Assets/Sounds/Japanese/1888920260.bnk",
+        "ownerModId": "playable-ayane",
+        "ownerName": "Playable Ayane Overhaul",
+        "role": "playable-overhaul.payload",
+        "sourceKey": "zip:.ng4mm/library/packages/79105a5b73caaf90e7974dbd981ebd06540b34ab823d0ee43c14ffbfa29c1bc4.zip:Assets/Sounds/Japanese/1888920260.bnk",
+        "contentSha256": "9d8bd85ca10cd0635f1fccd2320aa2438d04c4ca0992ad09077e96721604f902",
+        "size": 1650175,
+        "originalExisted": true,
+        "originalSha256": "bae1856aeb90a005e5b8f2dfd9819b2f27ab3c05f4960d33c882ec956e35c49f",
+        "snapshotRel": ".ng4mm/snapshots/bae1856aeb90a005e5b8f2dfd9819b2f27ab3c05f4960d33c882ec956e35c49f.bin"
+      },
+      {
+        "relativePath": "Assets/Sounds/Japanese/1888920263.bnk",
+        "ownerModId": "playable-ayane",
+        "ownerName": "Playable Ayane Overhaul",
+        "role": "playable-overhaul.payload",
+        "sourceKey": "zip:.ng4mm/library/packages/79105a5b73caaf90e7974dbd981ebd06540b34ab823d0ee43c14ffbfa29c1bc4.zip:Assets/Sounds/Japanese/1888920263.bnk",
+        "contentSha256": "9e83e35ea6b07b49c18073ec2f9eff7af5a58ae8b3c59607045621996aab5129",
+        "size": 861636,
+        "originalExisted": true,
+        "originalSha256": "d887754c10cf975f752048b2d2d34afb82d17041b9c1a41d64b8e6b46dcfe44e",
+        "snapshotRel": ".ng4mm/snapshots/d887754c10cf975f752048b2d2d34afb82d17041b9c1a41d64b8e6b46dcfe44e.bin"
+      },
+      {
+        "relativePath": "Assets/Sounds/Japanese/2690450041.bnk",
+        "ownerModId": "playable-ayane",
+        "ownerName": "Playable Ayane Overhaul",
+        "role": "playable-overhaul.payload",
+        "sourceKey": "zip:.ng4mm/library/packages/79105a5b73caaf90e7974dbd981ebd06540b34ab823d0ee43c14ffbfa29c1bc4.zip:Assets/Sounds/Japanese/2690450041.bnk",
+        "contentSha256": "38a76bd05385030de467f25b2ce76b99e9abcfc780db2278acb3d470e22eef9e",
+        "size": 191463,
+        "originalExisted": true,
+        "originalSha256": "c8bbb04de2d0f0bb098effa6187ec8529d4065d48d4329881d43fb136e465c3f",
+        "snapshotRel": ".ng4mm/snapshots/c8bbb04de2d0f0bb098effa6187ec8529d4065d48d4329881d43fb136e465c3f.bin"
+      },
+      {
+        "relativePath": "Assets/Sounds/Japanese/3005951782.bnk",
+        "ownerModId": "playable-ayane",
+        "ownerName": "Playable Ayane Overhaul",
+        "role": "playable-overhaul.payload",
+        "sourceKey": "zip:.ng4mm/library/packages/79105a5b73caaf90e7974dbd981ebd06540b34ab823d0ee43c14ffbfa29c1bc4.zip:Assets/Sounds/Japanese/3005951782.bnk",
+        "contentSha256": "dc678cf84c289e5efaf9840ffa7a952ff58e79e0bacf991c4089bbef3032f8c1",
+        "size": 2909625,
+        "originalExisted": true,
+        "originalSha256": "168c65061b330237fc9d9da9ae6aa9b1b794bc81209daeba6ed0c10f69d0ea9f",
+        "snapshotRel": ".ng4mm/snapshots/168c65061b330237fc9d9da9ae6aa9b1b794bc81209daeba6ed0c10f69d0ea9f.bin"
+      },
+      {
+        "relativePath": "Assets/Sounds/Japanese/3874080089.bnk",
+        "ownerModId": "playable-ayane",
+        "ownerName": "Playable Ayane Overhaul",
+        "role": "playable-overhaul.payload",
+        "sourceKey": "zip:.ng4mm/library/packages/79105a5b73caaf90e7974dbd981ebd06540b34ab823d0ee43c14ffbfa29c1bc4.zip:Assets/Sounds/Japanese/3874080089.bnk",
+        "contentSha256": "b3480d548cae5177eff7e313d9fadd53fc154760df06a996de99cfe36de57c8d",
+        "size": 6104415,
+        "originalExisted": true,
+        "originalSha256": "b62692c17843cdfba3c8f7993fcbee77982f2fc41fd6e76f4aaca19be82ae20a",
+        "snapshotRel": ".ng4mm/snapshots/b62692c17843cdfba3c8f7993fcbee77982f2fc41fd6e76f4aaca19be82ae20a.bin"
+      },
+      {
+        "relativePath": "Assets/Sounds/Japanese/4126522167.bnk",
+        "ownerModId": "playable-ayane",
+        "ownerName": "Playable Ayane Overhaul",
+        "role": "playable-overhaul.payload",
+        "sourceKey": "zip:.ng4mm/library/packages/79105a5b73caaf90e7974dbd981ebd06540b34ab823d0ee43c14ffbfa29c1bc4.zip:Assets/Sounds/Japanese/4126522167.bnk",
+        "contentSha256": "d9ab9229933447351fdd92a01582e3bc47b2866f4af6e35ca98de0758083dd81",
+        "size": 209512,
+        "originalExisted": true,
+        "originalSha256": "48927451ed851ce32d0f4737979432033f91d48d34f329cfd90780847366b09e",
+        "snapshotRel": ".ng4mm/snapshots/48927451ed851ce32d0f4737979432033f91d48d34f329cfd90780847366b09e.bin"
+      },
+      {
+        "relativePath": "Assets/Sounds/Japanese/4250137336.bnk",
+        "ownerModId": "playable-ayane",
+        "ownerName": "Playable Ayane Overhaul",
+        "role": "playable-overhaul.payload",
+        "sourceKey": "zip:.ng4mm/library/packages/79105a5b73caaf90e7974dbd981ebd06540b34ab823d0ee43c14ffbfa29c1bc4.zip:Assets/Sounds/Japanese/4250137336.bnk",
+        "contentSha256": "fafaaf4f6dd9d2ba38ac90618d953a34708e986c58ef27f82ce23af6261d3634",
+        "size": 3076049,
+        "originalExisted": true,
+        "originalSha256": "011f558cb820cbf07d11ffba134c8f537748b826e68dec1fe4f2c65ea82e76b2",
+        "snapshotRel": ".ng4mm/snapshots/011f558cb820cbf07d11ffba134c8f537748b826e68dec1fe4f2c65ea82e76b2.bin"
+      },
+      {
+        "relativePath": "Assets/Sounds/Japanese/577166254.bnk",
+        "ownerModId": "playable-ayane",
+        "ownerName": "Playable Ayane Overhaul",
+        "role": "playable-overhaul.payload",
+        "sourceKey": "zip:.ng4mm/library/packages/79105a5b73caaf90e7974dbd981ebd06540b34ab823d0ee43c14ffbfa29c1bc4.zip:Assets/Sounds/Japanese/577166254.bnk",
+        "contentSha256": "39d91b376b1e4022b50fd9e6d23884f2d05a6653862a96086fc581a8adee4b8f",
+        "size": 6515891,
+        "originalExisted": true,
+        "originalSha256": "a103300621497a9a64b327b43d730b72203c37b2ea4d58e50e02d316b8806d88",
+        "snapshotRel": ".ng4mm/snapshots/a103300621497a9a64b327b43d730b72203c37b2ea4d58e50e02d316b8806d88.bin"
+      },
+      {
+        "relativePath": "Assets/Sounds/Japanese/814314096.bnk",
+        "ownerModId": "playable-ayane",
+        "ownerName": "Playable Ayane Overhaul",
+        "role": "playable-overhaul.payload",
+        "sourceKey": "zip:.ng4mm/library/packages/79105a5b73caaf90e7974dbd981ebd06540b34ab823d0ee43c14ffbfa29c1bc4.zip:Assets/Sounds/Japanese/814314096.bnk",
+        "contentSha256": "60f85bc7230c4229e2795df0281554497696ae8ef865c43d4098fc1e7c092bf9",
+        "size": 1670937,
+        "originalExisted": true,
+        "originalSha256": "c716d2ae37578ad495b4c912f5dad748928202ba37c47106691e80cda69569d5",
+        "snapshotRel": ".ng4mm/snapshots/c716d2ae37578ad495b4c912f5dad748928202ba37c47106691e80cda69569d5.bin"
+      },
+      {
+        "relativePath": "Assets/Sounds/Japanese/814314097.bnk",
+        "ownerModId": "playable-ayane",
+        "ownerName": "Playable Ayane Overhaul",
+        "role": "playable-overhaul.payload",
+        "sourceKey": "zip:.ng4mm/library/packages/79105a5b73caaf90e7974dbd981ebd06540b34ab823d0ee43c14ffbfa29c1bc4.zip:Assets/Sounds/Japanese/814314097.bnk",
+        "contentSha256": "fec5cc9a468e01743742ec3b0b25b9241c341cda107ff9a884380805dc092962",
+        "size": 2332093,
+        "originalExisted": true,
+        "originalSha256": "05757df91cb2b99930d4de91a169481e2fe5a951f72c2813f98e688b3ea15d4c",
+        "snapshotRel": ".ng4mm/snapshots/05757df91cb2b99930d4de91a169481e2fe5a951f72c2813f98e688b3ea15d4c.bin"
+      },
+      {
+        "relativePath": "Assets/Sounds/Japanese/814314098.bnk",
+        "ownerModId": "playable-ayane",
+        "ownerName": "Playable Ayane Overhaul",
+        "role": "playable-overhaul.payload",
+        "sourceKey": "zip:.ng4mm/library/packages/79105a5b73caaf90e7974dbd981ebd06540b34ab823d0ee43c14ffbfa29c1bc4.zip:Assets/Sounds/Japanese/814314098.bnk",
+        "contentSha256": "e2a5fcdb2b40327608b6d995a64fb7743e1c00e86de35cf5f27bf7a2f335f37f",
+        "size": 3625751,
+        "originalExisted": true,
+        "originalSha256": "9c50025de2b4a80503adffe2f1b5b0a54aace7d82b63727f2d977e8fdd4499a4",
+        "snapshotRel": ".ng4mm/snapshots/9c50025de2b4a80503adffe2f1b5b0a54aace7d82b63727f2d977e8fdd4499a4.bin"
+      },
+      {
+        "relativePath": "Assets/Sounds/Japanese/814858553.bnk",
+        "ownerModId": "playable-ayane",
+        "ownerName": "Playable Ayane Overhaul",
+        "role": "playable-overhaul.payload",
+        "sourceKey": "zip:.ng4mm/library/packages/79105a5b73caaf90e7974dbd981ebd06540b34ab823d0ee43c14ffbfa29c1bc4.zip:Assets/Sounds/Japanese/814858553.bnk",
+        "contentSha256": "e051148b445d0cc094ffc2c2757f1b535bef9691fd052b39a4d4d98937dc039e",
+        "size": 1612510,
+        "originalExisted": true,
+        "originalSha256": "87d6a820aaf8b60e63ef2518d9026dd3c425f610ff1273cef0849a3c58574afd",
+        "snapshotRel": ".ng4mm/snapshots/87d6a820aaf8b60e63ef2518d9026dd3c425f610ff1273cef0849a3c58574afd.bin"
+      },
+      {
+        "relativePath": "Assets/Sounds/Japanese/814858554.bnk",
+        "ownerModId": "playable-ayane",
+        "ownerName": "Playable Ayane Overhaul",
+        "role": "playable-overhaul.payload",
+        "sourceKey": "zip:.ng4mm/library/packages/79105a5b73caaf90e7974dbd981ebd06540b34ab823d0ee43c14ffbfa29c1bc4.zip:Assets/Sounds/Japanese/814858554.bnk",
+        "contentSha256": "09f864a7049edec6e801ad1ad4f8a731ecaf24a50500b315b4bfd07d443c789f",
+        "size": 2536777,
+        "originalExisted": true,
+        "originalSha256": "2af7dcee034dce7cc6ca8e9b949f5bf754feb9862681e940ca7e5c546f968642",
+        "snapshotRel": ".ng4mm/snapshots/2af7dcee034dce7cc6ca8e9b949f5bf754feb9862681e940ca7e5c546f968642.bin"
+      },
+      {
+        "relativePath": "Assets/Sounds/Japanese/814858555.bnk",
+        "ownerModId": "playable-ayane",
+        "ownerName": "Playable Ayane Overhaul",
+        "role": "playable-overhaul.payload",
+        "sourceKey": "zip:.ng4mm/library/packages/79105a5b73caaf90e7974dbd981ebd06540b34ab823d0ee43c14ffbfa29c1bc4.zip:Assets/Sounds/Japanese/814858555.bnk",
+        "contentSha256": "241ad05d1e9616675514f91a395bbf4d913f650f1d2581de8cba53244954c8e0",
+        "size": 2190492,
+        "originalExisted": true,
+        "originalSha256": "f5bced9d2216b7de62af1cd1b0c663b0f15f127882c587644709fb3d3e7c12aa",
+        "snapshotRel": ".ng4mm/snapshots/f5bced9d2216b7de62af1cd1b0c663b0f15f127882c587644709fb3d3e7c12aa.bin"
+      },
+      {
+        "relativePath": "Assets/Sounds/Japanese/848930854.bnk",
+        "ownerModId": "playable-ayane",
+        "ownerName": "Playable Ayane Overhaul",
+        "role": "playable-overhaul.payload",
+        "sourceKey": "zip:.ng4mm/library/packages/79105a5b73caaf90e7974dbd981ebd06540b34ab823d0ee43c14ffbfa29c1bc4.zip:Assets/Sounds/Japanese/848930854.bnk",
+        "contentSha256": "a7ae2329494c910c498a45a72ed689d988ca7bcd1c057ba1fcad342f07ee50e2",
+        "size": 1513656,
+        "originalExisted": false
+      },
+      {
+        "relativePath": "AyaneInstalledVersion.txt",
+        "ownerModId": "playable-ayane",
+        "ownerName": "Playable Ayane Overhaul",
+        "role": "playable-overhaul.payload",
+        "sourceKey": "zip:.ng4mm/library/packages/79105a5b73caaf90e7974dbd981ebd06540b34ab823d0ee43c14ffbfa29c1bc4.zip:AyaneInstalledVersion.txt",
+        "contentSha256": "35c279905e8d7d3f9740e873259868311ea48a6bdc4b7de04d4784b9a4695ec1",
+        "size": 7,
+        "originalExisted": false
+      },
+      {
+        "relativePath": "AyaneUpdateCheck.exe",
+        "ownerModId": "playable-ayane",
+        "ownerName": "Playable Ayane Overhaul",
+        "role": "playable-overhaul.payload",
+        "sourceKey": "zip:.ng4mm/library/packages/79105a5b73caaf90e7974dbd981ebd06540b34ab823d0ee43c14ffbfa29c1bc4.zip:AyaneUpdateCheck.exe",
+        "contentSha256": "09a75c1fabe80226ca1e655b2ddc3980d2685dc97e2236087ad436d44fe95b15",
+        "size": 67072,
+        "originalExisted": false
+      },
+      {
+        "relativePath": "DINPUT8.dll",
+        "ownerModId": "seori-mode-unlocker",
+        "ownerName": "Seori · 多模式解锁器",
+        "role": "dinput8-seori-unlock.patched-file",
+        "sourceKey": "zip:.ng4mm/library/packages/83b67a89f7789f0f5f9f4d09c1bb8792f8e01a6df78c06939c9b1abaf1d0ff68.zip:modules/dinput8-seori-unlock/payload/DINPUT8.dll",
+        "contentSha256": "b93c8df338ed5db72a318d07a1ce80d10043d5b516c946b50500127374d77675",
+        "size": 6109184,
+        "originalExisted": false
+      },
+      {
+        "relativePath": "NG4StoryAudio/1030748932.bnk",
+        "ownerModId": "playable-ayane",
+        "ownerName": "Playable Ayane Overhaul",
+        "role": "playable-overhaul.payload",
+        "sourceKey": "zip:.ng4mm/library/packages/79105a5b73caaf90e7974dbd981ebd06540b34ab823d0ee43c14ffbfa29c1bc4.zip:NG4StoryAudio/1030748932.bnk",
+        "contentSha256": "d8bff870341b42d170810ba1f64adf9686b64da1bac763eb81d6ecc78b2ba86f",
+        "size": 1179427,
+        "originalExisted": false
+      },
+      {
+        "relativePath": "NG4StoryAudio/1137887659.bnk",
+        "ownerModId": "playable-ayane",
+        "ownerName": "Playable Ayane Overhaul",
+        "role": "playable-overhaul.payload",
+        "sourceKey": "zip:.ng4mm/library/packages/79105a5b73caaf90e7974dbd981ebd06540b34ab823d0ee43c14ffbfa29c1bc4.zip:NG4StoryAudio/1137887659.bnk",
+        "contentSha256": "49835b018ae2cfe0d44903b96f0d890f66da9960fedfd0c85df2fb5a81c210b0",
+        "size": 2378275,
+        "originalExisted": false
+      },
+      {
+        "relativePath": "NG4StoryAudio/1268755335.bnk",
+        "ownerModId": "playable-ayane",
+        "ownerName": "Playable Ayane Overhaul",
+        "role": "playable-overhaul.payload",
+        "sourceKey": "zip:.ng4mm/library/packages/79105a5b73caaf90e7974dbd981ebd06540b34ab823d0ee43c14ffbfa29c1bc4.zip:NG4StoryAudio/1268755335.bnk",
+        "contentSha256": "7b7d6c6cf7258c260926d2a9ca95dbcdcac2a6e3a618f597f5c08a3550a0a216",
+        "size": 1457076,
+        "originalExisted": false
+      },
+      {
+        "relativePath": "NG4StoryAudio/1278619500.bnk",
+        "ownerModId": "playable-ayane",
+        "ownerName": "Playable Ayane Overhaul",
+        "role": "playable-overhaul.payload",
+        "sourceKey": "zip:.ng4mm/library/packages/79105a5b73caaf90e7974dbd981ebd06540b34ab823d0ee43c14ffbfa29c1bc4.zip:NG4StoryAudio/1278619500.bnk",
+        "contentSha256": "91226cfacc41698c95a1ca58ca04b9d0cfe308e83affd08ea96534d1492682d3",
+        "size": 5049320,
+        "originalExisted": false
+      },
+      {
+        "relativePath": "NG4StoryAudio/128220059.bnk",
+        "ownerModId": "playable-ayane",
+        "ownerName": "Playable Ayane Overhaul",
+        "role": "playable-overhaul.payload",
+        "sourceKey": "zip:.ng4mm/library/packages/79105a5b73caaf90e7974dbd981ebd06540b34ab823d0ee43c14ffbfa29c1bc4.zip:NG4StoryAudio/128220059.bnk",
+        "contentSha256": "8683d73a0ceed96052cb4158720396dbec4f143a028e8654a45017a9ed523ebf",
+        "size": 4659544,
+        "originalExisted": false
+      },
+      {
+        "relativePath": "NG4StoryAudio/1357570751.bnk",
+        "ownerModId": "playable-ayane",
+        "ownerName": "Playable Ayane Overhaul",
+        "role": "playable-overhaul.payload",
+        "sourceKey": "zip:.ng4mm/library/packages/79105a5b73caaf90e7974dbd981ebd06540b34ab823d0ee43c14ffbfa29c1bc4.zip:NG4StoryAudio/1357570751.bnk",
+        "contentSha256": "455d913a6f62c736139942273716dac27ea542cee83df58ce7a6c6bd8c385621",
+        "size": 450586,
+        "originalExisted": false
+      },
+      {
+        "relativePath": "NG4StoryAudio/1597747167.bnk",
+        "ownerModId": "playable-ayane",
+        "ownerName": "Playable Ayane Overhaul",
+        "role": "playable-overhaul.payload",
+        "sourceKey": "zip:.ng4mm/library/packages/79105a5b73caaf90e7974dbd981ebd06540b34ab823d0ee43c14ffbfa29c1bc4.zip:NG4StoryAudio/1597747167.bnk",
+        "contentSha256": "025cf53f25b07aa22cd277bdb28992234d926044642963ac30ecf965bb4effc2",
+        "size": 5403856,
+        "originalExisted": false
+      },
+      {
+        "relativePath": "NG4StoryAudio/1615352051.bnk",
+        "ownerModId": "playable-ayane",
+        "ownerName": "Playable Ayane Overhaul",
+        "role": "playable-overhaul.payload",
+        "sourceKey": "zip:.ng4mm/library/packages/79105a5b73caaf90e7974dbd981ebd06540b34ab823d0ee43c14ffbfa29c1bc4.zip:NG4StoryAudio/1615352051.bnk",
+        "contentSha256": "af5f1e001ca93469131ad1bf9a10a30f9e323ca4bed8d9b70110c7e3228defd7",
+        "size": 96733,
+        "originalExisted": false
+      },
+      {
+        "relativePath": "NG4StoryAudio/164034588.bnk",
+        "ownerModId": "playable-ayane",
+        "ownerName": "Playable Ayane Overhaul",
+        "role": "playable-overhaul.payload",
+        "sourceKey": "zip:.ng4mm/library/packages/79105a5b73caaf90e7974dbd981ebd06540b34ab823d0ee43c14ffbfa29c1bc4.zip:NG4StoryAudio/164034588.bnk",
+        "contentSha256": "8538a45952500e8bf0c78599760d7e0b49065039a4cb2ae1127e2412d1bae293",
+        "size": 2476539,
+        "originalExisted": false
+      },
+      {
+        "relativePath": "NG4StoryAudio/1727273338.bnk",
+        "ownerModId": "playable-ayane",
+        "ownerName": "Playable Ayane Overhaul",
+        "role": "playable-overhaul.payload",
+        "sourceKey": "zip:.ng4mm/library/packages/79105a5b73caaf90e7974dbd981ebd06540b34ab823d0ee43c14ffbfa29c1bc4.zip:NG4StoryAudio/1727273338.bnk",
+        "contentSha256": "a7b377235900a2194373c793c1085b03d1ae4e53348b3cf81b1633992cfaea09",
+        "size": 1861012,
+        "originalExisted": false
+      },
+      {
+        "relativePath": "NG4StoryAudio/1764188142.bnk",
+        "ownerModId": "playable-ayane",
+        "ownerName": "Playable Ayane Overhaul",
+        "role": "playable-overhaul.payload",
+        "sourceKey": "zip:.ng4mm/library/packages/79105a5b73caaf90e7974dbd981ebd06540b34ab823d0ee43c14ffbfa29c1bc4.zip:NG4StoryAudio/1764188142.bnk",
+        "contentSha256": "a11a855d217599587370f1e20c33dde9e953d712fc25e0cd0705da729a5180c0",
+        "size": 210585,
+        "originalExisted": false
+      },
+      {
+        "relativePath": "NG4StoryAudio/184060226.bnk",
+        "ownerModId": "playable-ayane",
+        "ownerName": "Playable Ayane Overhaul",
+        "role": "playable-overhaul.payload",
+        "sourceKey": "zip:.ng4mm/library/packages/79105a5b73caaf90e7974dbd981ebd06540b34ab823d0ee43c14ffbfa29c1bc4.zip:NG4StoryAudio/184060226.bnk",
+        "contentSha256": "a10af7c7364fbcab065d2abc839f387f21b7e7f3f8631f0d5b6c2ee86f3eb7bd",
+        "size": 3373346,
+        "originalExisted": false
+      },
+      {
+        "relativePath": "NG4StoryAudio/2133466784.bnk",
+        "ownerModId": "playable-ayane",
+        "ownerName": "Playable Ayane Overhaul",
+        "role": "playable-overhaul.payload",
+        "sourceKey": "zip:.ng4mm/library/packages/79105a5b73caaf90e7974dbd981ebd06540b34ab823d0ee43c14ffbfa29c1bc4.zip:NG4StoryAudio/2133466784.bnk",
+        "contentSha256": "d720157a23e7f5d14947a9a1425dadb8b35278f50180d02bef12bc7345cf5441",
+        "size": 4122074,
+        "originalExisted": false
+      },
+      {
+        "relativePath": "NG4StoryAudio/2305190988.bnk",
+        "ownerModId": "playable-ayane",
+        "ownerName": "Playable Ayane Overhaul",
+        "role": "playable-overhaul.payload",
+        "sourceKey": "zip:.ng4mm/library/packages/79105a5b73caaf90e7974dbd981ebd06540b34ab823d0ee43c14ffbfa29c1bc4.zip:NG4StoryAudio/2305190988.bnk",
+        "contentSha256": "6187f70294d4726f023e7df5cbfa47e02686eaf50e1b63e17af2a378fccbebe4",
+        "size": 5667512,
+        "originalExisted": false
+      },
+      {
+        "relativePath": "NG4StoryAudio/2346524772.bnk",
+        "ownerModId": "playable-ayane",
+        "ownerName": "Playable Ayane Overhaul",
+        "role": "playable-overhaul.payload",
+        "sourceKey": "zip:.ng4mm/library/packages/79105a5b73caaf90e7974dbd981ebd06540b34ab823d0ee43c14ffbfa29c1bc4.zip:NG4StoryAudio/2346524772.bnk",
+        "contentSha256": "63ab67ec6453b5c20d6b2c9030a8a661c95493fa5892f3307d3aae63d67a29df",
+        "size": 1614152,
+        "originalExisted": false
+      },
+      {
+        "relativePath": "NG4StoryAudio/2391563105.bnk",
+        "ownerModId": "playable-ayane",
+        "ownerName": "Playable Ayane Overhaul",
+        "role": "playable-overhaul.payload",
+        "sourceKey": "zip:.ng4mm/library/packages/79105a5b73caaf90e7974dbd981ebd06540b34ab823d0ee43c14ffbfa29c1bc4.zip:NG4StoryAudio/2391563105.bnk",
+        "contentSha256": "424f6b5a9df09b1d256926be423436aa3c47caec4da8b84be4537eda597e5958",
+        "size": 535484,
+        "originalExisted": false
+      },
+      {
+        "relativePath": "NG4StoryAudio/2394975934.bnk",
+        "ownerModId": "playable-ayane",
+        "ownerName": "Playable Ayane Overhaul",
+        "role": "playable-overhaul.payload",
+        "sourceKey": "zip:.ng4mm/library/packages/79105a5b73caaf90e7974dbd981ebd06540b34ab823d0ee43c14ffbfa29c1bc4.zip:NG4StoryAudio/2394975934.bnk",
+        "contentSha256": "6911f37ac33c084ea995e84cb58c3aca9579a2be9a7ecf068e108d6d352b9490",
+        "size": 6332020,
+        "originalExisted": false
+      },
+      {
+        "relativePath": "NG4StoryAudio/2684857650.bnk",
+        "ownerModId": "playable-ayane",
+        "ownerName": "Playable Ayane Overhaul",
+        "role": "playable-overhaul.payload",
+        "sourceKey": "zip:.ng4mm/library/packages/79105a5b73caaf90e7974dbd981ebd06540b34ab823d0ee43c14ffbfa29c1bc4.zip:NG4StoryAudio/2684857650.bnk",
+        "contentSha256": "49d9432cb6076e4ba71b7439afc7a46f69fcb590b33b471e661051ae77192913",
+        "size": 2155570,
+        "originalExisted": false
+      },
+      {
+        "relativePath": "NG4StoryAudio/2931415070.bnk",
+        "ownerModId": "playable-ayane",
+        "ownerName": "Playable Ayane Overhaul",
+        "role": "playable-overhaul.payload",
+        "sourceKey": "zip:.ng4mm/library/packages/79105a5b73caaf90e7974dbd981ebd06540b34ab823d0ee43c14ffbfa29c1bc4.zip:NG4StoryAudio/2931415070.bnk",
+        "contentSha256": "ab92c4b92507494e552fbbe77f4b80812620d239240b38cae77738805c89f66a",
+        "size": 4383150,
+        "originalExisted": false
+      },
+      {
+        "relativePath": "NG4StoryAudio/3019492416.bnk",
+        "ownerModId": "playable-ayane",
+        "ownerName": "Playable Ayane Overhaul",
+        "role": "playable-overhaul.payload",
+        "sourceKey": "zip:.ng4mm/library/packages/79105a5b73caaf90e7974dbd981ebd06540b34ab823d0ee43c14ffbfa29c1bc4.zip:NG4StoryAudio/3019492416.bnk",
+        "contentSha256": "0b3093bc31dbb23dfea73b0155e9b75b1e40e26eeafa3134614e4b2f1acaa89a",
+        "size": 1863857,
+        "originalExisted": false
+      },
+      {
+        "relativePath": "NG4StoryAudio/3205280401.bnk",
+        "ownerModId": "playable-ayane",
+        "ownerName": "Playable Ayane Overhaul",
+        "role": "playable-overhaul.payload",
+        "sourceKey": "zip:.ng4mm/library/packages/79105a5b73caaf90e7974dbd981ebd06540b34ab823d0ee43c14ffbfa29c1bc4.zip:NG4StoryAudio/3205280401.bnk",
+        "contentSha256": "a38e2bbea273cf9484fefc383e1819a5ca9b4d139ab62fbd517e855532c38910",
+        "size": 254795,
+        "originalExisted": false
+      },
+      {
+        "relativePath": "NG4StoryAudio/3285014939.bnk",
+        "ownerModId": "playable-ayane",
+        "ownerName": "Playable Ayane Overhaul",
+        "role": "playable-overhaul.payload",
+        "sourceKey": "zip:.ng4mm/library/packages/79105a5b73caaf90e7974dbd981ebd06540b34ab823d0ee43c14ffbfa29c1bc4.zip:NG4StoryAudio/3285014939.bnk",
+        "contentSha256": "a3a870a8b4c779a23c838644ff23ba07a443d3b295c4631f88d15b30d846e69a",
+        "size": 2573813,
+        "originalExisted": false
+      },
+      {
+        "relativePath": "NG4StoryAudio/3450582360.bnk",
+        "ownerModId": "playable-ayane",
+        "ownerName": "Playable Ayane Overhaul",
+        "role": "playable-overhaul.payload",
+        "sourceKey": "zip:.ng4mm/library/packages/79105a5b73caaf90e7974dbd981ebd06540b34ab823d0ee43c14ffbfa29c1bc4.zip:NG4StoryAudio/3450582360.bnk",
+        "contentSha256": "4878ea027c5112c4aaa69af6d75681f6f854ae77d2c65dc8a59f20658d8264e0",
+        "size": 219302,
+        "originalExisted": false
+      },
+      {
+        "relativePath": "NG4StoryAudio/3454390980.bnk",
+        "ownerModId": "playable-ayane",
+        "ownerName": "Playable Ayane Overhaul",
+        "role": "playable-overhaul.payload",
+        "sourceKey": "zip:.ng4mm/library/packages/79105a5b73caaf90e7974dbd981ebd06540b34ab823d0ee43c14ffbfa29c1bc4.zip:NG4StoryAudio/3454390980.bnk",
+        "contentSha256": "e9b78aa1c7262cdc92bf43a808d710d5ec6e0643f31d4d23e945e1414443de1d",
+        "size": 4829478,
+        "originalExisted": false
+      },
+      {
+        "relativePath": "NG4StoryAudio/35026134.bnk",
+        "ownerModId": "playable-ayane",
+        "ownerName": "Playable Ayane Overhaul",
+        "role": "playable-overhaul.payload",
+        "sourceKey": "zip:.ng4mm/library/packages/79105a5b73caaf90e7974dbd981ebd06540b34ab823d0ee43c14ffbfa29c1bc4.zip:NG4StoryAudio/35026134.bnk",
+        "contentSha256": "c0d809c8bde202fbf3922bf7c6cf1436b1933c707930792eb1fbb252762f6594",
+        "size": 156837,
+        "originalExisted": false
+      },
+      {
+        "relativePath": "NG4StoryAudio/3647756174.bnk",
+        "ownerModId": "playable-ayane",
+        "ownerName": "Playable Ayane Overhaul",
+        "role": "playable-overhaul.payload",
+        "sourceKey": "zip:.ng4mm/library/packages/79105a5b73caaf90e7974dbd981ebd06540b34ab823d0ee43c14ffbfa29c1bc4.zip:NG4StoryAudio/3647756174.bnk",
+        "contentSha256": "82047837119bd32caacd1ece71a0474ac10184e30570bdea85ac9968228afb08",
+        "size": 502716,
+        "originalExisted": false
+      },
+      {
+        "relativePath": "NG4StoryAudio/4199592816.bnk",
+        "ownerModId": "playable-ayane",
+        "ownerName": "Playable Ayane Overhaul",
+        "role": "playable-overhaul.payload",
+        "sourceKey": "zip:.ng4mm/library/packages/79105a5b73caaf90e7974dbd981ebd06540b34ab823d0ee43c14ffbfa29c1bc4.zip:NG4StoryAudio/4199592816.bnk",
+        "contentSha256": "36d0ddc11d45bac484eed0759edc4fd7391810558d9b7d9dbb243825c7877147",
+        "size": 5356822,
+        "originalExisted": false
+      },
+      {
+        "relativePath": "NG4StoryAudio/442768895.bnk",
+        "ownerModId": "playable-ayane",
+        "ownerName": "Playable Ayane Overhaul",
+        "role": "playable-overhaul.payload",
+        "sourceKey": "zip:.ng4mm/library/packages/79105a5b73caaf90e7974dbd981ebd06540b34ab823d0ee43c14ffbfa29c1bc4.zip:NG4StoryAudio/442768895.bnk",
+        "contentSha256": "831c2f937a39d27f9267bb22ce4f15d6c039590f570e0730d531e9904aa70dab",
+        "size": 598862,
+        "originalExisted": false
+      },
+      {
+        "relativePath": "NG4StoryAudio/560901565.bnk",
+        "ownerModId": "playable-ayane",
+        "ownerName": "Playable Ayane Overhaul",
+        "role": "playable-overhaul.payload",
+        "sourceKey": "zip:.ng4mm/library/packages/79105a5b73caaf90e7974dbd981ebd06540b34ab823d0ee43c14ffbfa29c1bc4.zip:NG4StoryAudio/560901565.bnk",
+        "contentSha256": "b23eb15db195393bcd075784a357c22864142f32245c3d7f3632ad97ada3d397",
+        "size": 757377,
+        "originalExisted": false
+      },
+      {
+        "relativePath": "NG4StoryAudio/649456249.bnk",
+        "ownerModId": "playable-ayane",
+        "ownerName": "Playable Ayane Overhaul",
+        "role": "playable-overhaul.payload",
+        "sourceKey": "zip:.ng4mm/library/packages/79105a5b73caaf90e7974dbd981ebd06540b34ab823d0ee43c14ffbfa29c1bc4.zip:NG4StoryAudio/649456249.bnk",
+        "contentSha256": "5b1e66af667e7a1a5262adc1056fdfc14e39919feb22d5f79b9e257f43f3fbea",
+        "size": 3706606,
+        "originalExisted": false
+      },
+      {
+        "relativePath": "NG4StoryAudio/702888479.bnk",
+        "ownerModId": "playable-ayane",
+        "ownerName": "Playable Ayane Overhaul",
+        "role": "playable-overhaul.payload",
+        "sourceKey": "zip:.ng4mm/library/packages/79105a5b73caaf90e7974dbd981ebd06540b34ab823d0ee43c14ffbfa29c1bc4.zip:NG4StoryAudio/702888479.bnk",
+        "contentSha256": "ca2d3dc3bee80a2e510d5f14955567c20d1449c5f98cb0c5b6d996abd58fb39d",
+        "size": 4184235,
+        "originalExisted": false
+      },
+      {
+        "relativePath": "NG4StoryAudio/715333169.bnk",
+        "ownerModId": "playable-ayane",
+        "ownerName": "Playable Ayane Overhaul",
+        "role": "playable-overhaul.payload",
+        "sourceKey": "zip:.ng4mm/library/packages/79105a5b73caaf90e7974dbd981ebd06540b34ab823d0ee43c14ffbfa29c1bc4.zip:NG4StoryAudio/715333169.bnk",
+        "contentSha256": "8b77901fc0de4d6d4192a544eda34279bc38bfbd0ce64a4539fe134a3b268099",
+        "size": 1183572,
+        "originalExisted": false
+      },
+      {
+        "relativePath": "NG4StoryAudio/784935961.bnk",
+        "ownerModId": "playable-ayane",
+        "ownerName": "Playable Ayane Overhaul",
+        "role": "playable-overhaul.payload",
+        "sourceKey": "zip:.ng4mm/library/packages/79105a5b73caaf90e7974dbd981ebd06540b34ab823d0ee43c14ffbfa29c1bc4.zip:NG4StoryAudio/784935961.bnk",
+        "contentSha256": "bd8e6cf6d251dd5907e2b74705784a5da29faadd91f9e107ed8449097f0ce384",
+        "size": 1804653,
+        "originalExisted": false
+      },
+      {
+        "relativePath": "NG4StoryAudio/797190583.bnk",
+        "ownerModId": "playable-ayane",
+        "ownerName": "Playable Ayane Overhaul",
+        "role": "playable-overhaul.payload",
+        "sourceKey": "zip:.ng4mm/library/packages/79105a5b73caaf90e7974dbd981ebd06540b34ab823d0ee43c14ffbfa29c1bc4.zip:NG4StoryAudio/797190583.bnk",
+        "contentSha256": "b012aa8b68e4d8e273f275580d2bd34e16413ba0b185a630e3eb5c5aec552969",
+        "size": 753141,
+        "originalExisted": false
+      },
+      {
+        "relativePath": "NG4StoryAudio/883813708.bnk",
+        "ownerModId": "playable-ayane",
+        "ownerName": "Playable Ayane Overhaul",
+        "role": "playable-overhaul.payload",
+        "sourceKey": "zip:.ng4mm/library/packages/79105a5b73caaf90e7974dbd981ebd06540b34ab823d0ee43c14ffbfa29c1bc4.zip:NG4StoryAudio/883813708.bnk",
+        "contentSha256": "5bd9c409adc40dc4a02c7ed8eedda90553476f89e137a7355345e7264bda1a2b",
+        "size": 5096530,
+        "originalExisted": false
+      },
+      {
+        "relativePath": "NG4StoryAudio/902105900.bnk",
+        "ownerModId": "playable-ayane",
+        "ownerName": "Playable Ayane Overhaul",
+        "role": "playable-overhaul.payload",
+        "sourceKey": "zip:.ng4mm/library/packages/79105a5b73caaf90e7974dbd981ebd06540b34ab823d0ee43c14ffbfa29c1bc4.zip:NG4StoryAudio/902105900.bnk",
+        "contentSha256": "4745abeb8c87af0ebfa827e81a66ce9761be9780213c23b41d7206e7117dda65",
+        "size": 144796,
+        "originalExisted": false
+      },
+      {
+        "relativePath": "NG4StoryAudio/919781275.bnk",
+        "ownerModId": "playable-ayane",
+        "ownerName": "Playable Ayane Overhaul",
+        "role": "playable-overhaul.payload",
+        "sourceKey": "zip:.ng4mm/library/packages/79105a5b73caaf90e7974dbd981ebd06540b34ab823d0ee43c14ffbfa29c1bc4.zip:NG4StoryAudio/919781275.bnk",
+        "contentSha256": "2394cec84a263c59e53aecdc9fa50a566d843ef73a8ff7c3e4bb2335ac86fc19",
+        "size": 6053046,
+        "originalExisted": false
+      },
+      {
+        "relativePath": "NG4StoryAudio/959261267.bnk",
+        "ownerModId": "playable-ayane",
+        "ownerName": "Playable Ayane Overhaul",
+        "role": "playable-overhaul.payload",
+        "sourceKey": "zip:.ng4mm/library/packages/79105a5b73caaf90e7974dbd981ebd06540b34ab823d0ee43c14ffbfa29c1bc4.zip:NG4StoryAudio/959261267.bnk",
+        "contentSha256": "a0248c022fa99f49112e5dce383f56a17bf603f8245672148e68ae97e8ecbb2e",
+        "size": 1561771,
+        "originalExisted": false
+      },
+      {
+        "relativePath": "WINMM.dll",
+        "ownerModId": "ng4-steam-coop",
+        "ownerName": "NG4 Co-op · 基础验证 0.1",
+        "role": "winmm-coop-proxy.native-proxy",
+        "sourceKey": "zip:.ng4mm/library/packages/fb96d78aed78f3e8d08bf82d8437c8314b3d3d86d572ff38b5ae9c54a0cde124.zip:modules/winmm-coop-proxy/payload/WINMM.dll",
+        "contentSha256": "8b8bb72b2e4366a0b38bbe56f0d716aebaffbdfe2654deafc5f6610831b91b82",
+        "size": 1043456,
+        "originalExisted": false
+      }
+    ],
+    "patchSlots": [
+      {
+        "slot": 2,
+        "modId": "replace-yakumo",
+        "purpose": "replace-yakumo.patch"
+      },
+      {
+        "slot": 3,
+        "modId": "replace-yakumo",
+        "purpose": "replace-yakumo.collision"
+      }
+    ],
+    "appliedUtc": "2026-12-24T11:30:55.3469712+00:00",
+    "transactionId": "tx-20261224-193051-141946",
+    "signature": "6be90bcdc1d53620fd2c93ef2b82d45ecb6c8ed2b7c4dcf010a64e8b593fe67a"
+  },
+  "snapshots": [
+    {
+      "sha256": "f5651466aa4be2bd2a098c11d7811b5757839a213c15376b80be53257471dffa",
+      "size": 98248294,
+      "relativePath": ".ng4mm/snapshots/f5651466aa4be2bd2a098c11d7811b5757839a213c15376b80be53257471dffa.bin",
+      "createdUtc": "2026-12-24T04:37:17.2794228+00:00"
+    },
+    {
+      "sha256": "078746ee8e199027e370335c862339298cd597c558d7199f4bab8c07d07272a3",
+      "size": 7103338,
+      "relativePath": ".ng4mm/snapshots/078746ee8e199027e370335c862339298cd597c558d7199f4bab8c07d07272a3.bin",
+      "createdUtc": "2026-12-24T04:37:17.2888783+00:00"
+    },
+    {
+      "sha256": "50829792e2d529e43197cde28122b44ee0bc460de7d46d3369a69fb41a3f5ce2",
+      "size": 78131560,
+      "relativePath": ".ng4mm/snapshots/50829792e2d529e43197cde28122b44ee0bc460de7d46d3369a69fb41a3f5ce2.bin",
+      "createdUtc": "2026-12-24T04:37:17.3356491+00:00"
+    },
+    {
+      "sha256": "ad89df82675893b01703b32c83a1a6863fff05963381652295d5cd4b64509214",
+      "size": 598202,
+      "relativePath": ".ng4mm/snapshots/ad89df82675893b01703b32c83a1a6863fff05963381652295d5cd4b64509214.bin",
+      "createdUtc": "2026-12-24T04:37:17.3371439+00:00"
+    },
+    {
+      "sha256": "44a55bf9332dd29a7636dc22781fe5d668ec25aba5beb63ce8ee7dd0196fea45",
+      "size": 98788,
+      "relativePath": ".ng4mm/snapshots/44a55bf9332dd29a7636dc22781fe5d668ec25aba5beb63ce8ee7dd0196fea45.bin",
+      "createdUtc": "2026-12-24T04:37:17.3380603+00:00"
+    },
+    {
+      "sha256": "46edf845b8370a2e373c943eb3466941e41800b22439bc7b262e86770cd982b7",
+      "size": 233285,
+      "relativePath": ".ng4mm/snapshots/46edf845b8370a2e373c943eb3466941e41800b22439bc7b262e86770cd982b7.bin",
+      "createdUtc": "2026-12-24T04:37:17.3392959+00:00"
+    },
+    {
+      "sha256": "f0dba91e7f8ded9c742cfc5b877f047afd72241f22c3c35f9c6859979de8ff9f",
+      "size": 31452,
+      "relativePath": ".ng4mm/snapshots/f0dba91e7f8ded9c742cfc5b877f047afd72241f22c3c35f9c6859979de8ff9f.bin",
+      "createdUtc": "2026-12-24T04:37:17.3401748+00:00"
+    },
+    {
+      "sha256": "4bd2bb7d4a51df3e779d5ad4484a4ccf685105d389669d9e4cc187f0f20e5f3c",
+      "size": 293318,
+      "relativePath": ".ng4mm/snapshots/4bd2bb7d4a51df3e779d5ad4484a4ccf685105d389669d9e4cc187f0f20e5f3c.bin",
+      "createdUtc": "2026-12-24T04:37:17.3413019+00:00"
+    },
+    {
+      "sha256": "a38c93d2c8c9b6f1edf7db641de46280f449145f30ca413030daeaa9bb2ac0fe",
+      "size": 15946,
+      "relativePath": ".ng4mm/snapshots/a38c93d2c8c9b6f1edf7db641de46280f449145f30ca413030daeaa9bb2ac0fe.bin",
+      "createdUtc": "2026-12-24T04:37:17.3419718+00:00"
+    },
+    {
+      "sha256": "ed59a64f0c6bab43e2c2dfb82291676a6064bd21a3fadcc2bda8ad20c20243ba",
+      "size": 64440,
+      "relativePath": ".ng4mm/snapshots/ed59a64f0c6bab43e2c2dfb82291676a6064bd21a3fadcc2bda8ad20c20243ba.bin",
+      "createdUtc": "2026-12-24T04:37:17.3427202+00:00"
+    },
+    {
+      "sha256": "847b1bba4e2540e6ab506714f2421b32930e1edd4b9b460731233a1265e955d8",
+      "size": 9288,
+      "relativePath": ".ng4mm/snapshots/847b1bba4e2540e6ab506714f2421b32930e1edd4b9b460731233a1265e955d8.bin",
+      "createdUtc": "2026-12-24T04:37:17.3434591+00:00"
+    },
+    {
+      "sha256": "ac5580dfda219f5fbadc92ea5dcdaa7625000c0a9917ea7fbd228519004fd881",
+      "size": 324010,
+      "relativePath": ".ng4mm/snapshots/ac5580dfda219f5fbadc92ea5dcdaa7625000c0a9917ea7fbd228519004fd881.bin",
+      "createdUtc": "2026-12-24T04:37:17.3445767+00:00"
+    },
+    {
+      "sha256": "80140efb37bfce4500a8db0dd6842ecb2d8f8d205b3ec278bb6c4581e748fd73",
+      "size": 242413,
+      "relativePath": ".ng4mm/snapshots/80140efb37bfce4500a8db0dd6842ecb2d8f8d205b3ec278bb6c4581e748fd73.bin",
+      "createdUtc": "2026-12-24T04:37:17.3457179+00:00"
+    },
+    {
+      "sha256": "846af6e6ea383604149ff5ffb290cd0051aa0ff32a6c4ed81337c318cc4b2029",
+      "size": 303090,
+      "relativePath": ".ng4mm/snapshots/846af6e6ea383604149ff5ffb290cd0051aa0ff32a6c4ed81337c318cc4b2029.bin",
+      "createdUtc": "2026-12-24T04:37:17.3467779+00:00"
+    },
+    {
+      "sha256": "48e34b1d21a101ff053e92ac60bb42d2a41cf9b9d862c64c870c9da3c02df81c",
+      "size": 170724,
+      "relativePath": ".ng4mm/snapshots/48e34b1d21a101ff053e92ac60bb42d2a41cf9b9d862c64c870c9da3c02df81c.bin",
+      "createdUtc": "2026-12-24T04:37:17.3476794+00:00"
+    },
+    {
+      "sha256": "87de8799d0829dd2f740e554704da0930230a560859b25ca351f2aa528395b08",
+      "size": 2814541,
+      "relativePath": ".ng4mm/snapshots/87de8799d0829dd2f740e554704da0930230a560859b25ca351f2aa528395b08.bin",
+      "createdUtc": "2026-12-24T04:37:17.3511547+00:00"
+    },
+    {
+      "sha256": "8b81dae1c3c6a946781132caa37ccf9de1dcaaf5cf40ec11d69c9a571c000fbd",
+      "size": 1285794,
+      "relativePath": ".ng4mm/snapshots/8b81dae1c3c6a946781132caa37ccf9de1dcaaf5cf40ec11d69c9a571c000fbd.bin",
+      "createdUtc": "2026-12-24T04:37:17.3533108+00:00"
+    },
+    {
+      "sha256": "4a47f4dd4494564f161182ac3afd3dda13b6eaf099ffcef4e553463ceef38248",
+      "size": 1388,
+      "relativePath": ".ng4mm/snapshots/4a47f4dd4494564f161182ac3afd3dda13b6eaf099ffcef4e553463ceef38248.bin",
+      "createdUtc": "2026-12-24T04:37:17.3541157+00:00"
+    },
+    {
+      "sha256": "bae2e736f1b4cd6f899473354903c8f32781cc0c10fa92facdfbfbd8dbfc735d",
+      "size": 640379,
+      "relativePath": ".ng4mm/snapshots/bae2e736f1b4cd6f899473354903c8f32781cc0c10fa92facdfbfbd8dbfc735d.bin",
+      "createdUtc": "2026-12-24T04:37:17.3554355+00:00"
+    },
+    {
+      "sha256": "b54d0abe333a10c2c3481c80aa8b01fc4abf604d931226c50d450f6221828c29",
+      "size": 114698,
+      "relativePath": ".ng4mm/snapshots/b54d0abe333a10c2c3481c80aa8b01fc4abf604d931226c50d450f6221828c29.bin",
+      "createdUtc": "2026-12-24T04:37:17.3564063+00:00"
+    },
+    {
+      "sha256": "50332b4b4c772f89b0524e68154e3378018a639ad72dbc6df7113c1d2a650c06",
+      "size": 137902,
+      "relativePath": ".ng4mm/snapshots/50332b4b4c772f89b0524e68154e3378018a639ad72dbc6df7113c1d2a650c06.bin",
+      "createdUtc": "2026-12-24T04:37:17.3573478+00:00"
+    },
+    {
+      "sha256": "c8cfa0bdcfee9b402816ee272437020f0f4fdc170894c8147ac5a43fb95418c5",
+      "size": 3981,
+      "relativePath": ".ng4mm/snapshots/c8cfa0bdcfee9b402816ee272437020f0f4fdc170894c8147ac5a43fb95418c5.bin",
+      "createdUtc": "2026-12-24T04:37:17.358015+00:00"
+    },
+    {
+      "sha256": "fbcc89f099ad978b1ec64f0bdddce5fd8ae546be19bedf8e1152224e5b3a7de8",
+      "size": 8863,
+      "relativePath": ".ng4mm/snapshots/fbcc89f099ad978b1ec64f0bdddce5fd8ae546be19bedf8e1152224e5b3a7de8.bin",
+      "createdUtc": "2026-12-24T04:37:17.3587242+00:00"
+    },
+    {
+      "sha256": "72b93064d19d034658c05614e076aecc25e5ffcc26babda95459a32b01162373",
+      "size": 5988,
+      "relativePath": ".ng4mm/snapshots/72b93064d19d034658c05614e076aecc25e5ffcc26babda95459a32b01162373.bin",
+      "createdUtc": "2026-12-24T04:37:17.3593418+00:00"
+    },
+    {
+      "sha256": "7355efad9afd0fadda515899c2cc94d266560c1c7837f04cf016e6f8cd1ee7a7",
+      "size": 28876,
+      "relativePath": ".ng4mm/snapshots/7355efad9afd0fadda515899c2cc94d266560c1c7837f04cf016e6f8cd1ee7a7.bin",
+      "createdUtc": "2026-12-24T04:37:17.3601071+00:00"
+    },
+    {
+      "sha256": "d79d873248cf9060359330920055318a75a1ccb6d364c17018c81c92ba65a929",
+      "size": 489356,
+      "relativePath": ".ng4mm/snapshots/d79d873248cf9060359330920055318a75a1ccb6d364c17018c81c92ba65a929.bin",
+      "createdUtc": "2026-12-24T04:37:17.3616928+00:00"
+    },
+    {
+      "sha256": "5012dab8569e28e4d0299d9030001cd582fb4feb519c5ea2ec1ee8042e4adc67",
+      "size": 583948,
+      "relativePath": ".ng4mm/snapshots/5012dab8569e28e4d0299d9030001cd582fb4feb519c5ea2ec1ee8042e4adc67.bin",
+      "createdUtc": "2026-12-24T04:37:17.3630324+00:00"
+    },
+    {
+      "sha256": "27780a30833d8cb3ea56d97b8d63c054b20dff9272898b7f5e6d3ca075a95a97",
+      "size": 94103,
+      "relativePath": ".ng4mm/snapshots/27780a30833d8cb3ea56d97b8d63c054b20dff9272898b7f5e6d3ca075a95a97.bin",
+      "createdUtc": "2026-12-24T04:37:17.3639349+00:00"
+    },
+    {
+      "sha256": "b441cda05a6de2187e759d28e9d2217c9720e5192878706262d5951082aea856",
+      "size": 167364,
+      "relativePath": ".ng4mm/snapshots/b441cda05a6de2187e759d28e9d2217c9720e5192878706262d5951082aea856.bin",
+      "createdUtc": "2026-12-24T04:37:17.3647975+00:00"
+    },
+    {
+      "sha256": "530bbb9b6a2306cea59bb540c5482b32340e29422f3e69cccd4be531da4be589",
+      "size": 22435,
+      "relativePath": ".ng4mm/snapshots/530bbb9b6a2306cea59bb540c5482b32340e29422f3e69cccd4be531da4be589.bin",
+      "createdUtc": "2026-12-24T04:37:17.3653695+00:00"
+    },
+    {
+      "sha256": "a0c2a53ccc88243a578c866c63ef549c30df87871e7e6d20f463981e9ac1d1d8",
+      "size": 233470,
+      "relativePath": ".ng4mm/snapshots/a0c2a53ccc88243a578c866c63ef549c30df87871e7e6d20f463981e9ac1d1d8.bin",
+      "createdUtc": "2026-12-24T04:37:17.366212+00:00"
+    },
+    {
+      "sha256": "b034cb808ba3a6b806f279d9c5a1910de4435f2685f31c96575e9150ca89a28c",
+      "size": 9419,
+      "relativePath": ".ng4mm/snapshots/b034cb808ba3a6b806f279d9c5a1910de4435f2685f31c96575e9150ca89a28c.bin",
+      "createdUtc": "2026-12-24T04:37:17.3667074+00:00"
+    },
+    {
+      "sha256": "56fdc8f9c36732b2b571e9c310390d4885729b8bdfe4efb53fdee312312a32cd",
+      "size": 57017,
+      "relativePath": ".ng4mm/snapshots/56fdc8f9c36732b2b571e9c310390d4885729b8bdfe4efb53fdee312312a32cd.bin",
+      "createdUtc": "2026-12-24T04:37:17.3673276+00:00"
+    },
+    {
+      "sha256": "71c42642b336527fe1bc21bef57d4ce229e923e22d379816c4107456f09e81b3",
+      "size": 9288,
+      "relativePath": ".ng4mm/snapshots/71c42642b336527fe1bc21bef57d4ce229e923e22d379816c4107456f09e81b3.bin",
+      "createdUtc": "2026-12-24T04:37:17.3677794+00:00"
+    },
+    {
+      "sha256": "5ce08c0cd59d449e00bb9e43a30b560df1618332d6076b202efe4f303cb1632b",
+      "size": 283092,
+      "relativePath": ".ng4mm/snapshots/5ce08c0cd59d449e00bb9e43a30b560df1618332d6076b202efe4f303cb1632b.bin",
+      "createdUtc": "2026-12-24T04:37:17.3691051+00:00"
+    },
+    {
+      "sha256": "bae1856aeb90a005e5b8f2dfd9819b2f27ab3c05f4960d33c882ec956e35c49f",
+      "size": 239575,
+      "relativePath": ".ng4mm/snapshots/bae1856aeb90a005e5b8f2dfd9819b2f27ab3c05f4960d33c882ec956e35c49f.bin",
+      "createdUtc": "2026-12-24T04:37:17.3703398+00:00"
+    },
+    {
+      "sha256": "d887754c10cf975f752048b2d2d34afb82d17041b9c1a41d64b8e6b46dcfe44e",
+      "size": 331303,
+      "relativePath": ".ng4mm/snapshots/d887754c10cf975f752048b2d2d34afb82d17041b9c1a41d64b8e6b46dcfe44e.bin",
+      "createdUtc": "2026-12-24T04:37:17.3713949+00:00"
+    },
+    {
+      "sha256": "c8bbb04de2d0f0bb098effa6187ec8529d4065d48d4329881d43fb136e465c3f",
+      "size": 95927,
+      "relativePath": ".ng4mm/snapshots/c8bbb04de2d0f0bb098effa6187ec8529d4065d48d4329881d43fb136e465c3f.bin",
+      "createdUtc": "2026-12-24T04:37:17.3720887+00:00"
+    },
+    {
+      "sha256": "168c65061b330237fc9d9da9ae6aa9b1b794bc81209daeba6ed0c10f69d0ea9f",
+      "size": 2246621,
+      "relativePath": ".ng4mm/snapshots/168c65061b330237fc9d9da9ae6aa9b1b794bc81209daeba6ed0c10f69d0ea9f.bin",
+      "createdUtc": "2026-12-24T04:37:17.3751628+00:00"
+    },
+    {
+      "sha256": "b62692c17843cdfba3c8f7993fcbee77982f2fc41fd6e76f4aaca19be82ae20a",
+      "size": 617184,
+      "relativePath": ".ng4mm/snapshots/b62692c17843cdfba3c8f7993fcbee77982f2fc41fd6e76f4aaca19be82ae20a.bin",
+      "createdUtc": "2026-12-24T04:37:17.3758918+00:00"
+    },
+    {
+      "sha256": "48927451ed851ce32d0f4737979432033f91d48d34f329cfd90780847366b09e",
+      "size": 1398,
+      "relativePath": ".ng4mm/snapshots/48927451ed851ce32d0f4737979432033f91d48d34f329cfd90780847366b09e.bin",
+      "createdUtc": "2026-12-24T04:37:17.3765903+00:00"
+    },
+    {
+      "sha256": "011f558cb820cbf07d11ffba134c8f537748b826e68dec1fe4f2c65ea82e76b2",
+      "size": 431940,
+      "relativePath": ".ng4mm/snapshots/011f558cb820cbf07d11ffba134c8f537748b826e68dec1fe4f2c65ea82e76b2.bin",
+      "createdUtc": "2026-12-24T04:37:17.3777976+00:00"
+    },
+    {
+      "sha256": "a103300621497a9a64b327b43d730b72203c37b2ea4d58e50e02d316b8806d88",
+      "size": 61435,
+      "relativePath": ".ng4mm/snapshots/a103300621497a9a64b327b43d730b72203c37b2ea4d58e50e02d316b8806d88.bin",
+      "createdUtc": "2026-12-24T04:37:17.3786204+00:00"
+    },
+    {
+      "sha256": "c716d2ae37578ad495b4c912f5dad748928202ba37c47106691e80cda69569d5",
+      "size": 57675,
+      "relativePath": ".ng4mm/snapshots/c716d2ae37578ad495b4c912f5dad748928202ba37c47106691e80cda69569d5.bin",
+      "createdUtc": "2026-12-24T04:37:17.3793353+00:00"
+    },
+    {
+      "sha256": "05757df91cb2b99930d4de91a169481e2fe5a951f72c2813f98e688b3ea15d4c",
+      "size": 3931,
+      "relativePath": ".ng4mm/snapshots/05757df91cb2b99930d4de91a169481e2fe5a951f72c2813f98e688b3ea15d4c.bin",
+      "createdUtc": "2026-12-24T04:37:17.3799803+00:00"
+    },
+    {
+      "sha256": "9c50025de2b4a80503adffe2f1b5b0a54aace7d82b63727f2d977e8fdd4499a4",
+      "size": 8817,
+      "relativePath": ".ng4mm/snapshots/9c50025de2b4a80503adffe2f1b5b0a54aace7d82b63727f2d977e8fdd4499a4.bin",
+      "createdUtc": "2026-12-24T04:37:17.3805528+00:00"
+    },
+    {
+      "sha256": "87d6a820aaf8b60e63ef2518d9026dd3c425f610ff1273cef0849a3c58574afd",
+      "size": 5958,
+      "relativePath": ".ng4mm/snapshots/87d6a820aaf8b60e63ef2518d9026dd3c425f610ff1273cef0849a3c58574afd.bin",
+      "createdUtc": "2026-12-24T04:37:17.3810671+00:00"
+    },
+    {
+      "sha256": "2af7dcee034dce7cc6ca8e9b949f5bf754feb9862681e940ca7e5c546f968642",
+      "size": 34296,
+      "relativePath": ".ng4mm/snapshots/2af7dcee034dce7cc6ca8e9b949f5bf754feb9862681e940ca7e5c546f968642.bin",
+      "createdUtc": "2026-12-24T04:37:17.3816132+00:00"
+    },
+    {
+      "sha256": "f5bced9d2216b7de62af1cd1b0c663b0f15f127882c587644709fb3d3e7c12aa",
+      "size": 320620,
+      "relativePath": ".ng4mm/snapshots/f5bced9d2216b7de62af1cd1b0c663b0f15f127882c587644709fb3d3e7c12aa.bin",
+      "createdUtc": "2026-12-24T04:37:17.3825365+00:00"
+    }
+  ],
+  "lastSavedUtc": "2026-12-24T11:35:11.4493673+00:00"
+}

@@ -1,0 +1,22 @@
+{
+  "spec": "ng4mm-mod/1",
+  "id": "ng4-spawn-b6",
+  "name": "NG4 阶段B · 同步解除 B6（冻结新八云 update）",
+  "version": "0.6.0",
+  "author": "NG4 Co-op project",
+  "kind": "ng4-steam-coop",
+  "description": "B6 输入同步验证：保留 B5 已成功的关卡内一次性生成 + 正确 Transform 复制；新增只对新 clone 的 Pl0000Impl::update 0x571e50 挂 Hook，生成后先正常更新 60 次完成初始化，随后跳过该 clone 的 update（原主角 update 始终走 trampoline）。目标：新八云留在原地、原主角仍可操作。可能改变游戏状态或崩溃，请先用备份存档。",
+  "tags": ["功能实验", "阶段B", "生成", "B6", "输入同步"],
+  "sortOrder": 75,
+  "gameBuild": "22187166",
+  "dependencies": [],
+  "modules": [
+    {
+      "id": "winmm-spawn-b6",
+      "type": "native-proxy",
+      "description": "独立 WINMM 生成试验 B6：一次性 Entity 创建、Transform 复制、仅冻结新 clone 的 Pl0000Impl::update。",
+      "targetPath": "WINMM.dll",
+      "sourcePath": "modules/winmm-spawn-b6/payload/WINMM.dll"
+    }
+  ]
+}

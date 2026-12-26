@@ -1,0 +1,29 @@
+{
+  "spec": "ng4mm-mod/1",
+  "id": "ng4-p2-probe-x6",
+  "name": "NG4 P2 Probe X6（binder+HP+canary）",
+  "version": "0.17.1",
+  "author": "NG4 Co-op project",
+  "kind": "ng4-steam-coop",
+  "description": "X6：在X1稳定路径上，clone后写HP/MaxHP=4000并调binder 0x613860(input,eid=0x1288A40(wrapper))；设 ba8 bit21 canary 观察0x56ED30自然调用。不装0x608730 hook。按脚本操作并返回 ng4-p2-probe-x6.log。 v0.17.1 快照增加 action flags f3dc/f41b/f45a。",
+  "tags": [
+    "功能实验",
+    "阶段C",
+    "P2探针",
+    "X6",
+    "binder",
+    "canary"
+  ],
+  "sortOrder": 95,
+  "gameBuild": "22187166",
+  "dependencies": [],
+  "modules": [
+    {
+      "id": "winmm-p2-probe-x6",
+      "type": "native-proxy",
+      "description": "X6：binder+HP+canary，无 weapon hook",
+      "targetPath": "WINMM.dll",
+      "sourcePath": "modules/winmm-p2-probe-x6/payload/WINMM.dll"
+    }
+  ]
+}

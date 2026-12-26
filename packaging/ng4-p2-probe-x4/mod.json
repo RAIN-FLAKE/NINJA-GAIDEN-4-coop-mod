@@ -1,0 +1,28 @@
+{
+  "spec": "ng4mm-mod/1",
+  "id": "ng4-p2-probe-x4",
+  "name": "NG4 P2 Probe X4（延迟武器hook，修闪退）",
+  "version": "0.15.0",
+  "author": "NG4 Co-op project",
+  "kind": "ng4-steam-coop",
+  "description": "X4：修X3闪退——0x608730 weapon hook 不在启动时装，改为X1触发(探针+克隆)完成后才装（同一线程）；其余同X3/X1：探针+P2模板克隆+N1d NPC+武器trace/P2旁路。请用备份/可丢弃存档。",
+  "tags": [
+    "功能实验",
+    "阶段C",
+    "P2探针",
+    "武器切换",
+    "X4"
+  ],
+  "sortOrder": 93,
+  "gameBuild": "22187166",
+  "dependencies": [],
+  "modules": [
+    {
+      "id": "winmm-p2-probe-x4",
+      "type": "native-proxy",
+      "description": "X4：延迟安装weapon hook（触发后）；X1探针/P2克隆/N1d。",
+      "targetPath": "WINMM.dll",
+      "sourcePath": "modules/winmm-p2-probe-x4/payload/WINMM.dll"
+    }
+  ]
+}

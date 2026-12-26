@@ -1,0 +1,22 @@
+{
+  "spec": "ng4mm-mod/1",
+  "id": "ng4-spawn-b3",
+  "name": "NG4 阶段B · 关卡内生成 B3（复制主角 Transform）",
+  "version": "0.3.0",
+  "author": "NG4 Co-op project",
+  "kind": "ng4-steam-coop",
+  "description": "B3 一次性功能实验：沿用 B2 的关卡内一次性 0x12da2b0(ctx, template)；返回后若新 Entity 有 Behavior/Pl0000，立即通过游戏自身 Transform setter 复制当前主角的位置与旋转，避免新实体留在无效默认位置反复触发地形杀。不写 PM+0x2238；会改变游戏状态且可能崩溃，请先备份存档。",
+  "tags": ["功能实验", "阶段B", "生成", "B3", "Transform"],
+  "sortOrder": 72,
+  "gameBuild": "22187166",
+  "dependencies": [],
+  "modules": [
+    {
+      "id": "winmm-spawn-b3",
+      "type": "native-proxy",
+      "description": "独立 WINMM 生成试验 B3：关卡内一次性 Entity 创建，再复制主角位置/旋转。",
+      "targetPath": "WINMM.dll",
+      "sourcePath": "modules/winmm-spawn-b3/payload/WINMM.dll"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+﻿Setting breakpad minidump AppID = 2627260
+SteamInternal_SetMinidumpSteamID:  Caching Steam ID:  76561199001248801 [API loaded no]
+hsteam_user=1 hsteam_pipe=1 interface_huser=1 loggedon=1 sizeof_id=8
+steam_init=ok flat_steamid=76561199001248801
+notice=正在创建 Steam 好友房间…
+notice=Steam 好友房间已创建。可点“邀请好友”，或复制房间 ID 发给好友。
+lobby_created=1 room=109775244281279257 phase=1 members=1 host_id=76561199001248801
+lobby_owner=76561199001248801 matches_self=1 matches_host=1

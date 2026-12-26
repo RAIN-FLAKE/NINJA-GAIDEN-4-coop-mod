@@ -1,0 +1,1 @@
+﻿timeGetDevCaps=0 min=1 max=1000000 begin=0 end=0

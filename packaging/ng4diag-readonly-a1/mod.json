@@ -1,0 +1,22 @@
+{
+  "spec": "ng4mm-mod/1",
+  "id": "ng4-readonly-diag-a1",
+  "name": "NG4 阶段A · 只读诊断 A1",
+  "version": "1.0.0",
+  "author": "NG4 Co-op project",
+  "kind": "ng4-steam-coop",
+  "description": "只读诊断：扫描14条主AOB，在 PlayerManager::update、实体槽登记核心和 Pl0000 工厂入口读取并记录日志；不生成 NPC、不改对象、不联网。启用本项前请先在管理器中关闭正式 ng4-steam-coop。",
+  "tags": ["诊断", "只读", "阶段A"],
+  "sortOrder": 61,
+  "gameBuild": "22187166",
+  "dependencies": [],
+  "modules": [
+    {
+      "id": "winmm-readonly-diag-a1",
+      "type": "native-proxy",
+      "description": "独立 WINMM 只读诊断代理：仅转发系统 WINMM 导出，运行一个诊断 worker 线程。",
+      "targetPath": "WINMM.dll",
+      "sourcePath": "modules/winmm-readonly-diag-a1/payload/WINMM.dll"
+    }
+  ]
+}

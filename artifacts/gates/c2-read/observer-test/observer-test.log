@@ -1,0 +1,31 @@
+[2026-12-24 19:25:37.271] [C2TEST] LOG_OPEN path=J:\content\DSHWorkFlow\忍龙4MOD管理器\多人联机项目\artifacts\gates\c2-read\observer-test\observer-test.log
+[2026-12-24 19:25:37.271] [C2TEST] INFO c2.observe.start mode=read-only-tail input=J:\content\DSHWorkFlow\忍龙4MOD管理器\多人联机项目\artifacts\gates\c2-read\observer-test\fake-DINPUT8.log offset=0
+[2026-12-24 19:25:37.628] [C2TEST] INFO c2.observe.title_probe 100 Campaign title probe state=2 next=5 phase=0
+[2026-12-24 19:25:37.628] [C2TEST] INFO c2.observe.selector_confirmation 101 selector confirmation phase=0 index=3
+[2026-12-24 19:25:37.629] [C2TEST] INFO c2.observe.campaign_picker 102 Campaign picker interactive
+[2026-12-24 19:25:37.629] [C2TEST] INFO c2.observe.training_state 104 Training state unknown
+[2026-12-24 19:29:09.974] [C2TEST] LOG_OPEN path=J:\content\DSHWorkFlow\忍龙4MOD管理器\多人联机项目\artifacts\gates\c2-read\observer-test\observer-test.log
+[2026-12-24 19:29:09.974] [C2TEST] INFO c2.observe.start mode=read-only-tail input=J:\content\DSHWorkFlow\忍龙4MOD管理器\多人联机项目\artifacts\gates\c2-read\observer-test\fake-DINPUT8.log offset=0
+[2026-12-24 19:29:10.336] [C2TEST] INFO c2.observe.title_probe 100 Campaign title probe state=2 next=5 phase=0
+[2026-12-24 19:29:10.336] [C2TEST] INFO c2.observe.selector_confirmation 101 selector confirmation phase=0 index=3
+[2026-12-24 19:29:10.337] [C2TEST] INFO c2.observe.campaign_picker 102 Campaign picker interactive
+[2026-12-24 19:29:10.337] [C2TEST] INFO c2.observe.training_state 104 Training state unknown
+[2026-12-24 19:38:55.509] [C2TEST] LOG_OPEN path=J:\content\DSHWorkFlow\忍龙4MOD管理器\多人联机项目\artifacts\gates\c2-read\observer-test\observer-test.log
+[2026-12-24 19:38:55.509] [C2TEST] INFO c2.observe.start mode=read-only-tail input=J:\content\DSHWorkFlow\忍龙4MOD管理器\多人联机项目\artifacts\gates\c2-read\observer-test\fake-DINPUT8.log offset=0
+[2026-12-24 19:38:55.870] [C2TEST] INFO c2.observe.title_probe 100 Campaign title probe state=2 next=5 phase=0
+[2026-12-24 19:38:55.871] [C2TEST] INFO c2.observe.selector_confirmation 101 selector confirmation phase=0 index=3
+[2026-12-24 19:38:55.871] [C2TEST] INFO c2.observe.campaign_picker 102 Campaign picker interactive
+[2026-12-24 19:38:55.871] [C2TEST] INFO c2.observe.training_state 104 Training state unknown
+[2026-12-24 19:38:56.227] [C2TEST] INFO c2.observe.title_probe 200 Campaign title probe state=3 next=-1 phase=40 title=1 scene=1 component_count=66 selector_index=47 selector=1 background=0
+[2026-12-24 19:38:56.227] [C2TEST] INFO c2.observe.title_probe 201 Campaign title probe state=3 next=-1 phase=41 title=1 scene=1 component_count=66 selector_index=47 selector=1 background=0
+[2026-12-24 19:38:56.227] [C2TEST] INFO c2.observe.title_probe 202 Campaign title probe state=3 next=-1 phase=13 title=1 scene=1 component_count=66 selector_index=47 selector=1 background=0
+[2026-12-24 19:52:20.740] [C2TEST] LOG_OPEN path=J:\content\DSHWorkFlow\忍龙4MOD管理器\多人联机项目\artifacts\gates\c2-read\observer-test\observer-test.log
+[2026-12-24 19:52:20.740] [C2TEST] INFO c2.observe.start mode=read-only-tail input=J:\content\DSHWorkFlow\忍龙4MOD管理器\多人联机项目\artifacts\gates\c2-read\observer-test\fake-DINPUT8.log offset=0
+[2026-12-24 19:52:21.097] [C2TEST] INFO c2.observe.title_probe 100 Campaign title probe state=2 next=5 phase=0
+[2026-12-24 19:52:21.097] [C2TEST] INFO c2.observe.selector_confirmation 101 selector confirmation phase=0 index=3
+[2026-12-24 19:52:21.098] [C2TEST] INFO c2.observe.campaign_picker 102 Campaign picker interactive
+[2026-12-24 19:52:21.098] [C2TEST] INFO c2.observe.training_state 104 Training state unknown
+[2026-12-24 19:52:21.456] [C2TEST] INFO c2.observe.title_probe 200 Campaign title probe state=3 next=-1 phase=40 title=1 scene=1 component_count=66 selector_index=47 selector=1 background=0
+[2026-12-24 19:52:21.456] [C2TEST] INFO c2.observe.title_probe 201 Campaign title probe state=3 next=-1 phase=41 title=1 scene=1 component_count=66 selector_index=47 selector=1 background=0
+[2026-12-24 19:52:21.456] [C2TEST] INFO c2.observe.title_probe 202 Campaign title probe state=3 next=-1 phase=13 title=1 scene=1 component_count=66 selector_index=47 selector=1 background=0
+[2026-12-24 19:52:21.815] [C2TEST] INFO c2.observe.title_probe 203 Campaign title probe state=9 next=-1 phase=1 title=1 scene=1 component_count=66 selector_index=47 selector=1 background=0

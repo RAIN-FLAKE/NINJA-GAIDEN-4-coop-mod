@@ -1,0 +1,39 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v10.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v10.0": {
+      "Ng4ModManager.SelfTest/0.2.0": {
+        "dependencies": {
+          "Ng4ModManager.Core": "0.2.0"
+        },
+        "runtime": {
+          "Ng4ModManager.SelfTest.dll": {}
+        }
+      },
+      "Ng4ModManager.Core/0.2.0": {
+        "runtime": {
+          "Ng4ModManager.Core.dll": {
+            "assemblyVersion": "0.2.0.0",
+            "fileVersion": "0.2.0.0"
+          }
+        }
+      }
+    }
+  },
+  "libraries": {
+    "Ng4ModManager.SelfTest/0.2.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "Ng4ModManager.Core/0.2.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}

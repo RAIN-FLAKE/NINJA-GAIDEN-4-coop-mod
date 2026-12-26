@@ -1,0 +1,22 @@
+{
+  "spec": "ng4mm-mod/1",
+  "id": "ng4-spawn-b9",
+  "name": "NG4 阶段B · 全内存定位 B9（生成前后扫 PlayerControlBehavior）",
+  "version": "0.9.0",
+  "author": "NG4 Co-op project",
+  "kind": "ng4-steam-coop",
+  "description": "B9 只读定位：恢复 B5 的关卡内一次性生成 + 正确 Transform；在调用 builder 前后各一次扫描本进程可读写私有内存，统计等于 0x220DE98（PlayerControlBehavior vtable）的 qword 并找出新出现的实例。B8 已排除 10 个对象根的直接字段；B9 把范围扩大到全部私有可读内存。无新 Hook、不冻结/不清空；请备份存档。",
+  "tags": ["功能实验", "阶段B", "生成", "B9", "全内存扫描", "PlayerControlBehavior"],
+  "sortOrder": 78,
+  "gameBuild": "22187166",
+  "dependencies": [],
+  "modules": [
+    {
+      "id": "winmm-spawn-b9",
+      "type": "native-proxy",
+      "description": "独立 WINMM 生成试验 B9：B5 生成+Transform，前后只读私有内存扫描 PlayerControlBehavior vtable 实例。",
+      "targetPath": "WINMM.dll",
+      "sourcePath": "modules/winmm-spawn-b9/payload/WINMM.dll"
+    }
+  ]
+}

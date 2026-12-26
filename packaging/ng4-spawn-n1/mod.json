@@ -1,0 +1,22 @@
+{
+  "spec": "ng4mm-mod/1",
+  "id": "ng4-spawn-n1",
+  "name": "NG4 原生NPC · N1（NpcManager→NpcSpawnerComponent 原厂生成）",
+  "version": "0.11.0",
+  "author": "NG4 Co-op project",
+  "kind": "ng4-steam-coop",
+  "description": "N1 原型：进入关卡后，用当前 ctx 调 0x5231A0 取 app::npc::NpcManager，遍历 +0xCA0 的已登记 NpcSpawnerComponent，记录 gate 与 CharacterSet 状态；选第一个 gate==1 且 byte+0x301!=0 的组件，调用其原厂 0x507780/0x507760 触发原生 NPC 生成状态机。不再复制玩家模板、不写 PM 字段。请备份存档；可能仍是实验性并可能崩溃。",
+  "tags": ["功能实验", "阶段C", "原生NPC", "N1", "NpcSpawnerComponent", "NpcManager"],
+  "sortOrder": 80,
+  "gameBuild": "22187166",
+  "dependencies": [],
+  "modules": [
+    {
+      "id": "winmm-spawn-n1",
+      "type": "native-proxy",
+      "description": "N1 原生 NPC 原型：NpcManager+0xCA0 列表只读枚举 + 原厂 NpcSpawnerComponent 生成状态机触发。",
+      "targetPath": "WINMM.dll",
+      "sourcePath": "modules/winmm-spawn-n1/payload/WINMM.dll"
+    }
+  ]
+}

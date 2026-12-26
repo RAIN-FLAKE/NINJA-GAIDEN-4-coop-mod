@@ -1,0 +1,22 @@
+{
+  "spec": "ng4mm-mod/1",
+  "id": "ng4-spawn-b5",
+  "name": "NG4 阶段B · 关卡内生成 B5（正确 Transform 来源）",
+  "version": "0.5.0",
+  "author": "NG4 Co-op project",
+  "kind": "ng4-steam-coop",
+  "description": "B5 修正：B4 误用 0x84840 返回的 Behavior 充当 Transform 对象（state=0）。B5 按 0x62b9f0 原版生成后放置代码，使用 0x1284070(entity) 即 [entity+0x750] 对象，+0x110 才是 Transform；用 0x1273990/0x1273930 复制当前主角位置/旋转。其余关卡内一次性 0x12da2b0 触发相同；会改变游戏状态且可能崩溃，请先用备份存档。",
+  "tags": ["功能实验", "阶段B", "生成", "B5", "Transform"],
+  "sortOrder": 74,
+  "gameBuild": "22187166",
+  "dependencies": [],
+  "modules": [
+    {
+      "id": "winmm-spawn-b5",
+      "type": "native-proxy",
+      "description": "独立 WINMM 生成试验 B5：关卡内一次性 Entity 创建，再用原版 entity+0x750 对象复制主角位置/旋转。",
+      "targetPath": "WINMM.dll",
+      "sourcePath": "modules/winmm-spawn-b5/payload/WINMM.dll"
+    }
+  ]
+}

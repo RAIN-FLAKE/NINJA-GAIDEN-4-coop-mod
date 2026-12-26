@@ -1,0 +1,28 @@
+{
+  "spec": "ng4mm-mod/1",
+  "id": "ng4-p2-probe-x3",
+  "name": "NG4 P2 Probe X3（安全武器trace + P2旁路）",
+  "version": "0.14.0",
+  "author": "NG4 Co-op project",
+  "kind": "ng4-steam-coop",
+  "description": "X3：修复X2黑屏——weapon hook不再调用0xA15A0等游戏函数（只读self+0x8054并调用原函数；context/manager只在X1探针已得到context后读取）。其余同X2：X1探针、P2模板克隆、N1d NPC、P2旁路默认开。请用备份/可丢弃存档。",
+  "tags": [
+    "功能实验",
+    "阶段C",
+    "P2探针",
+    "武器切换",
+    "X3"
+  ],
+  "sortOrder": 92,
+  "gameBuild": "22187166",
+  "dependencies": [],
+  "modules": [
+    {
+      "id": "winmm-p2-probe-x3",
+      "type": "native-proxy",
+      "description": "X3：安全武器切换trace + P2旁路；保留X1探针/P2模板克隆/N1d。",
+      "targetPath": "WINMM.dll",
+      "sourcePath": "modules/winmm-p2-probe-x3/payload/WINMM.dll"
+    }
+  ]
+}

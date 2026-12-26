@@ -1,0 +1,22 @@
+{
+  "spec": "ng4mm-mod/1",
+  "id": "ng4-readonly-diag-a15",
+  "name": "NG4 阶段A · 只读诊断 A1.5（Entity 分配反查）",
+  "version": "1.0.5",
+  "author": "NG4 Co-op project",
+  "kind": "ng4-steam-coop",
+  "description": "A1.5：在 A1.4 的四个只读 Hook 基础上，增加 65,536 条 Entity 分配环形历史。pm.state 真正 changed=1 时按 Entity 指针反查分配记录，输出 pm.alloc_match found/seq/caller/tid/args。仍不生成 NPC、不改对象、不联网。",
+  "tags": ["诊断", "只读", "阶段A", "A1.5"],
+  "sortOrder": 66,
+  "gameBuild": "22187166",
+  "dependencies": [],
+  "modules": [
+    {
+      "id": "winmm-readonly-diag-a15",
+      "type": "native-proxy",
+      "description": "独立 WINMM 只读诊断代理 A1.5：仅转发系统 WINMM 导出，运行一个诊断 worker 线程。",
+      "targetPath": "WINMM.dll",
+      "sourcePath": "modules/winmm-readonly-diag-a15/payload/WINMM.dll"
+    }
+  ]
+}

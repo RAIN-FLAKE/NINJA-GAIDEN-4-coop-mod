@@ -1,0 +1,14 @@
+[2026-12-24 18:11:19.667] [WINMM] LOG_OPEN path=J:\content\DSHWorkFlow\忍龙4MOD管理器\多人联机项目\artifacts\gates\a-probe-playsound\with-proxy\Ng4Coop\ng4coop.log
+[2026-12-24 18:11:19.667] [WINMM] INFO winmm.loaded version=0.1.0-probe pid=30724 module=J:\content\DSHWorkFlow\忍龙4MOD管理器\多人联机项目\artifacts\gates\a-probe-playsound\with-proxy
+[2026-12-24 18:11:19.671] [WINMM] INFO overlay.disabled_by_environment
+[2026-12-24 18:11:19.931] [WINMM] INFO winmm.forward timeGetDevCaps value=8
+[2026-12-24 18:11:19.934] [WINMM] INFO winmm.forward timeBeginPeriod value=1
+[2026-12-24 18:11:19.937] [WINMM] INFO winmm.forward timeEndPeriod value=1
+[2026-12-24 18:11:19.942] [WINMM] INFO winmm.forward PlaySoundW value=0
+[2026-12-24 18:21:36.550] [WINMM] LOG_OPEN path=J:\content\DSHWorkFlow\忍龙4MOD管理器\多人联机项目\artifacts\gates\a-probe-playsound\with-proxy\Ng4Coop\ng4coop.log
+[2026-12-24 18:21:36.550] [WINMM] INFO winmm.loaded version=0.1.0-probe pid=31960 module=J:\content\DSHWorkFlow\忍龙4MOD管理器\多人联机项目\artifacts\gates\a-probe-playsound\with-proxy
+[2026-12-24 18:21:36.552] [WINMM] INFO overlay.disabled_by_environment
+[2026-12-24 18:21:36.803] [WINMM] INFO winmm.forward timeGetDevCaps value=8
+[2026-12-24 18:21:36.806] [WINMM] INFO winmm.forward timeBeginPeriod value=1
+[2026-12-24 18:21:36.807] [WINMM] INFO winmm.forward timeEndPeriod value=1
+[2026-12-24 18:21:36.809] [WINMM] INFO winmm.forward PlaySoundW value=0

@@ -1,0 +1,30 @@
+{
+  "spec": "ng4mm-mod/1",
+  "id": "ng4-p2-probe-x1",
+  "name": "NG4 P2 Probe X1（内存探针 + P2模板克隆 + N1d独立NPC）",
+  "version": "0.12.0",
+  "author": "NG4 Co-op project",
+  "kind": "ng4-steam-coop",
+  "description": "X1 一次性验证：进入可操作关卡后自动/按 F8 触发。先只读探针：读当前 Pl0000Impl(HP 0x3C8/0x3CC)、输入子对象 +0xBD0、handle@+0x4F8 经 0x1271390 解出的容器 count、.data 索引 0x2925410/0x29286C0、PM+0xC8；再调 0x12DA2B0(ctx, 0x12BF3C0(PM+0x38)) 生成第二份玩家模板(不写 PM 当前玩家)，读它的 HP/input 并复制 Transform；最后跑 N1d 的原生 NPC spawn 路径。请用备份/可丢弃存档。",
+  "tags": [
+    "功能实验",
+    "阶段C",
+    "P2探针",
+    "内存探针",
+    "P2模板克隆",
+    "N1d",
+    "NpcManager"
+  ],
+  "sortOrder": 90,
+  "gameBuild": "22187166",
+  "dependencies": [],
+  "modules": [
+    {
+      "id": "winmm-p2-probe-x1",
+      "type": "native-proxy",
+      "description": "X1：只读内存探针 + 玩家模板 P2 克隆 + N1d 原生 NPC 生成。",
+      "targetPath": "WINMM.dll",
+      "sourcePath": "modules/winmm-p2-probe-x1/payload/WINMM.dll"
+    }
+  ]
+}

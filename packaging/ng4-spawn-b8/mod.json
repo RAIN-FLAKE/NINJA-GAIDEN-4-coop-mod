@@ -1,0 +1,22 @@
+{
+  "spec": "ng4mm-mod/1",
+  "id": "ng4-spawn-b8",
+  "name": "NG4 阶段B · 定位 B8（扫描真正的 PlayerControlBehavior）",
+  "version": "0.8.0",
+  "author": "NG4 Co-op project",
+  "kind": "ng4-steam-coop",
+  "description": "B8 只读定位：恢复 B5 的关卡内一次性生成 + 正确 Transform；生成后不调用任何清空/冻结，只扫描新与当前 Entity、Pl0000 wrapper/Impl、BehaviorComponent、aux 的指针字段，找 vtable==0x220DE98 的真正 app::PlayerControlBehavior 实例并写日志。用于替代失败的 B7 字段假设。",
+  "tags": ["功能实验", "阶段B", "生成", "B8", "只读扫描", "PlayerControlBehavior"],
+  "sortOrder": 77,
+  "gameBuild": "22187166",
+  "dependencies": [],
+  "modules": [
+    {
+      "id": "winmm-spawn-b8",
+      "type": "native-proxy",
+      "description": "独立 WINMM 生成试验 B8：B5 生成+Transform，之后只读扫描 PlayerControlBehavior vtable 实例。",
+      "targetPath": "WINMM.dll",
+      "sourcePath": "modules/winmm-spawn-b8/payload/WINMM.dll"
+    }
+  ]
+}

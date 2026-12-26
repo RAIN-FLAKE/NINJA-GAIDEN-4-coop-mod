@@ -1,0 +1,29 @@
+{
+  "spec": "ng4mm-mod/1",
+  "id": "ng4-spawn-n1d",
+  "name": "NG4 原生NPC · N1d（N1c + 出生Entity Transform探测/复制玩家位置）",
+  "version": "0.11.3",
+  "author": "NG4 Co-op project",
+  "kind": "ng4-steam-coop",
+  "description": "N1d：N1c 已验证 CharacterSet 状态机、0x502D80 和 builder 都执行；state10 EntityId 出现2–4秒后由0x502AF0清零。静态发现 0x502D80/0x12DA2B0 可达树里没有任何 Transform setter，怀疑生成在默认位置。N1d 在 state10 非0时解出 Entity、读 vtable/aux[+0x750]/Transform state，打印 NPC/玩家/spawner 坐标，并用 B5 验证过的 0x1273990/0x1273930 把玩家位置旋转复制给 NPC。请备份存档。",
+  "tags": [
+    "功能实验",
+    "阶段C",
+    "原生NPC",
+    "N1",
+    "NpcSpawnerComponent",
+    "NpcManager"
+  ],
+  "sortOrder": 83,
+  "gameBuild": "22187166",
+  "dependencies": [],
+  "modules": [
+    {
+      "id": "winmm-spawn-n1d",
+      "type": "native-proxy",
+      "description": "N1d：N1c 原生NPC生成+在 EntityId 有效时探测NPC Transform并把玩家位置复制给NPC。",
+      "targetPath": "WINMM.dll",
+      "sourcePath": "modules/winmm-spawn-n1d/payload/WINMM.dll"
+    }
+  ]
+}

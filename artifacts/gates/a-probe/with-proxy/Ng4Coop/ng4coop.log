@@ -1,0 +1,17 @@
+[2026-12-24 17:40:43.822] [WINMM] LOG_OPEN path=J:\content\DSHWorkFlow\忍龙4MOD管理器\多人联机项目\artifacts\gates\a-probe\with-proxy\Ng4Coop\ng4coop.log
+[2026-12-24 17:40:43.822] [WINMM] INFO winmm.loaded version=0.1.0-probe pid=32100 module=J:\content\DSHWorkFlow\忍龙4MOD管理器\多人联机项目\artifacts\gates\a-probe\with-proxy
+[2026-12-24 17:40:43.826] [WINMM] INFO winmm.forward timeBeginPeriod value=1
+[2026-12-24 17:40:43.830] [WINMM] INFO overlay.disabled_by_environment
+[2026-12-24 17:40:43.835] [WINMM] INFO winmm.forward timeEndPeriod value=1
+[2026-12-24 17:41:08.752] [WINMM] LOG_OPEN path=J:\content\DSHWorkFlow\忍龙4MOD管理器\多人联机项目\artifacts\gates\a-probe\with-proxy\Ng4Coop\ng4coop.log
+[2026-12-24 17:41:08.752] [WINMM] INFO winmm.loaded version=0.1.0-probe pid=11656 module=J:\content\DSHWorkFlow\忍龙4MOD管理器\多人联机项目\artifacts\gates\a-probe\with-proxy
+[2026-12-24 17:41:08.754] [WINMM] INFO overlay.disabled_by_environment
+[2026-12-24 17:41:09.014] [WINMM] INFO winmm.forward timeGetDevCaps value=8
+[2026-12-24 17:41:09.017] [WINMM] INFO winmm.forward timeBeginPeriod value=1
+[2026-12-24 17:41:09.018] [WINMM] INFO winmm.forward timeEndPeriod value=1
+[2026-12-24 17:45:12.385] [WINMM] LOG_OPEN path=J:\content\DSHWorkFlow\忍龙4MOD管理器\多人联机项目\artifacts\gates\a-probe\with-proxy\Ng4Coop\ng4coop.log
+[2026-12-24 17:45:12.385] [WINMM] INFO winmm.loaded version=0.1.0-probe pid=10484 module=J:\content\DSHWorkFlow\忍龙4MOD管理器\多人联机项目\artifacts\gates\a-probe\with-proxy
+[2026-12-24 17:45:12.387] [WINMM] INFO overlay.disabled_by_environment
+[2026-12-24 17:45:12.640] [WINMM] INFO winmm.forward timeGetDevCaps value=8
+[2026-12-24 17:45:12.643] [WINMM] INFO winmm.forward timeBeginPeriod value=1
+[2026-12-24 17:45:12.644] [WINMM] INFO winmm.forward timeEndPeriod value=1

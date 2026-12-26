@@ -1,0 +1,29 @@
+{
+  "spec": "ng4mm-mod/1",
+  "id": "ng4-p2-probe-x7",
+  "name": "NG4 P2 Probe X7（用P2自己的EntityId绑binder）",
+  "version": "0.18.0",
+  "author": "NG4 Co-op project",
+  "kind": "ng4-steam-coop",
+  "description": "X7：同X6但binder eid改用P2自己的EntityId (new_entity+0xC0 store, +0xC8 token)，而不是0x1288A40(wrapper)返回的(P1旧identity)。含HP=4000、canary、action flags快照；无0x608730 hook。",
+  "tags": [
+    "功能实验",
+    "阶段C",
+    "P2探针",
+    "X7",
+    "binder",
+    "own-eid"
+  ],
+  "sortOrder": 96,
+  "gameBuild": "22187166",
+  "dependencies": [],
+  "modules": [
+    {
+      "id": "winmm-p2-probe-x7",
+      "type": "native-proxy",
+      "description": "X7：用 P2 自己的 EntityId 调 binder 0x613860",
+      "targetPath": "WINMM.dll",
+      "sourcePath": "modules/winmm-p2-probe-x7/payload/WINMM.dll"
+    }
+  ]
+}

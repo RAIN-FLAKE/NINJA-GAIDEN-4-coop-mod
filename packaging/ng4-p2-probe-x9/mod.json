@@ -1,0 +1,28 @@
+{
+  "spec": "ng4mm-mod/1",
+  "id": "ng4-p2-probe-x9",
+  "name": "NG4 P2 Probe X9（X8 + analog 输入隔离）",
+  "version": "0.20.0",
+  "author": "NG4 Co-op project",
+  "kind": "ng4-steam-coop",
+  "description": "X9：在 X8 action flags 清零基础上，再把 P2 input table 的 analog floats (+0x78..0x8c) 清零，并把这些 floats 打进 x9.snap。验移动是否走 analog 通道。",
+  "tags": [
+    "功能实验",
+    "阶段C",
+    "P2探针",
+    "X9",
+    "移动隔离"
+  ],
+  "sortOrder": 98,
+  "gameBuild": "22187166",
+  "dependencies": [],
+  "modules": [
+    {
+      "id": "winmm-p2-probe-x9",
+      "type": "native-proxy",
+      "description": "X9：0x6AFD70 -> flags + analog floats override",
+      "targetPath": "WINMM.dll",
+      "sourcePath": "modules/winmm-p2-probe-x9/payload/WINMM.dll"
+    }
+  ]
+}

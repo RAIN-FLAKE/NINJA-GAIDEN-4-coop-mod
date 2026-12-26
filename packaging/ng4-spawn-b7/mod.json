@@ -1,0 +1,22 @@
+{
+  "spec": "ng4mm-mod/1",
+  "id": "ng4-spawn-b7",
+  "name": "NG4 阶段B · 行为层解耦 B7（清空新八云当前 behavior）",
+  "version": "0.7.0",
+  "author": "NG4 Co-op project",
+  "kind": "ng4-steam-coop",
+  "description": "B7 验证：沿用 B5 的关卡内一次性生成+正确 Transform；不再冻结 Pl0000Impl::update，只对新八云的 pt::engine::game::BehaviorComponent 调用其 vtable 槽10（0x15dc700）结束并清空当前 behavior。若输入停止而动画/物理还在，则找到行为层输入开关，为独立控制/AI 做准备。会改变游戏状态且可能崩溃，请先用备份存档。",
+  "tags": ["功能实验", "阶段B", "生成", "B7", "BehaviorComponent"],
+  "sortOrder": 76,
+  "gameBuild": "22187166",
+  "dependencies": [],
+  "modules": [
+    {
+      "id": "winmm-spawn-b7",
+      "type": "native-proxy",
+      "description": "独立 WINMM 生成试验 B7：B5 生成+Transform 后只清空新 BehaviorComponent 的当前 behavior。",
+      "targetPath": "WINMM.dll",
+      "sourcePath": "modules/winmm-spawn-b7/payload/WINMM.dll"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+[2026-12-24 17:35:05.143] [DEVHOST] LOG_OPEN path=J:\content\DSHWorkFlow\忍龙4MOD管理器\多人联机项目\artifacts\ui-prototype\smoke-data\ng4coop-dev.log
+[2026-12-24 17:35:05.143] [DEVHOST] INFO devhost.start
+[2026-12-24 17:35:05.242] [DEVHOST] INFO overlay.shown
+[2026-12-24 17:35:05.257] [DEVHOST] INFO ui.smoke create_room ok=1 phase=1
+[2026-12-24 17:35:05.264] [DEVHOST] INFO ui.smoke host_ready ok=1 phase=1
+[2026-12-24 17:35:05.276] [DEVHOST] INFO ui.smoke friend_join ok=1 phase=1
+[2026-12-24 17:35:05.279] [DEVHOST] INFO ui.dev.friend_step phase=1
+[2026-12-24 17:35:05.285] [DEVHOST] INFO ui.smoke friend_ready ok=1 phase=1
+[2026-12-24 17:35:05.292] [DEVHOST] INFO ui.smoke story_mode ok=1 phase=2
+[2026-12-24 17:35:05.296] [DEVHOST] INFO ui.smoke host_character ok=1 phase=2
+[2026-12-24 17:35:05.298] [DEVHOST] INFO ui.dev.friend_step phase=3
+[2026-12-24 17:35:05.303] [DEVHOST] INFO ui.smoke friend_character ok=1 phase=3
+[2026-12-24 17:35:05.315] [DEVHOST] INFO ui.smoke story_save ok=1 phase=11
+[2026-12-24 17:35:05.319] [DEVHOST] INFO ui.smoke cutscene_begin ok=1 phase=12
+[2026-12-24 17:35:05.321] [DEVHOST] INFO ui.dev.friend_step phase=12
+[2026-12-24 17:35:05.325] [DEVHOST] INFO ui.smoke friend_cutscene_ready ok=1 phase=12
+[2026-12-24 17:35:05.331] [DEVHOST] INFO ui.smoke host_skip ok=1 phase=13
+[2026-12-24 17:35:05.337] [DEVHOST] INFO ui.smoke host_world_ready ok=1 phase=13
+[2026-12-24 17:35:05.341] [DEVHOST] INFO ui.smoke host_world_sync ok=1 phase=13
+[2026-12-24 17:35:05.343] [DEVHOST] INFO ui.dev.friend_step phase=13
+[2026-12-24 17:35:05.347] [DEVHOST] INFO ui.dev.friend_step phase=13
+[2026-12-24 17:35:05.353] [DEVHOST] INFO ui.smoke friend_world_sync ok=1 phase=13
+[2026-12-24 17:35:05.358] [DEVHOST] INFO ui.smoke release_go ok=1 phase=14
+[2026-12-24 17:35:05.362] [DEVHOST] INFO overlay.hidden
+[2026-12-24 17:35:05.375] [DEVHOST] INFO ui.smoke.result PASS
+[2026-12-24 17:35:05.378] [DEVHOST] INFO devhost.smoke ok
+[2026-12-24 17:35:22.902] [DEVHOST] LOG_OPEN path=J:\content\DSHWorkFlow\忍龙4MOD管理器\多人联机项目\artifacts\ui-prototype\smoke-data\ng4coop-dev.log
+[2026-12-24 17:35:22.902] [DEVHOST] INFO devhost.start
+[2026-12-24 17:35:22.946] [DEVHOST] INFO overlay.shown
+[2026-12-24 17:35:23.124] [DEVHOST] INFO ui.smoke insert_hides ok=0 phase=0
+[2026-12-24 17:35:23.295] [DEVHOST] INFO ui.smoke insert_shows ok=1 phase=0
+[2026-12-24 17:35:23.299] [DEVHOST] INFO ui.smoke create_room ok=1 phase=1
+[2026-12-24 17:35:23.303] [DEVHOST] INFO ui.smoke host_ready ok=1 phase=1
+[2026-12-24 17:35:23.307] [DEVHOST] INFO ui.smoke friend_join ok=1 phase=1
+[2026-12-24 17:35:23.308] [DEVHOST] INFO ui.dev.friend_step phase=1
+[2026-12-24 17:35:23.314] [DEVHOST] INFO ui.smoke friend_ready ok=1 phase=1
+[2026-12-24 17:35:23.318] [DEVHOST] INFO ui.smoke story_mode ok=1 phase=2
+[2026-12-24 17:35:23.322] [DEVHOST] INFO ui.smoke host_character ok=1 phase=2
+[2026-12-24 17:35:23.324] [DEVHOST] INFO ui.dev.friend_step phase=3
+[2026-12-24 17:35:23.332] [DEVHOST] INFO ui.smoke friend_character ok=1 phase=3
+[2026-12-24 17:35:23.338] [DEVHOST] INFO ui.smoke story_save ok=1 phase=11
+[2026-12-24 17:35:23.343] [DEVHOST] INFO ui.smoke cutscene_begin ok=1 phase=12
+[2026-12-24 17:35:23.345] [DEVHOST] INFO ui.dev.friend_step phase=12
+[2026-12-24 17:35:23.349] [DEVHOST] INFO ui.smoke friend_cutscene_ready ok=1 phase=12
+[2026-12-24 17:35:23.354] [DEVHOST] INFO ui.smoke host_skip ok=1 phase=13
+[2026-12-24 17:35:23.360] [DEVHOST] INFO ui.smoke host_world_ready ok=1 phase=13
+[2026-12-24 17:35:23.365] [DEVHOST] INFO ui.smoke host_world_sync ok=1 phase=13
+[2026-12-24 17:35:23.367] [DEVHOST] INFO ui.dev.friend_step phase=13
+[2026-12-24 17:35:23.372] [DEVHOST] INFO ui.dev.friend_step phase=13
+[2026-12-24 17:35:23.377] [DEVHOST] INFO ui.smoke friend_world_sync ok=1 phase=13
+[2026-12-24 17:35:23.381] [DEVHOST] INFO ui.smoke release_go ok=1 phase=14
+[2026-12-24 17:35:23.388] [DEVHOST] INFO overlay.hidden
+[2026-12-24 17:35:23.403] [DEVHOST] INFO ui.smoke.result FAIL
+[2026-12-24 17:35:23.405] [DEVHOST] INFO devhost.smoke failed

@@ -1,0 +1,22 @@
+{
+  "spec": "ng4mm-mod/1",
+  "id": "ng4-spawn-b2",
+  "name": "NG4 阶段B · 关卡内生成 B2（F8 / 场景切换触发）",
+  "version": "0.2.0",
+  "author": "NG4 Co-op project",
+  "kind": "ng4-steam-coop",
+  "description": "B2 一次性功能实验：沿用已成功的 0x12da2b0(ctx, template) 路线，但不在初始主菜单生成。进入关卡后若 PlayerManager token 或场景 context 变化则自动等待 120 次回调后生成；否则在可操作关卡按一次 F8 触发。每进程只调用一次，会改变游戏状态且可能崩溃；请先备份存档。",
+  "tags": ["功能实验", "阶段B", "生成", "B2", "关卡内"],
+  "sortOrder": 71,
+  "gameBuild": "22187166",
+  "dependencies": [],
+  "modules": [
+    {
+      "id": "winmm-spawn-b2",
+      "type": "native-proxy",
+      "description": "独立 WINMM 生成试验 B2：仅转发导出；关卡内一次性通用 Entity 创建调用。",
+      "targetPath": "WINMM.dll",
+      "sourcePath": "modules/winmm-spawn-b2/payload/WINMM.dll"
+    }
+  ]
+}

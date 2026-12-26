@@ -1,0 +1,22 @@
+{
+  "spec": "ng4mm-mod/1",
+  "id": "ng4-readonly-diag-a13",
+  "name": "NG4 阶段A · 只读诊断 A1.3（48 帧深栈）",
+  "version": "1.0.3",
+  "author": "NG4 Co-op project",
+  "kind": "ng4-steam-coop",
+  "description": "A1.3：在 A1.2 已通过的全部 14 条 padding-independent AOB 基础上，把 backtrace 扩到最多 48 帧；pm.state 增加 entity_vtable_rva / behavior_vtable_rva。仍为只读观察，不生成 NPC、不改对象、不联网。",
+  "tags": ["诊断", "只读", "阶段A", "A1.3"],
+  "sortOrder": 64,
+  "gameBuild": "22187166",
+  "dependencies": [],
+  "modules": [
+    {
+      "id": "winmm-readonly-diag-a13",
+      "type": "native-proxy",
+      "description": "独立 WINMM 只读诊断代理 A1.3：仅转发系统 WINMM 导出，运行一个诊断 worker 线程。",
+      "targetPath": "WINMM.dll",
+      "sourcePath": "modules/winmm-readonly-diag-a13/payload/WINMM.dll"
+    }
+  ]
+}

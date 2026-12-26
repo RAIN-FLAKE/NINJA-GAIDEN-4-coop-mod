@@ -1,0 +1,28 @@
+{
+  "spec": "ng4mm-mod/1",
+  "id": "ng4-p2-probe-x2",
+  "name": "NG4 P2 Probe X2（武器切换追踪 + P2旁路 + X1探针）",
+  "version": "0.13.0",
+  "author": "NG4 Co-op project",
+  "kind": "ng4-steam-coop",
+  "description": "X2：在 X1 基础上增加 0x608730 武器切换 trace hook（记 P1/P2 的 w/mgr/page/slot）并在克隆体 P2 上默认旁路武器切换调用（看 P1 是否恢复四武器/双键附加武器）。仍执行 X1 内存探针、P2模板克隆、N1d NPC。请用备份/可丢弃存档。",
+  "tags": [
+    "功能实验",
+    "阶段C",
+    "P2探针",
+    "武器切换",
+    "X2"
+  ],
+  "sortOrder": 91,
+  "gameBuild": "22187166",
+  "dependencies": [],
+  "modules": [
+    {
+      "id": "winmm-p2-probe-x2",
+      "type": "native-proxy",
+      "description": "X2：X1探针+P2模板克隆+N1d + 0x608730武器切换trace/P2旁路。",
+      "targetPath": "WINMM.dll",
+      "sourcePath": "modules/winmm-p2-probe-x2/payload/WINMM.dll"
+    }
+  ]
+}

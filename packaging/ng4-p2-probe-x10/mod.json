@@ -1,0 +1,28 @@
+{
+  "spec": "ng4mm-mod/1",
+  "id": "ng4-p2-probe-x10",
+  "name": "NG4 P2 Probe X10（只清 vec1 analog）",
+  "version": "0.21.0",
+  "author": "NG4 Co-op project",
+  "kind": "ng4-steam-coop",
+  "description": "X10：X9 只清 vec1 analog floats(0x78,0x80,0x84) + action flags；保留 vec2(0x7c,0x88,0x8c)。若移动仍断→vec1=移动；若吃药菜单副作用消失→vec2 是它来源。",
+  "tags": [
+    "功能实验",
+    "阶段C",
+    "P2探针",
+    "X10",
+    "vec1"
+  ],
+  "sortOrder": 99,
+  "gameBuild": "22187166",
+  "dependencies": [],
+  "modules": [
+    {
+      "id": "winmm-p2-probe-x10",
+      "type": "native-proxy",
+      "description": "X10：flags + only vec1 analog override",
+      "targetPath": "WINMM.dll",
+      "sourcePath": "modules/winmm-p2-probe-x10/payload/WINMM.dll"
+    }
+  ]
+}

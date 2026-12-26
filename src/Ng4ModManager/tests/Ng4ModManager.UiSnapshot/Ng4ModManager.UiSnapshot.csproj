@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <RootNamespace>Ng4ModManager.UiSnapshot</RootNamespace>
+    <AssemblyName>Ng4ModManager.UiSnapshot</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Ng4ModManager.Core\Ng4ModManager.Core.csproj" />
+    <ProjectReference Include="..\..\src\Ng4ModManager.UI\Ng4ModManager.UI.csproj" />
+  </ItemGroup>
+</Project>

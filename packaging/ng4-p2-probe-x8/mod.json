@@ -1,0 +1,28 @@
+{
+  "spec": "ng4mm-mod/1",
+  "id": "ng4-p2-probe-x8",
+  "name": "NG4 P2 Probe X8（0x6AFD70 输入隔离）",
+  "version": "0.19.0",
+  "author": "NG4 Co-op project",
+  "kind": "ng4-steam-coop",
+  "description": "X8：在X6成功基础上第五个hook 0x6AFD70（steal22），2秒后对P2的input+0x4F8 action table 63个entry的+0x14..17 flags清零 → 断共享输入（测试独立输入入口 & 武器假设）。无0x608730 hook。",
+  "tags": [
+    "功能实验",
+    "阶段C",
+    "P2探针",
+    "X8",
+    "输入隔离"
+  ],
+  "sortOrder": 97,
+  "gameBuild": "22187166",
+  "dependencies": [],
+  "modules": [
+    {
+      "id": "winmm-p2-probe-x8",
+      "type": "native-proxy",
+      "description": "X8：0x6AFD70 per-instance flag override",
+      "targetPath": "WINMM.dll",
+      "sourcePath": "modules/winmm-p2-probe-x8/payload/WINMM.dll"
+    }
+  ]
+}

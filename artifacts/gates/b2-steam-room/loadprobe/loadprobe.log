@@ -1,0 +1,3 @@
+﻿timeGetDevCaps=0 min=1 max=1000000 begin=0 end=0 sound=1
+ui_overlay_visible=1
+ui_overlay_hidden_after_esc=1

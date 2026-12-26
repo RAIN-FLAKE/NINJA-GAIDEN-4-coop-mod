@@ -1,0 +1,20 @@
+[2026-12-24 18:12:44.161] [WINMM] LOG_OPEN path=J:\content\DSHWorkFlow\忍龙4MOD管理器\多人联机项目\artifacts\gates\winmm-ui-probe\Ng4Coop\ng4coop.log
+[2026-12-24 18:12:44.161] [WINMM] INFO winmm.loaded version=0.1.0-probe pid=30704 module=J:\content\DSHWorkFlow\忍龙4MOD管理器\多人联机项目\artifacts\gates\winmm-ui-probe
+[2026-12-24 18:12:44.173] [WINMM] INFO overlay.created owner=0 size=1040x700
+[2026-12-24 18:12:44.199] [WINMM] INFO overlay.shown
+[2026-12-24 18:12:44.202] [WINMM] INFO overlay.auto_shown_for_test
+[2026-12-24 18:12:44.420] [WINMM] INFO winmm.forward timeGetDevCaps value=8
+[2026-12-24 18:12:44.424] [WINMM] INFO winmm.forward timeBeginPeriod value=1
+[2026-12-24 18:12:44.428] [WINMM] INFO winmm.forward timeEndPeriod value=1
+[2026-12-24 18:12:44.430] [WINMM] INFO winmm.forward PlaySoundW value=0
+[2026-12-24 18:12:44.435] [WINMM] INFO overlay.hidden
+[2026-12-24 18:21:36.221] [WINMM] LOG_OPEN path=J:\content\DSHWorkFlow\忍龙4MOD管理器\多人联机项目\artifacts\gates\winmm-ui-probe\Ng4Coop\ng4coop.log
+[2026-12-24 18:21:36.221] [WINMM] INFO winmm.loaded version=0.1.0-probe pid=37968 module=J:\content\DSHWorkFlow\忍龙4MOD管理器\多人联机项目\artifacts\gates\winmm-ui-probe
+[2026-12-24 18:21:36.237] [WINMM] INFO overlay.created owner=0 size=1040x700
+[2026-12-24 18:21:36.254] [WINMM] INFO overlay.shown
+[2026-12-24 18:21:36.256] [WINMM] INFO overlay.auto_shown_for_test
+[2026-12-24 18:21:36.477] [WINMM] INFO winmm.forward timeGetDevCaps value=8
+[2026-12-24 18:21:36.479] [WINMM] INFO winmm.forward timeBeginPeriod value=1
+[2026-12-24 18:21:36.481] [WINMM] INFO winmm.forward timeEndPeriod value=1
+[2026-12-24 18:21:36.482] [WINMM] INFO winmm.forward PlaySoundW value=0
+[2026-12-24 18:21:36.488] [WINMM] INFO overlay.hidden

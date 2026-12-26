@@ -1,0 +1,54 @@
+[2026-12-24 19:08:30.002] [WINMM] LOG_OPEN path=J:\content\DSHWorkFlow\忍龙4MOD管理器\多人联机项目\artifacts\gates\b2-steam-room\loadprobe\Ng4Coop\ng4coop.log
+[2026-12-24 19:08:30.002] [WINMM] INFO winmm.loaded version=0.1.0-probe pid=25032 module=J:\content\DSHWorkFlow\忍龙4MOD管理器\多人联机项目\artifacts\gates\b2-steam-room\loadprobe
+[2026-12-24 19:08:30.019] [WINMM] INFO overlay.created owner=0 size=1040x700
+[2026-12-24 19:08:30.039] [WINMM] INFO overlay.shown
+[2026-12-24 19:08:30.043] [WINMM] INFO overlay.auto_shown_for_test
+[2026-12-24 19:08:30.253] [WINMM] INFO winmm.forward timeGetDevCaps value=8
+[2026-12-24 19:08:30.256] [WINMM] INFO winmm.forward timeBeginPeriod value=1
+[2026-12-24 19:08:30.260] [WINMM] INFO winmm.forward timeEndPeriod value=1
+[2026-12-24 19:08:30.262] [WINMM] INFO winmm.forward PlaySoundW value=0
+[2026-12-24 19:08:30.267] [WINMM] INFO overlay.hidden
+[2026-12-24 19:08:30.313] [WINMM] LOG_OPEN path=J:\content\DSHWorkFlow\忍龙4MOD管理器\多人联机项目\artifacts\gates\b2-steam-room\loadprobe\Ng4Coop\ng4coop.log
+[2026-12-24 19:08:30.313] [WINMM] INFO winmm.loaded version=0.1.0-probe pid=3052 module=J:\content\DSHWorkFlow\忍龙4MOD管理器\多人联机项目\artifacts\gates\b2-steam-room\loadprobe
+[2026-12-24 19:08:30.328] [WINMM] INFO overlay.created owner=0 size=1040x700
+[2026-12-24 19:13:57.608] [WINMM] LOG_OPEN path=J:\content\DSHWorkFlow\忍龙4MOD管理器\多人联机项目\artifacts\gates\b2-steam-room\loadprobe\Ng4Coop\ng4coop.log
+[2026-12-24 19:13:57.608] [WINMM] INFO winmm.loaded version=0.1.0-probe pid=12052 module=J:\content\DSHWorkFlow\忍龙4MOD管理器\多人联机项目\artifacts\gates\b2-steam-room\loadprobe
+[2026-12-24 19:13:57.625] [WINMM] INFO overlay.created owner=0 size=1040x700
+[2026-12-24 19:13:57.644] [WINMM] INFO overlay.shown
+[2026-12-24 19:13:57.646] [WINMM] INFO overlay.auto_shown_for_test
+[2026-12-24 19:13:57.866] [WINMM] INFO winmm.forward timeGetDevCaps value=8
+[2026-12-24 19:13:57.869] [WINMM] INFO winmm.forward timeBeginPeriod value=1
+[2026-12-24 19:13:57.870] [WINMM] INFO winmm.forward timeEndPeriod value=1
+[2026-12-24 19:13:57.873] [WINMM] INFO winmm.forward PlaySoundW value=0
+[2026-12-24 19:13:57.880] [WINMM] INFO overlay.hidden
+[2026-12-24 19:13:57.933] [WINMM] LOG_OPEN path=J:\content\DSHWorkFlow\忍龙4MOD管理器\多人联机项目\artifacts\gates\b2-steam-room\loadprobe\Ng4Coop\ng4coop.log
+[2026-12-24 19:13:57.933] [WINMM] INFO winmm.loaded version=0.1.0-probe pid=36052 module=J:\content\DSHWorkFlow\忍龙4MOD管理器\多人联机项目\artifacts\gates\b2-steam-room\loadprobe
+[2026-12-24 19:13:57.953] [WINMM] INFO overlay.created owner=0 size=1040x700
+[2026-12-24 19:15:10.238] [WINMM] LOG_OPEN path=J:\content\DSHWorkFlow\忍龙4MOD管理器\多人联机项目\artifacts\gates\b2-steam-room\loadprobe\Ng4Coop\ng4coop.log
+[2026-12-24 19:15:10.238] [WINMM] INFO winmm.loaded version=0.1.0-probe pid=31528 module=J:\content\DSHWorkFlow\忍龙4MOD管理器\多人联机项目\artifacts\gates\b2-steam-room\loadprobe
+[2026-12-24 19:15:10.258] [WINMM] INFO overlay.created owner=0 size=1040x700
+[2026-12-24 19:15:10.283] [WINMM] INFO overlay.shown
+[2026-12-24 19:15:10.286] [WINMM] INFO overlay.auto_shown_for_test
+[2026-12-24 19:15:10.488] [WINMM] INFO winmm.forward timeGetDevCaps value=8
+[2026-12-24 19:15:10.492] [WINMM] INFO winmm.forward timeBeginPeriod value=1
+[2026-12-24 19:15:10.496] [WINMM] INFO winmm.forward timeEndPeriod value=1
+[2026-12-24 19:15:10.497] [WINMM] INFO winmm.forward PlaySoundW value=0
+[2026-12-24 19:15:10.508] [WINMM] INFO overlay.hidden
+[2026-12-24 19:15:10.574] [WINMM] LOG_OPEN path=J:\content\DSHWorkFlow\忍龙4MOD管理器\多人联机项目\artifacts\gates\b2-steam-room\loadprobe\Ng4Coop\ng4coop.log
+[2026-12-24 19:15:10.575] [WINMM] INFO winmm.loaded version=0.1.0-probe pid=32000 module=J:\content\DSHWorkFlow\忍龙4MOD管理器\多人联机项目\artifacts\gates\b2-steam-room\loadprobe
+[2026-12-24 19:15:10.592] [WINMM] INFO overlay.created owner=0 size=1040x700
+[2026-12-24 19:25:54.609] [WINMM] LOG_OPEN path=J:\content\DSHWorkFlow\忍龙4MOD管理器\多人联机项目\artifacts\gates\b2-steam-room\loadprobe\Ng4Coop\ng4coop.log
+[2026-12-24 19:25:54.609] [WINMM] INFO winmm.loaded version=0.1.0-probe pid=36880 module=J:\content\DSHWorkFlow\忍龙4MOD管理器\多人联机项目\artifacts\gates\b2-steam-room\loadprobe
+[2026-12-24 19:25:54.626] [WINMM] INFO overlay.created owner=0 size=1040x700
+[2026-12-24 19:25:54.643] [WINMM] INFO overlay.shown
+[2026-12-24 19:25:54.643] [WINMM] INFO overlay.auto_shown_for_test
+[2026-12-24 19:25:54.661] [WINMM] WARN c2.observe.waiting input=J:\content\DSHWorkFlow\忍龙4MOD管理器\多人联机项目\artifacts\gates\b2-steam-room\loadprobe\DINPUT8.log (silent until the helper writes its log)
+[2026-12-24 19:25:54.873] [WINMM] INFO winmm.forward timeGetDevCaps value=8
+[2026-12-24 19:25:54.873] [WINMM] INFO winmm.forward timeBeginPeriod value=1
+[2026-12-24 19:25:54.875] [WINMM] INFO winmm.forward timeEndPeriod value=1
+[2026-12-24 19:25:54.875] [WINMM] INFO winmm.forward PlaySoundW value=0
+[2026-12-24 19:25:54.878] [WINMM] INFO overlay.hidden
+[2026-12-24 19:25:54.981] [WINMM] LOG_OPEN path=J:\content\DSHWorkFlow\忍龙4MOD管理器\多人联机项目\artifacts\gates\b2-steam-room\loadprobe\Ng4Coop\ng4coop.log
+[2026-12-24 19:25:54.981] [WINMM] INFO winmm.loaded version=0.1.0-probe pid=20984 module=J:\content\DSHWorkFlow\忍龙4MOD管理器\多人联机项目\artifacts\gates\b2-steam-room\loadprobe
+[2026-12-24 19:25:54.997] [WINMM] INFO overlay.created owner=0 size=1040x700
+[2026-12-24 19:25:54.998] [WINMM] WARN c2.observe.waiting input=J:\content\DSHWorkFlow\忍龙4MOD管理器\多人联机项目\artifacts\gates\b2-steam-room\loadprobe\DINPUT8.log (silent until the helper writes its log)

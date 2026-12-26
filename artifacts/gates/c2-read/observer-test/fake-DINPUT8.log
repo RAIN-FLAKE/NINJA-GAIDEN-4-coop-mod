@@ -1,0 +1,9 @@
+100 Campaign title probe state=2 next=5 phase=0
+101 selector confirmation phase=0 index=3
+102 Campaign picker interactive
+103 ignored unrelated line
+104 Training state unknown
+200 Campaign title probe state=3 next=-1 phase=40 title=1 scene=1 component_count=66 selector_index=47 selector=1 background=0
+201 Campaign title probe state=3 next=-1 phase=41 title=1 scene=1 component_count=66 selector_index=47 selector=1 background=0
+202 Campaign title probe state=3 next=-1 phase=13 title=1 scene=1 component_count=66 selector_index=47 selector=1 background=0
+203 Campaign title probe state=9 next=-1 phase=1 title=1 scene=1 component_count=66 selector_index=47 selector=1 background=0

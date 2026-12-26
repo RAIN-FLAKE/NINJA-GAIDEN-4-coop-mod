@@ -1,0 +1,22 @@
+{
+  "spec": "ng4mm-mod/1",
+  "id": "ng4-spawn-b10",
+  "name": "NG4 阶段B · 全内存定位 B10（去截断单次扫描）",
+  "version": "0.10.0",
+  "author": "NG4 Co-op project",
+  "kind": "ng4-steam-coop",
+  "description": "B10 只读定位：沿用 B5 关卡内一次性生成 + 正确 Transform；生成完成后只做一次全私有可读内存扫描（上限 8GB，去掉 B9 的 2GB 截断），找 qword==0x220DE98 的 PlayerControlBehavior 实例并输出地址/前5个qword。无新 Hook、不冻结不清空；请备份存档。",
+  "tags": ["功能实验", "阶段B", "生成", "B10", "全内存扫描", "PlayerControlBehavior"],
+  "sortOrder": 79,
+  "gameBuild": "22187166",
+  "dependencies": [],
+  "modules": [
+    {
+      "id": "winmm-spawn-b10",
+      "type": "native-proxy",
+      "description": "独立 WINMM 生成试验 B10：B5 生成+Transform，之后一次全内存只读 PlayerControlBehavior 扫描。",
+      "targetPath": "WINMM.dll",
+      "sourcePath": "modules/winmm-spawn-b10/payload/WINMM.dll"
+    }
+  ]
+}

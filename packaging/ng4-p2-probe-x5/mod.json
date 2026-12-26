@@ -1,0 +1,28 @@
+{
+  "spec": "ng4mm-mod/1",
+  "id": "ng4-p2-probe-x5",
+  "name": "NG4 P2 Probe X5（trampoline自修复）",
+  "version": "0.16.0",
+  "author": "NG4 Co-op project",
+  "kind": "ng4-steam-coop",
+  "description": "X5：X4延迟weapon hook已进入工作但trampoline被改写成e9崩溃→每次调用前验证trampoline的16字节==hook.original，不对就重写trampoline并重新接target+16。其余同X4（X1探针、P2克隆、N1d、P2旁路）。请用备份/可丢弃存档。",
+  "tags": [
+    "功能实验",
+    "阶段C",
+    "P2探针",
+    "武器切换",
+    "X5"
+  ],
+  "sortOrder": 94,
+  "gameBuild": "22187166",
+  "dependencies": [],
+  "modules": [
+    {
+      "id": "winmm-p2-probe-x5",
+      "type": "native-proxy",
+      "description": "X5：trampoline校验自修复；其余同X4。",
+      "targetPath": "WINMM.dll",
+      "sourcePath": "modules/winmm-p2-probe-x5/payload/WINMM.dll"
+    }
+  ]
+}

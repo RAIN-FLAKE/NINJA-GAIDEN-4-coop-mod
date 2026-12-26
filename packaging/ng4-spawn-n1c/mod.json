@@ -1,0 +1,29 @@
+{
+  "spec": "ng4mm-mod/1",
+  "id": "ng4-spawn-n1c",
+  "name": "NG4 原生NPC · N1c（gate通过即触发 NpcSpawnerComponent）",
+  "version": "0.11.2",
+  "author": "NG4 Co-op project",
+  "kind": "ng4-steam-coop",
+  "description": "N1c：N1b 已验证 ctx 正确、NpcManager 可读、+0xCA0 count=1、唯一 candidate gate=1 但 b301=0。b301 只影响 0x5237F0 的登记自动触发；0x507780 本身不看 b301。N1c 选择条件改为仅 gate==1，然后调用原厂 0x507780/0x507760 走 CharacterSet 加载与 NPC 生成。仍只调用原厂方法，不写PM。请备份存档。",
+  "tags": [
+    "功能实验",
+    "阶段C",
+    "原生NPC",
+    "N1",
+    "NpcSpawnerComponent",
+    "NpcManager"
+  ],
+  "sortOrder": 82,
+  "gameBuild": "22187166",
+  "dependencies": [],
+  "modules": [
+    {
+      "id": "winmm-spawn-n1c",
+      "type": "native-proxy",
+      "description": "N1c：gate通过后直接调用 NpcSpawnerComponent 0x507780/0x507760 的原生 NPC 生成状态机。",
+      "targetPath": "WINMM.dll",
+      "sourcePath": "modules/winmm-spawn-n1c/payload/WINMM.dll"
+    }
+  ]
+}

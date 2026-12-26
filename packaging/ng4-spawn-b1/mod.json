@@ -1,0 +1,22 @@
+{
+  "spec": "ng4mm-mod/1",
+  "id": "ng4-spawn-b1",
+  "name": "NG4 阶段B · 生成试验 B1（一次性 Entity 创建）",
+  "version": "0.1.0",
+  "author": "NG4 Co-op project",
+  "kind": "ng4-steam-coop",
+  "description": "B1 一次性功能实验：保留只读观测 Hook，并在当前角色稳定有效后自动调用一次 0x12da2b0(ctx, template)，尝试生成第二个普通 Entity（含 Pl0000）。会改变游戏状态且可能崩溃，请先用备份/可丢弃存档；不联网、不写 PlayerManager 的当前角色字段。",
+  "tags": ["功能实验", "阶段B", "生成", "B1"],
+  "sortOrder": 70,
+  "gameBuild": "22187166",
+  "dependencies": [],
+  "modules": [
+    {
+      "id": "winmm-spawn-b1",
+      "type": "native-proxy",
+      "description": "独立 WINMM 生成试验 B1：转发导出；运行一次性的通用 Entity 创建调用。",
+      "targetPath": "WINMM.dll",
+      "sourcePath": "modules/winmm-spawn-b1/payload/WINMM.dll"
+    }
+  ]
+}

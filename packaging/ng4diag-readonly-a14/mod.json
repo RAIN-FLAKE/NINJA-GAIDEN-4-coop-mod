@@ -1,0 +1,22 @@
+{
+  "spec": "ng4mm-mod/1",
+  "id": "ng4-readonly-diag-a14",
+  "name": "NG4 阶段A · 只读诊断 A1.4（Entity 分配观察）",
+  "version": "1.0.4",
+  "author": "NG4 Co-op project",
+  "kind": "ng4-steam-coop",
+  "description": "A1.4：在 A1.3 基础上多一个只读 Hook，观察普通 Entity 分配器 0x12da350：caller_rva、backtrace、rcx/rdx/r8/r9、返回 Entity 指针与 vtable；pm.state 增加 alloc_match。不生成 NPC、不改对象、不联网。",
+  "tags": ["诊断", "只读", "阶段A", "A1.4"],
+  "sortOrder": 65,
+  "gameBuild": "22187166",
+  "dependencies": [],
+  "modules": [
+    {
+      "id": "winmm-readonly-diag-a14",
+      "type": "native-proxy",
+      "description": "独立 WINMM 只读诊断代理 A1.4：仅转发系统 WINMM 导出，运行一个诊断 worker 线程。",
+      "targetPath": "WINMM.dll",
+      "sourcePath": "modules/winmm-readonly-diag-a14/payload/WINMM.dll"
+    }
+  ]
+}

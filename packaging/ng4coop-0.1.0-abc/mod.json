@@ -1,0 +1,22 @@
+{
+  "spec": "ng4mm-mod/1",
+  "id": "ng4-steam-coop",
+  "name": "NG4 Co-op · 基础验证 0.1",
+  "version": "0.1.0",
+  "author": "NG4 Co-op project",
+  "kind": "ng4-steam-coop",
+  "description": "B2 真实 Steam 好友房入口：独立 WINMM 代理 + Insert 面板，支持创建/加入好友房、成员/准备与面板流程同步。原版菜单 Hook/锁定（C2）、存档隔离与战斗同步尚未接入。",
+  "tags": ["联机", "基础验证", "Insert 面板"],
+  "sortOrder": 60,
+  "gameBuild": "22187166",
+  "dependencies": [],
+  "modules": [
+    {
+      "id": "winmm-coop-proxy",
+      "type": "native-proxy",
+      "description": "独立受管 WINMM 入口：转发 WINMM 导出，加载进程内 Insert 面板与 Steam 房间后端；不接管 DINPUT8 或 dxgi。",
+      "targetPath": "WINMM.dll",
+      "sourcePath": "modules/winmm-coop-proxy/payload/WINMM.dll"
+    }
+  ]
+}

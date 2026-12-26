@@ -1,0 +1,22 @@
+{
+  "spec": "ng4mm-mod/1",
+  "id": "ng4-spawn-b4",
+  "name": "NG4 阶段B · 关卡内生成 B4（手动 Transform 链）",
+  "version": "0.4.0",
+  "author": "NG4 Co-op project",
+  "kind": "ng4-steam-coop",
+  "description": "B4 修正 B3：不再扫描 0x1272a10 小函数（运行时字节不符导致 B3 中止），改为直接按静态指针链 [behavior+0x118]->[+0x28] 读取 Transform state，然后调用已通过 AOB 的 0x1273990/0x1273930 复制当前主角的位置与旋转。其余关卡内一次性 0x12da2b0 触发与 B2 相同；会改变游戏状态且可能崩溃，请先备份存档。",
+  "tags": ["功能实验", "阶段B", "生成", "B4", "Transform"],
+  "sortOrder": 73,
+  "gameBuild": "22187166",
+  "dependencies": [],
+  "modules": [
+    {
+      "id": "winmm-spawn-b4",
+      "type": "native-proxy",
+      "description": "独立 WINMM 生成试验 B4：关卡内一次性 Entity 创建，再按指针链读取并复制主角位置/旋转。",
+      "targetPath": "WINMM.dll",
+      "sourcePath": "modules/winmm-spawn-b4/payload/WINMM.dll"
+    }
+  ]
+}
