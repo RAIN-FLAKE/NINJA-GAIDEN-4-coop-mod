@@ -4,6 +4,7 @@ Dates are local (UTC+8). Version numbers match the ZIP filenames under `dist/`.
 
 ## 2026-12-26
 
+- Docs update: Playable Ayane emphasis — it adds two playable characters (Ayane + Seori), so **four-player co-op can have four distinct characters**; status timestamp 2026-12-26: **Seori is not officially playable yet** (self-made Seori Mode Unlocker 0.1.0 proto bypasses Playable Ayane limits; not 2023PerfectDark official). Added docs/Seori-Mode-Unlocker-0.1.0-proto-原理与说明.md. No Playable Ayane binaries redistributed (their repo snapshot has no LICENSE).
 - **CE live investigation** (Cheat Engine bridge, @tindalosko/dsh-cheatengine 0.5.2; portable CE 7.5 at C:\Users\FLAKE\ce-portable-7.5).
   - Confirmed no reader of the P2 `[0x60]` previous-copy buffer (all 547/240 hits = writer 0x6AFEAB).
   - `0xE3A080` No_Access display: 0 hits during menu → shelved the old No_Access lead.

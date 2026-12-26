@@ -9,6 +9,12 @@ We can spawn a second playable character (P2) inside a single-player level and h
 
 ## Playable Ayane — provenance and compatibility (IMPORTANT)
 
+### Why it matters: **two new playable characters → four distinct characters in four-player co-op** (emphasis)
+
+**Playable Ayane adds two new playable characters to Ninja Gaiden 4 (Ayane and Seori). Even if they come without new movesets, that is a clear positive for the co-op experience: this project aims to make it possible for a four-player session to have four distinct characters, with no repeats.** That is the main reason Playable Ayane is our highest-priority co-installation / compatibility partner.
+
+> **Status timestamp: 2026-12-26.** **Seori is not officially playable yet**: Playable Ayane 2.3.2 itself does not unlock Seori as a selectable character in all modes. What "generally playable" means today is a **self-made `Seori Mode Unlocker 0.1.0 proto`** that bypasses Playable Ayane's restrictions (not an official Seori adaptation by 2023PerfectDark). Story scripts, cutscenes and forced-character sections may still break after selection; see the mechanism below and `docs/Seori-Mode-Unlocker-0.1.0-proto-原理与说明.md`.
+
 ### Provenance
 
 - Name: **Playable Ayane Overhaul V2.3.2** (commonly "Playable Ayane")
@@ -28,6 +34,23 @@ We can spawn a second playable character (P2) inside a single-player level and h
 - Playable Ayane exposes **no generic plugin interface**: its `DINPUT8.dll` has only 12 exports (DirectInput8Create and Ayane-specific bridge functions) and does not import the Steam API. Do not assume you can "just attach" a plugin to its DLL.
 
 > Full attribution and third-party statements: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+
+### Seori Mode Unlocker 0.1.0 proto — mechanism of the self-made unlock (2026-12-26)
+
+**Note: this is a prototype by this project's maintainers — not an official feature of the Playable Ayane author.** It depends on Playable Ayane **2.3.2** and game build **22187166**; it only removes the "can be selected" gate, not a full story adaptation.
+
+- **Static DINPUT8.dll patch**: fixed-length static patches on the original Playable Ayane 2.3.2 `DINPUT8.dll` (6,109,184 bytes, SHA-256 `d502495c…c7dcc78b`) — **14 patches / 137 changed bytes** (patched SHA-256 `b93c8df3…74d77675`).
+  - A/B: NOP the availability-condition jumps for the Seori row in the two character-select UIs
+  - D: character-select predicate (index 3 / `ecx==3`) returns true
+  - E: confirmation entry skips the `g58` check
+  - C: after confirm, index 3 follows the regular roster lookup path
+  - F: in normal training, `BattleSimulation rouge=0` used to clear the Seori availability flag via `xchg [g58],r12b` → 7 NOPs keep the pre-entry value
+  - G: the Seori-only `phase=1` confirmation callback's `je` was changed to 6 NOPs, ignoring the boolean return to enter phase 2
+  - H: the expected SHA-256 string for `seori_slot.dat` in the startup integrity check is changed to the patched hash (otherwise startup marks it invalid and falls back to Yakumo)
+- **Idle-motion diff on `Assets/seori_slot.dat`**: the original 14 idle keys all point to Seori NPC's original idle (bad pose); `seori-idle-motionmap` remaps the 14 MotionList UIDs to Ayane's per-weapon idles (≈4 KB diff JSON; the base file is 278,145,631 bytes — it is not a full .dat rewrite).
+- **Manager form**: two modules — `dinput8-seori-unlock` (supersede-file, replaces Playable's full DINPUT8.dll) and `seori-idle-motionmap` (delta-supersede-file on `seori_slot.dat`). While the unlocker is enabled, Playable's two entries are skipped; the other 102 files are unchanged.
+- **Why docs only here**: the Playable Ayane GitHub snapshot has **no LICENSE file** → redistribution of its modified files cannot be presumed. This repository contains **no** Playable original or patched `DINPUT8.dll` / `seori_slot.dat`; only the mechanism notes of our own unlocker.
 
 ## Where the project stands (2026-12-26)
 

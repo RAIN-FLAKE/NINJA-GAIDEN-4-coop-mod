@@ -9,6 +9,12 @@
 
 ## Playable Ayane：出处与兼容性（重点）
 
+### 为什么重要：**新增两名可玩角色 → 四人联机可以做到角色不重复**（重点）
+
+**Playable Ayane 为《忍者龙剑传4》增加了两名新的可玩角色（Ayane 与 Seori）。即便没有新招数，这对联机体验也是明确的正面增强：本项目的目标是让「四人联机时四名角色都不重复」成为可能。** 这也是我们把 Playable Ayane 视为最重要的共存 / 兼容对象、优先保证它和本项目的联动的原因。
+
+> **现状时间戳：2026-12-26。️** **Seori 目前还不算正式可玩**：Playable Ayane 2.3.2 本体并没有把 Seori 开放为全模式的可选角色。现在所谓的「通用可玩」，是靠**自制的 `Seori Mode Unlocker 0.1.0 proto`** 绕过 Playable Ayane 的限制实现的（不是 2023PerfectDark 的官方 Seori 适配）。选人后剧情脚本、过场或强制角色段仍可能出错；详见下面的原理与 `docs/Seori-Mode-Unlocker-0.1.0-proto-原理与说明.md`。
+
 ### 出处
 
 - 名称：**Playable Ayane Overhaul V2.3.2**（社区常称 “Playable Ayane”）
@@ -28,6 +34,23 @@
 - **Playable Ayane 没有通用的插件加载接口**：它的 `DINPUT8.dll` 只有 12 个导出（`DirectInput8Create` 等以及 Ayane 自己的桥接函数），不导入 Steam API；不能假设可以直接“挂”进它的 DLL。
 
 > 完整第三方声明与参考来源见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+
+
+### Seori Mode Unlocker 0.1.0 proto —— 自制解锁的原理（2026-12-26）
+
+**注意：这是本项目维护者自制的原型，不是 Playable Ayane 作者的官方功能**；依赖 Playable Ayane **2.3.2** + 游戏 build **22187166**。它只解除「可选中」的门槛，不提供完整的 Seori 剧情适配。
+
+- **DINPUT8.dll 静态补丁**：在 Playable Ayane 2.3.2 原版 `DINPUT8.dll`（6,109,184 字节，SHA-256 `d502495c…c7dcc78b`）上做保持长度的静态补丁，**14 项 / 137 个不同字节**（补丁后 SHA-256 `b93c8df3…74d77675`）。
+  - A/B：两套选人 UI 里 Seori 行可用性条件的跳转 → NOP
+  - D：选人 predicate（index 3 / `ecx==3`）直接返回 true
+  - E：确认入口跳过 `g58` 检查
+  - C：确认后索引 3 走正常名单查找路径
+  - F：普通训练 `BattleSimulation rouge=0` 原会 `xchg [g58],r12b` 清掉 Seori 可用标志 → 7 个 NOP 保留原值
+  - G：Seori 专用 `phase=1` 回调后原 `je` 回退出 → 6 个 NOP，忽略布尔返回值进入 phase2
+  - H：启动完整性校验期望的 `seori_slot.dat` SHA-256 字符串同步改成修补后哈希，否则启动会被判无效、退回八云
+- **待机动作差分（`Assets/seori_slot.dat`）**：原版 14 个待机键都指向 Seori NPC 的原始 idle（手部姿势不对）；`seori-idle-motionmap` 把 14 条 MotionList UID 改为 Ayane 的逐武器待机（约 4 KB 的差分 JSON；基线 278,145,631 字节，不是重写整个 .dat）。
+- **管理器形态**：两个模块 —— `dinput8-seori-unlock`（supersede-file，接管 Playable 的 DINPUT8.dll 整文件）和 `seori-idle-motionmap`（delta-supersede-file，对 `seori_slot.dat` 做差分）；启用时 Playable 的这两条自动跳过，其余 102 个文件不变。
+- **为什么这里只写文档**：Playable Ayane 的 GitHub 快照**没有 LICENSE 文件** → 默认不能推定可再分发其修改版。本仓库**不包含** Playable 原版或修改后的 `DINPUT8.dll`、`seori_slot.dat`；这里只有自制解锁器的原理说明。
 
 ## 项目现状（2026-12-26）
 

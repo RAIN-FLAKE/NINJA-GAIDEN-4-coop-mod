@@ -1,5 +1,11 @@
 # Third-party notices / 第三方声明
 
+## Playable Ayane 的价值（重点）与 2026-12-26 的 Seori 现状
+
+**Playable Ayane 为《忍者龙剑传4》新增了两名可玩角色（Ayane 与 Seori）。即便没有新招数，这对联机体验也是明确的正面增强：可以做到四人联机时四名角色都不重复。** 这是本项目把 Playable Ayane 列为最高优先兼容对象的主要原因。
+
+**时间戳 2026-12-26：Seori 还不算正式可玩。** Playable Ayane 2.3.2 本体并未把 Seori 开放为全模式可选；目前的“通用可玩”是本项目维护者**自制**的 `Seori Mode Unlocker 0.1.0 proto`（不是 2023PerfectDark 官方功能）绕过其限制实现的。它依赖 Playable Ayane 2.3.2 + 游戏 build 22187166，只解决选人门槛，不是完整剧情适配（过场/剧情/强制角色段仍可能出错）。原理见 `docs/Seori-Mode-Unlocker-0.1.0-proto-原理与说明.md`；**本仓库不包含**该解锁器的修改版 `DINPUT8.dll` 或 `seori_slot.dat`，因为 Playable Ayane 的 GitHub 快照没有 LICENSE 文件、不能推定可再分发它的衍生文件。
+
 本仓库的 MIT 许可证（[LICENSE](LICENSE)）**仅适用于本仓库原创的源码与文档**。以下内容不属于 MIT 范围，也不随本仓库重新分发（除明确提到的 Valve 运行库外）。
 
 ## Playable Ayane Overhaul V2.3.2 — 出处与兼容性 / provenance and compatibility

@@ -53,7 +53,7 @@
 - 0x608730 被 Playable Ayane 的 DINPUT8 完整替换（0x16BF60）→ 绝不能 hook 0x608730（X2–X5 崩溃）
 - LockOnManager 是全局单例（无 per-player）→ 锁敌未解
 - 死亡 slot19 等 gate 未完全闭
-- Playable Ayane 全兼容：未验证（详见 THIRD_PARTY_NOTICES.md）
+- Playable Ayane：新增两名可玩角色（Ayane/Seori）→ 目标四人联机角色不重复；全兼容未验证。**2026-12-26 时间戳：Seori 还不算正式可玩**——目前靠自制 Seori Mode Unlocker 0.1.0 proto 绕过限制，非作者官方。详见 THIRD_PARTY_NOTICES.md
 
 ## 下一步（static only，除非用户同意再动 live）
 
