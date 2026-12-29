@@ -2,6 +2,17 @@
 
 Dates are local (UTC+8). Version numbers match the ZIP filenames under `dist/`.
 
+## 2026-12-29 — Ng4Coop Unified 0.1.0 → 0.9.9 (current: 0.9.9, protocol v7)
+
+- **0.9.9** — M1: BlackboardManager::SendSignal (0xA1D960) world-signal sync over 244 call sites; ProgressCounter stage sync (StageSyncPacket 80B); P2 anti-door/wall-stuck guard. WINMM 1,388,032 B / ZIP 555,398 B.
+- **0.7.0–0.9.8** — iterations: guest auto-entry/loadout flow, downed→spectate→5s revive (F12), cutscene skip sync, ui_menu_lock, save_guard, WorldGate, block_p2_camera, block_p2_lockon_ui, voice bank switch, live outfit/loadout sync, world signals/progress.
+- **0.6.0** — real dual-machine fixes: no spawn on title screen; world-space movement + orientation; enemy position+HP sync (mode 2 host authoritative); new Insert lobby; protocol v3; 60 Hz.
+- **0.5.0** — 2–4 player Steam P2P star (P2/P3/P4), bidirectional enemy HP/kill sync (auto mode 1), camera lock guard, anti-infinite-fall, F3/F5.
+- **0.4.0** — enemy tracking via EmBaseImpl hooks (0x144790 / 0x144500 / 0x13E3F0), damage hooks, 60 Hz smoothing, F4 radar; EnemyBatchPacket/EnemyDamagePacket.
+- **0.1.0–0.3.x** — single unified main project `src/Ng4Coop.Unified/`; 0x60B6C0 HUD guard root-cause fix for the X11 1-second item-menu bug; hotkeys F7–F11.
+- Synced all sources, scripts, tests, docs, dist and packaging from the Gemini-maintained `多人联机项目/`; no source files modified.
+- New README pair (EN/ZH) and STATUS for 0.9.9; docs index.
+
 ## 2026-12-26
 
 - Docs update: Playable Ayane emphasis — it adds two playable characters (Ayane + Seori), so **four-player co-op can have four distinct characters**; status timestamp 2026-12-26: **Seori is not officially playable yet** (self-made Seori Mode Unlocker 0.1.0 proto bypasses Playable Ayane limits; not 2023PerfectDark official). Added docs/Seori-Mode-Unlocker-0.1.0-proto-原理与说明.md. No Playable Ayane binaries redistributed (their repo snapshot has no LICENSE).

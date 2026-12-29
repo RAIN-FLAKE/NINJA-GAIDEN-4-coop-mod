@@ -129,6 +129,18 @@ bool FlowDirector::SetReady(const std::string& id, bool ready) {
     return Ok(ready ? "已准备。" : "已取消准备。");
 }
 
+bool FlowDirector::SetLobbyCharacter(const std::string& id, const std::string& characterId) {
+    if (phase_ != Phase::RoomWaiting) return Fail("当前不处于等待房间");
+    auto it = members_.find(id);
+    if (it == members_.end()) return Fail("玩家不在房间里");
+    if (characterId.empty()) return Fail("未选择角色");
+    if (it->second.characterId != characterId) {
+        it->second.characterId = characterId;
+        it->second.ready = false;
+    }
+    return Ok("已选择本局角色。");
+}
+
 bool FlowDirector::AllMembers(bool (*predicate)(const Member&)) const {
     if (order_.empty()) return false;
     for (const auto& id : order_) {

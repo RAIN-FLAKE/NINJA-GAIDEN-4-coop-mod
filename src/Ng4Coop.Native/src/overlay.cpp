@@ -29,7 +29,15 @@ enum : int {
     A_OPEN_SORTIE = 190, A_EDIT_LOADOUT, A_CONFIRM_LOADOUT, A_START_SORTIE,
     A_SIM_CUTSCENE = 210, A_SIM_WORLD, A_SKIP_CUTSCENE, A_FINISH_CUTSCENE,
     A_HOST_WORLD_READY = 230, A_HOST_WORLD_SYNC, A_RELEASE_WORLD,
-    A_BACK_TO_ROOM = 250
+    A_BACK_TO_ROOM = 250,
+    A_SOLO_TEST_TOGGLE = 260,
+    A_TOGGLE_NET_METRICS = 261,
+    A_TOGGLE_SOLO_SAVE_GUARD = 262,
+    A_GUEST_SIM_TOGGLE = 263,
+    A_GUEST_START_NATIVE_FLOW = 264,
+    A_GUEST_REOPEN_EQUIP = 265,
+    A_TOGGLE_SOLO_DEATH_TEST = 266,
+    A_HOST_RALLY_PEERS = 267
 };
 
 struct CharacterDef {
@@ -59,18 +67,22 @@ COLORREF Blend(COLORREF a, COLORREF b, double t) {
     return RGB(r, g, bl);
 }
 
-constexpr COLORREF kBg = RGB(14, 14, 20);
-constexpr COLORREF kPanel = RGB(24, 24, 33);
-constexpr COLORREF kPanel2 = RGB(32, 31, 43);
-constexpr COLORREF kBorder = RGB(54, 50, 66);
-constexpr COLORREF kText = RGB(242, 239, 245);
-constexpr COLORREF kMuted = RGB(156, 150, 168);
-constexpr COLORREF kAccent = RGB(233, 70, 87);
-constexpr COLORREF kAccentDim = RGB(87, 33, 46);
-constexpr COLORREF kGreen = RGB(83, 214, 143);
-constexpr COLORREF kAmber = RGB(242, 190, 102);
-constexpr COLORREF kDim = RGB(96, 91, 106);
-constexpr COLORREF kBlue = RGB(106, 176, 234);
+// Authentic NINJA GAIDEN 4 Crimson Cyber-Ninja Palette (matched to game Title & Dialog UI)
+constexpr COLORREF kBg = RGB(15, 10, 19);           // Deep obsidian-plum backdrop
+constexpr COLORREF kGrid = RGB(26, 18, 33);         // Subtle cyber micro-grid
+constexpr COLORREF kPanel = RGB(22, 15, 29);        // Inner card fill
+constexpr COLORREF kPanel2 = RGB(31, 20, 39);       // Elevated / hover card fill
+constexpr COLORREF kBorder = RGB(128, 24, 44);      // Razor crimson hairline
+constexpr COLORREF kBorderDim = RGB(74, 24, 38);    // Muted crimson divider
+constexpr COLORREF kText = RGB(248, 240, 243);      // Warm ivory text
+constexpr COLORREF kMuted = RGB(182, 146, 158);     // Rose-muted secondary text
+constexpr COLORREF kAccent = RGB(230, 36, 66);      // NG4 signature scarlet-crimson
+constexpr COLORREF kAccentHi = RGB(255, 58, 88);    // Bright crimson highlight bar
+constexpr COLORREF kAccentDim = RGB(78, 16, 30);    // Deep crimson wash
+constexpr COLORREF kGreen = RGB(46, 232, 160);      // Glowing jade cyber-hex (from CHALLENGE icon)
+constexpr COLORREF kAmber = RGB(244, 188, 92);      // Warning gold
+constexpr COLORREF kDim = RGB(104, 82, 94);         // Disabled / mod-locked muted text
+constexpr COLORREF kBlue = RGB(108, 188, 240);      // Guest / info cyan
 
 bool Contains(const RECT& r, int x, int y) {
     return x >= r.left && x < r.right && y >= r.top && y < r.bottom;
@@ -160,11 +172,89 @@ void CoopOverlay::Destroy() {
         DestroyWindow(hwnd_);
         hwnd_ = nullptr;
     }
+    DestroyBgCache();
     DestroyFonts();
     if (classRegistered_) {
         UnregisterClassW(windowClass_.c_str(), instance_);
         classRegistered_ = false;
     }
+}
+
+void CoopOverlay::DestroyBgCache() {
+    if (bgCache_) {
+        DeleteObject(bgCache_);
+        bgCache_ = nullptr;
+    }
+    bgCacheW_ = 0;
+    bgCacheH_ = 0;
+}
+
+void CoopOverlay::EnsureBgCache(HDC refDc, int width, int height) {
+    if (bgCache_ && bgCacheW_ == width && bgCacheH_ == height) return;
+    DestroyBgCache();
+    HDC mem = CreateCompatibleDC(refDc);
+    HBITMAP bmp = CreateCompatibleBitmap(refDc, width, height);
+    HGDIOBJ oldBmp = SelectObject(mem, bmp);
+
+    FillRect(mem, 0, 0, width, height, kBg);
+    DrawMicroGrid(mem, 0, 0, width, height, 22, kGrid);
+    HPEN outPen = CreatePen(PS_SOLID, 1, kBorder);
+    HGDIOBJ oldP = SelectObject(mem, outPen);
+    HGDIOBJ oldB = SelectObject(mem, GetStockObject(HOLLOW_BRUSH));
+    Rectangle(mem, 6, 6, width - 6, height - 6);
+    SelectObject(mem, oldB);
+    SelectObject(mem, oldP);
+    DeleteObject(outPen);
+    DrawCornerTicks(mem, 14, 14, width - 28, height - 28, 7, kAccent);
+    DrawDiamond(mem, width / 2, 7, 5, kAccent, kAccentHi);
+    DrawDiamond(mem, width / 2, height - 7, 5, kAccent, kAccentHi);
+
+    SelectObject(mem, oldBmp);
+    DeleteDC(mem);
+    bgCache_ = bmp;
+    bgCacheW_ = width;
+    bgCacheH_ = height;
+}
+
+void CoopOverlay::MarkDirty() {
+    dirty_ = true;
+    if (hwnd_ && visible_) {
+        InvalidateRect(hwnd_, nullptr, FALSE);
+    }
+}
+
+std::uint64_t CoopOverlay::ComputeRenderStateHash() const {
+    auto fnv = [](std::uint64_t h, std::uint64_t v) {
+        return (h ^ v) * 1099511628211ull;
+    };
+    std::uint64_t h = 14695981039346656037ull;
+    h = fnv(h, static_cast<std::uint64_t>(flow_.GetPhase()));
+    h = fnv(h, flow_.InRoom() ? 1ull : 0ull);
+    h = fnv(h, static_cast<std::uint64_t>(flow_.MemberCount()));
+    h = fnv(h, static_cast<std::uint64_t>(flow_.ReadyCount()));
+    h = fnv(h, flow_.SoloTest() ? 1ull : 0ull);
+    h = fnv(h, guestSimMode_ ? 1ull : 0ull);
+    h = fnv(h, static_cast<std::uint64_t>(guestSimStage_));
+    h = fnv(h, guestLoadoutDone_ ? 1ull : 0ull);
+    h = fnv(h, onTitleScreen_ ? 1ull : 0ull);
+    h = fnv(h, guestSimLaunchAuthorized_ ? 1ull : 0ull);
+    h = fnv(h, showNetMetrics_ ? 1ull : 0ull);
+    h = fnv(h, soloSaveGuardTest_ ? 1ull : 0ull);
+    h = fnv(h, soloDeathReviveTest_ ? 1ull : 0ull);
+    h = fnv(h, saveGuardInstalled_ ? 1ull : 0ull);
+    h = fnv(h, saveGuardActive_ ? 1ull : 0ull);
+    h = fnv(h, saveWritesBlocked_);
+    h = fnv(h, hasPlayableAyane_ ? 1ull : 0ull);
+    h = fnv(h, hasSeoriUnlocker_ ? 1ull : 0ull);
+    h = fnv(h, static_cast<std::uint64_t>(homeTab_));
+    h = fnv(h, static_cast<std::uint64_t>(hoverId_));
+    for (const auto& m : flow_.Snapshot()) {
+        h = fnv(h, m.ready ? 1ull : 0ull);
+        for (char c : m.characterId) h = fnv(h, static_cast<unsigned char>(c));
+    }
+    for (wchar_t c : notice_) h = fnv(h, static_cast<std::uint64_t>(c));
+    for (wchar_t c : runtimeStatus_) h = fnv(h, static_cast<std::uint64_t>(c));
+    return h;
 }
 
 void CoopOverlay::CreateFonts() {
@@ -255,7 +345,6 @@ LRESULT CoopOverlay::HandleMessage(UINT message, WPARAM wParam, LPARAM lParam) {
         }
         case WM_LBUTTONDOWN: {
             if (!visible_) return 0;
-            const int x = static_cast<short>(LOWORD(lParam));
             const int y = static_cast<short>(HIWORD(lParam));
             if (y < 60) {
                 ReleaseCapture();
@@ -272,7 +361,15 @@ LRESULT CoopOverlay::HandleMessage(UINT message, WPARAM wParam, LPARAM lParam) {
         case WM_TIMER:
             if (wParam == 1) {
                 PollInsert();
-                if (backend_) {
+                if (guestSimMode_) {
+                    if (guestSimLaunchAtMs_ != 0 && GetTickCount64() >= guestSimLaunchAtMs_) {
+                        guestSimLaunchAtMs_ = 0;
+                        guestSimLaunchAuthorized_ = true;
+                        LogInfo("guest_sim.auto_launch_authorized");
+                        MarkDirty();
+                        Hide();
+                    }
+                } else if (backend_) {
                     const std::string id = backend_->LocalId();
                     if (!id.empty() && id != localId_) localId_ = id;
                     backend_->Tick(flow_);
@@ -280,7 +377,14 @@ LRESULT CoopOverlay::HandleMessage(UINT message, WPARAM wParam, LPARAM lParam) {
                     if (!message.empty()) SetNotice(message);
                 }
                 UpdateC2GateDryRun();
-                if (visible_) InvalidateRect(hwnd_, nullptr, FALSE);
+                if (visible_) {
+                    const std::uint64_t h = ComputeRenderStateHash();
+                    if (dirty_ || h != lastRenderStateHash_) {
+                        dirty_ = false;
+                        lastRenderStateHash_ = h;
+                        InvalidateRect(hwnd_, nullptr, FALSE);
+                    }
+                }
             }
             return 0;
         case WM_CLOSE:
@@ -339,7 +443,12 @@ void CoopOverlay::Hide() {
     ShowWindow(hwnd_, SW_HIDE);
     visible_ = false;
     insertWasDown_ = (GetAsyncKeyState(VK_INSERT) & 0x8000) != 0;
-    if (previousForeground_ && IsWindow(previousForeground_)) SetForegroundWindow(previousForeground_);
+    // Avoid synchronous cross-thread SetForegroundWindow when unowned: hiding
+    // the topmost popup already returns focus smoothly to the game window
+    // without racing the game's D3D12/InputManager WM_ACTIVATE handler.
+    if (owner_ && previousForeground_ && IsWindow(previousForeground_)) {
+        SetForegroundWindow(previousForeground_);
+    }
     previousForeground_ = nullptr;
     LogInfo("overlay.hidden");
 }
@@ -461,6 +570,11 @@ void CoopOverlay::OnClick(int x, int y) {
 void CoopOverlay::Activate(int actionId, bool enabled) {
     if (!enabled) {
         if (actionId == A_RESUME_YES) SetNotice("“是”的中断续战落点尚未动态验证；当前原型只开放选“否”的路径。");
+        else if (actionId == A_CHAR_BASE + 2 && !hasPlayableAyane_) {
+            SetNotice("当前为纯原版环境（未检测到 Playable Ayane Mod），无法选择绫音；八云与隼龙可正常游玩。");
+        } else if (actionId == A_CHAR_BASE + 3 && !hasSeoriUnlocker_) {
+            SetNotice("未检测到 Seori Mode Unlocker Mod，无法选择濑织；八云与隼龙可正常游玩。");
+        }
         return;
     }
     OnAction(actionId);
@@ -546,24 +660,162 @@ void CoopOverlay::OnAction(int actionId) {
     }
     if (actionId == A_READY_TOGGLE) {
         const auto local = LocalMember();
+        // Only non-host (Guest) is required to pick 1 of 4 characters in INS before Ready;
+        // Host chooses character directly in the game's native menu before entering the stage.
+        if (!local.isHost && !local.ready) {
+            if (local.characterId.empty()) {
+                SetNotice("客机请先从上方 4 名角色（八云 / 隼龙 / 绫音 / 濑织）中选择本局角色，再继续。");
+                return;
+            }
+            if ((guestSimMode_ || onTitleScreen_) && !guestLoadoutDone_) {
+                SetNotice("请先点击「下一步：自动选档与配装」，在游戏原生界面选存档并退出配装后，再点准备。");
+                return;
+            }
+        }
+        if (guestSimMode_) {
+            const bool nextReady = !local.ready;
+            flow_.SetReady("sim_guest", nextReady);
+            if (nextReady) {
+                guestSimLaunchAtMs_ = GetTickCount64() + 1500ull;
+                SetNotice("你已准备！1.5 秒后模拟房主放行并自动隐藏面板、进入【血海东京摩天楼】...");
+            } else {
+                guestSimLaunchAtMs_ = 0;
+                guestSimLaunchAuthorized_ = false;
+                SetNotice("已取消准备，继续等待。");
+            }
+            MarkDirty();
+            return;
+        }
         if (backend_) {
             backend_->SetLocalReady(flow_, !local.ready);
             return;
         }
-        flow_.SetReady(hostId, !local.ready);
+        flow_.SetReady(localId_, !local.ready);
         noticeFromFlow();
         return;
     }
+    if (actionId == A_HOST_RALLY_PEERS) {
+        if (!IsLocalHost()) return;
+        hostRallyRequested_ = true;
+        SetNotice("已发送全员集合指令（Home）：正在将远离的队友传送至房主身旁。");
+        InvalidateRect(hwnd_, nullptr, FALSE);
+        return;
+    }
+    if (actionId == A_SOLO_TEST_TOGGLE) {
+        if (!IsLocalHost()) return;
+        const bool next = !flow_.SoloTest();
+        flow_.SetSoloTest(next);
+        if (next) {
+            SetNotice("已开启单人门禁验锁模式：点右下角「我准备好了」即可测试从【锁定】切换为【解锁】。");
+        } else {
+            SetNotice("已关闭单人验锁模式：恢复为必须全员（至少 2 人）准备才解锁房主战役入口。");
+        }
+        InvalidateRect(hwnd_, nullptr, FALSE);
+        return;
+    }
+    if (actionId == A_TOGGLE_NET_METRICS) {
+        showNetMetrics_ = !showNetMetrics_;
+        showNetMetricsDirty_ = true;
+        SetNotice(showNetMetrics_
+            ? "已开启右上角网络监控 HUD（实时显示 PING 延迟与丢包率），并已保存到配置。"
+            : "已关闭右上角网络监控 HUD，并已保存到配置。");
+        InvalidateRect(hwnd_, nullptr, FALSE);
+        return;
+    }
+    if (actionId == A_TOGGLE_SOLO_SAVE_GUARD) {
+        soloSaveGuardTest_ = !soloSaveGuardTest_;
+        LogInfo(std::string("ui.solo_save_guard=") + (soloSaveGuardTest_ ? "1" : "0"));
+        SetNotice(soloSaveGuardTest_
+            ? "已开启【单人存档保护测试】：请去游戏菜单点【系统 -> 保存】或过检查点自动存档，即可看到拦截次数 +1（吃药本身不写盘）。"
+            : "已关闭单人存档保护测试：恢复为仅在联机作为客机时自动保护个人存档。");
+        MarkDirty();
+        return;
+    }
+    if (actionId == A_TOGGLE_SOLO_DEATH_TEST) {
+        soloDeathReviveTest_ = !soloDeathReviveTest_;
+        LogInfo(std::string("ui.solo_death_test=") + (soloDeathReviveTest_ ? "1" : "0"));
+        SetNotice(soloDeathReviveTest_
+            ? "已开启【单人死亡/观战/5秒复活测试】：无回生香阵亡不跳结算菜单，自动观战队友并在5秒后复活（局内也可直接按 F12 模拟阵亡）。"
+            : "已关闭单人死亡复活测试：恢复为仅在联机/客机测试模式生效。");
+        MarkDirty();
+        return;
+    }
+    if (actionId == A_GUEST_SIM_TOGGLE) {
+        if (!guestSimMode_ && !flow_.InRoom()) {
+            flow_.CreateRoom("sim_host", "房主（模拟 · 血海摩天楼）");
+            flow_.SetReady("sim_host", true);
+            flow_.AddGuest("sim_guest", "你（客机测试）");
+            localId_ = "sim_guest";
+            guestSimMode_ = true;
+            guestSimLaunchAuthorized_ = false;
+            guestSimLaunchAtMs_ = 0;
+            guestSimStage_ = 1;
+            guestLoadoutDone_ = false;
+            guestStartFlowReq_ = false;
+            guestReopenEquipReq_ = false;
+            homeTab_ = 0;
+            LogInfo("guest_sim.entered");
+            SetNotice("已进入【客机模拟测试】：1. 先在上方选角色 → 2. 点「下一步：自动选档与配装」→ 3. 退出配装后点准备！");
+            MarkDirty();
+            return;
+        }
+    }
+    if (actionId == A_GUEST_START_NATIVE_FLOW) {
+        const auto local = LocalMember();
+        if (local.isHost) return;
+        if (local.characterId.empty()) {
+            SetNotice("请先从上方 4 名角色中选择本局角色，再启动自动选档与配装。");
+            return;
+        }
+        if (!onTitleScreen_) {
+            SetNotice("请先返回游戏主菜单后再执行自动选档与配装。");
+            return;
+        }
+        guestLoadoutDone_ = false;
+        guestStartFlowReq_ = true;
+        LogInfo("ui.guest_start_native_flow");
+        MarkDirty();
+        Hide();
+        return;
+    }
+    if (actionId == A_GUEST_REOPEN_EQUIP) {
+        const auto local = LocalMember();
+        if (local.isHost) return;
+        guestReopenEquipReq_ = true;
+        LogInfo("ui.guest_reopen_equip");
+        MarkDirty();
+        Hide();
+        return;
+    }
     if (actionId == A_LEAVE_ROOM) {
+        if (guestSimMode_) {
+            flow_.LeaveRoom("sim_host");
+            guestSimMode_ = false;
+            guestSimLaunchAuthorized_ = false;
+            guestSimLaunchAtMs_ = 0;
+            guestSimStage_ = 0;
+            guestLoadoutDone_ = false;
+            guestStartFlowReq_ = false;
+            guestReopenEquipReq_ = false;
+            localId_ = backend_ ? backend_->LocalId() : "host";
+            if (localId_.empty()) localId_ = "host";
+            homeTab_ = 0;
+            LogInfo("guest_sim.exited");
+            SetNotice("已退出客机模拟测试。");
+            MarkDirty();
+            return;
+        }
         if (backend_) {
             backend_->LeaveRoom(flow_);
             localId_ = backend_->LocalId();
             if (localId_.empty()) localId_ = "host";
+            localPreferredChar_.clear();
             homeTab_ = 0;
             return;
         }
         if (flow_.InRoom()) {
             flow_.LeaveRoom(hostId);
+            localPreferredChar_.clear();
             homeTab_ = 0;
             noticeFromFlow();
         }
@@ -582,11 +834,19 @@ void CoopOverlay::OnAction(int actionId) {
     }
     if (actionId >= A_CHAR_BASE && actionId < A_CHAR_BASE + 4) {
         const std::string charId = kCharacters[actionId - A_CHAR_BASE].id;
+        localPreferredChar_ = charId;
+        if (guestSimMode_) {
+            flow_.SetLobbyCharacter("sim_guest", charId);
+            noticeFromFlow();
+            MarkDirty();
+            return;
+        }
         if (backend_) {
             backend_->LocalChooseCharacter(flow_, charId);
             return;
         }
-        if (flow_.GetPhase() == Phase::StoryCharacterSelect) flow_.ConfirmStoryCharacter(localId_, charId);
+        if (flow_.GetPhase() == Phase::RoomWaiting) flow_.SetLobbyCharacter(localId_, charId);
+        else if (flow_.GetPhase() == Phase::StoryCharacterSelect) flow_.ConfirmStoryCharacter(localId_, charId);
         else if (flow_.GetPhase() == Phase::CharacterPreset) flow_.ChooseCharacter(localId_, charId);
         noticeFromFlow();
         return;
@@ -700,12 +960,83 @@ void CoopOverlay::FillRect(HDC dc, int x, int y, int w, int h, COLORREF color) {
     DeleteObject(b);
 }
 
-void CoopOverlay::Panel(HDC dc, int x, int y, int w, int h, COLORREF fill, COLORREF border, int radius) {
+void CoopOverlay::FillHGradient(HDC dc, int x, int y, int w, int h, COLORREF left, COLORREF right) {
+    if (w <= 0 || h <= 0) return;
+    const int steps = std::min(w, 48);
+    for (int i = 0; i < steps; ++i) {
+        const int x0 = x + (w * i) / steps;
+        const int x1 = x + (w * (i + 1)) / steps;
+        if (x1 <= x0) continue;
+        const double t = steps > 1 ? static_cast<double>(i) / static_cast<double>(steps - 1) : 0.0;
+        FillRect(dc, x0, y, x1 - x0, h, Blend(left, right, t));
+    }
+}
+
+void CoopOverlay::DrawMicroGrid(HDC dc, int x, int y, int w, int h, int step, COLORREF color) {
+    if (step < 8) step = 16;
+    HPEN p = CreatePen(PS_SOLID, 1, color);
+    HGDIOBJ oldP = SelectObject(dc, p);
+    for (int gx = x + step; gx < x + w; gx += step) {
+        MoveToEx(dc, gx, y, nullptr);
+        LineTo(dc, gx, y + h);
+    }
+    for (int gy = y + step; gy < y + h; gy += step) {
+        MoveToEx(dc, x, gy, nullptr);
+        LineTo(dc, x + w, gy);
+    }
+    SelectObject(dc, oldP);
+    DeleteObject(p);
+}
+
+void CoopOverlay::DrawCornerTicks(HDC dc, int x, int y, int w, int h, int len, COLORREF color) {
+    HPEN p = CreatePen(PS_SOLID, 1, color);
+    HGDIOBJ oldP = SelectObject(dc, p);
+    // Extended NG4 crosshair corner ticks (matches confirmation dialog screenshot!)
+    const int r = x + w - 1;
+    const int b = y + h - 1;
+    MoveToEx(dc, x - len, y, nullptr); LineTo(dc, x + len, y);
+    MoveToEx(dc, x, y - len, nullptr); LineTo(dc, x, y + len);
+    MoveToEx(dc, r - len, y, nullptr); LineTo(dc, r + len, y);
+    MoveToEx(dc, r, y - len, nullptr); LineTo(dc, r, y + len);
+    MoveToEx(dc, x - len, b, nullptr); LineTo(dc, x + len, b);
+    MoveToEx(dc, x, b - len, nullptr); LineTo(dc, x, b + len);
+    MoveToEx(dc, r - len, b, nullptr); LineTo(dc, r + len, b);
+    MoveToEx(dc, r, b - len, nullptr); LineTo(dc, r, b + len);
+    SelectObject(dc, oldP);
+    DeleteObject(p);
+    // Tiny crimson telemetry dots near corners
+    FillRect(dc, x + 5, y + 5, 2, 2, color);
+    FillRect(dc, r - 7, y + 5, 2, 2, color);
+}
+
+void CoopOverlay::DrawDiamond(HDC dc, int cx, int cy, int r, COLORREF fill, COLORREF border) {
+    POINT pts[4]{{cx, cy - r}, {cx + r, cy}, {cx, cy + r}, {cx - r, cy}};
     HBRUSH b = CreateSolidBrush(fill);
     HPEN p = CreatePen(PS_SOLID, 1, border);
     HGDIOBJ oldB = SelectObject(dc, b);
     HGDIOBJ oldP = SelectObject(dc, p);
-    RoundRect(dc, x, y, x + w, y + h, radius * 2, radius * 2);
+    Polygon(dc, pts, 4);
+    SelectObject(dc, oldB);
+    SelectObject(dc, oldP);
+    DeleteObject(b);
+    DeleteObject(p);
+}
+
+void CoopOverlay::DrawCyberHexDot(HDC dc, int cx, int cy, COLORREF color) {
+    // Glowing jade cyber-dot inspired by the green CHALLENGE icon in NG4's Title Menu
+    const COLORREF halo = Blend(kPanel, color, 0.30);
+    DrawDiamond(dc, cx, cy, 6, halo, halo);
+    DrawDiamond(dc, cx, cy, 4, color, Blend(color, RGB(255, 255, 255), 0.35));
+    FillRect(dc, cx - 1, cy - 1, 2, 2, RGB(240, 255, 248));
+}
+
+void CoopOverlay::Panel(HDC dc, int x, int y, int w, int h, COLORREF fill, COLORREF border, int) {
+    // Sharp NG4 tactical frame (zero rounded bubble corners, crisp 1px border)
+    HBRUSH b = CreateSolidBrush(fill);
+    HPEN p = CreatePen(PS_SOLID, 1, border);
+    HGDIOBJ oldB = SelectObject(dc, b);
+    HGDIOBJ oldP = SelectObject(dc, p);
+    Rectangle(dc, x, y, x + w, y + h);
     SelectObject(dc, oldB);
     SelectObject(dc, oldP);
     DeleteObject(b);
@@ -734,46 +1065,85 @@ void CoopOverlay::Button(HDC dc, int id, int x, int y, int w, int h, const std::
     hits_.push_back(HitArea{{x, y, x + w, y + h}, id, enabled});
     const bool hover = enabled && hoverId_ == id;
     COLORREF fill = kPanel2;
-    COLORREF border = kBorder;
+    COLORREF border = kBorderDim;
     COLORREF txt = kText;
-    if (style == 1) { fill = kAccent; border = Blend(kAccent, RGB(255, 255, 255), 0.15); txt = RGB(255, 250, 250); }
-    else if (style == 2) { fill = kPanel; border = kBorder; txt = kMuted; }
-    else if (style == 3) { fill = kPanel; border = kAccentDim; txt = kText; }
     if (!enabled) {
-        fill = RGB(24, 23, 31);
-        border = RGB(43, 40, 52);
+        fill = RGB(20, 14, 25);
+        border = RGB(52, 30, 40);
         txt = kDim;
-    } else if (hover) {
-        fill = Blend(fill, RGB(255, 255, 255), style == 1 ? 0.15 : 0.08);
-        border = Blend(border, RGB(255, 255, 255), 0.25);
+        Panel(dc, x, y, w, h, fill, border, 0);
+    } else if (style == 1) {
+        // Primary NG4 crimson active bar (matched to STORY / 是 highlight in screenshots!)
+        const COLORREF leftC = hover ? RGB(108, 18, 38) : RGB(78, 14, 30);
+        const COLORREF rightC = hover ? RGB(204, 32, 62) : RGB(166, 24, 48);
+        FillHGradient(dc, x, y, w, h, leftC, rightC);
+        // Subtle horizontal scanline shimmer
+        for (int sy = y + 3; sy < y + h - 2; sy += 4) {
+            FillRect(dc, x + 2, sy, w - 4, 1, Blend(leftC, RGB(255, 80, 110), 0.10));
+        }
+        HPEN p = CreatePen(PS_SOLID, 1, hover ? kAccentHi : kAccent);
+        HGDIOBJ oldP = SelectObject(dc, p);
+        HGDIOBJ oldB = SelectObject(dc, GetStockObject(HOLLOW_BRUSH));
+        Rectangle(dc, x, y, x + w, y + h);
+        SelectObject(dc, oldB);
+        SelectObject(dc, oldP);
+        DeleteObject(p);
+        // Signature bright scarlet edge strips
+        FillRect(dc, x + 1, y + 1, 4, h - 2, kAccentHi);
+        FillRect(dc, x + w - 4, y + 1, 3, h - 2, kAccentHi);
+        txt = RGB(255, 248, 250);
+    } else {
+        if (style == 2) { fill = RGB(20, 14, 26); border = kBorderDim; txt = kMuted; }
+        else if (style == 3) { fill = RGB(36, 15, 26); border = kBorder; txt = kText; }
+        if (hover) {
+            fill = Blend(fill, kAccent, 0.22);
+            border = kAccent;
+            txt = kText;
+        }
+        Panel(dc, x, y, w, h, fill, border, 0);
+        // Subtle corner brackets on interactive tactical buttons
+        FillRect(dc, x + 1, y + 1, 3, h - 2, hover ? kAccentHi : kBorder);
+        FillRect(dc, x + w - 5, y + 4, 2, 2, hover ? kAccentHi : kBorderDim);
     }
-    Panel(dc, x, y, w, h, fill, border, h >= 56 ? 10 : 8);
     HFONT f = h >= 58 ? fontH2_ : fontButton_;
     HGDIOBJ old = SelectObject(dc, f);
     const COLORREF oldColor = SetTextColor(dc, txt);
     SetBkMode(dc, TRANSPARENT);
-    RECT r{x + 8, y + 3, x + w - 8, y + h - 3};
+    RECT r{x + 10, y + 2, x + w - 10, y + h - 2};
     DrawTextW(dc, text.c_str(), static_cast<int>(text.size()), &r, DT_CENTER | DT_VCENTER | DT_WORDBREAK | DT_NOPREFIX);
     SetTextColor(dc, oldColor);
     SelectObject(dc, old);
 }
 
 void CoopOverlay::Pill(HDC dc, int x, int y, int w, const std::wstring& text, COLORREF fill, COLORREF textColor) {
-    Panel(dc, x, y, w, 24, fill, fill, 7);
+    Panel(dc, x, y, w, 24, fill, Blend(fill, textColor, 0.45), 0);
+    FillRect(dc, x + 1, y + 1, 2, 22, textColor);
     HGDIOBJ old = SelectObject(dc, fontSmall_);
     SetTextColor(dc, textColor);
-    RECT r{x, y, x + w, y + 24};
+    RECT r{x + 4, y, x + w - 2, y + 24};
     DrawTextW(dc, text.c_str(), static_cast<int>(text.size()), &r, DT_CENTER | DT_VCENTER | DT_SINGLELINE | DT_NOPREFIX);
     SelectObject(dc, old);
 }
 
 void CoopOverlay::Tab(HDC dc, int id, int x, int y, int w, const std::wstring& text, bool active, bool enabled) {
     if (enabled) hits_.push_back(HitArea{{x, y, x + w, y + 34}, id, true});
-    COLORREF fill = active ? kAccent : kPanel;
-    COLORREF border = active ? kAccent : kBorder;
-    COLORREF txt = active ? RGB(255, 250, 250) : enabled ? kMuted : kDim;
-    if (enabled && !active && hoverId_ == id) { fill = kPanel2; txt = kText; }
-    Panel(dc, x, y, w, 34, fill, border, 8);
+    if (active) {
+        FillHGradient(dc, x, y, w, 34, RGB(64, 14, 28), RGB(144, 22, 46));
+        HPEN p = CreatePen(PS_SOLID, 1, kAccent);
+        HGDIOBJ oldP = SelectObject(dc, p);
+        HGDIOBJ oldB = SelectObject(dc, GetStockObject(HOLLOW_BRUSH));
+        Rectangle(dc, x, y, x + w, y + 34);
+        SelectObject(dc, oldB);
+        SelectObject(dc, oldP);
+        DeleteObject(p);
+        FillRect(dc, x, y + 31, w, 3, kAccentHi);
+        Text(dc, x, y, w, 32, text, fontButton_, RGB(255, 248, 250), DT_CENTER | DT_VCENTER | DT_SINGLELINE);
+        return;
+    }
+    COLORREF fill = (enabled && hoverId_ == id) ? RGB(38, 18, 30) : kPanel;
+    COLORREF border = (enabled && hoverId_ == id) ? kAccent : kBorderDim;
+    COLORREF txt = enabled ? ((hoverId_ == id) ? kText : kMuted) : kDim;
+    Panel(dc, x, y, w, 34, fill, border, 0);
     Text(dc, x, y, w, 34, text, fontButton_, txt, DT_CENTER | DT_VCENTER | DT_SINGLELINE);
 }
 
@@ -799,198 +1169,372 @@ std::wstring CoopOverlay::PhaseTitle() const {
 
 std::wstring CoopOverlay::StepLine() const {
     const int n = flow_.MemberCount();
-    const auto charCount = flow_.CharactersSelectedCount();
-    switch (flow_.GetPhase()) {
-        case Phase::RoomWaiting: return L"步骤 1/4 · 等待全员准备";
-        case Phase::StoryCharacterSelect: return L"步骤 2/4 · 每人选自己的角色 " + std::to_wstring(charCount) + L"/" + std::to_wstring(n);
-        case Phase::StorySaveSelect: return L"步骤 3/4 · 房主选择存档 / 检查点（客人只读）";
-        case Phase::StartAuthorized: return L"步骤 4/4 · 房主先进入 → 过场 → 世界入场门";
-        case Phase::ChallengeTypeSelect: return L"挑战 1/5 · 房主选择挑战类型";
-        case Phase::ChallengeResumePrompt: return L"挑战 2/5 · 仅房主回答是否从中断数据继续";
-        case Phase::ChallengeSaveSelect: return L"挑战 3/5 · 房主选择存档（客人只读）";
-        case Phase::ChallengeStageSelect: return L"挑战 4/5 · 房主选择章节 / 难度";
-        case Phase::TrainingSetup: return L"步骤 2/4 · 房主选择训练项目";
-        case Phase::CharacterPreset: return L"选角 " + std::to_wstring(charCount) + L"/" + std::to_wstring(n) + L" · 在联机面板完成，避免原版换角退出菜单";
-        case Phase::SortieSetup: return L"挑战 5/5 · 配装确认 " + std::to_wstring(flow_.LoadoutConfirmedCount()) + L"/" + std::to_wstring(n) + L" · 仅装备可编辑";
-        case Phase::Cutscene: return L"入场门 1/2 · 过场资源就绪 " + std::to_wstring(flow_.CutsceneReadyCount()) + L"/" + std::to_wstring(n);
-        case Phase::WorldGate: return L"入场门 2/2 · 世界已加载 " + std::to_wstring(flow_.WorldReadyCount()) + L"/" + std::to_wstring(n) + L" · 已同步 " + std::to_wstring(flow_.WorldSyncedCount()) + L"/" + std::to_wstring(n);
-        case Phase::InGame: return L"全员同步完成 · 游戏开始";
-        default: return L"";
+    const int ready = flow_.ReadyCount();
+    if (flow_.GetPhase() == Phase::RoomWaiting) {
+        const auto local = LocalMember();
+        if (local.isHost) {
+            return L"准备进度 " + std::to_wstring(ready) + L"/" + std::to_wstring(n) +
+                   L" · 房主无需在此选角，全员就绪后直接使用游戏原生 UI 选存档/角色/关卡/配装";
+        }
+        return L"客机流程：1. 必选 4 角色  →  2. 自动直达原生存档与配装  →  3. 退出配装后解锁准备";
     }
+    return L"联机进行中 · 播片仅房主可跳过 · 章节结束由房主决定存档或续战";
 }
 
 std::wstring CoopOverlay::MemberStatus(const MemberView& m) const {
-    const Phase phase = flow_.GetPhase();
-    if (phase == Phase::RoomWaiting) return m.ready ? L"READY · 已准备" : L"未准备";
-    if (phase == Phase::StoryCharacterSelect || phase == Phase::CharacterPreset) {
-        return m.characterId.empty() ? L"等待选角" : std::wstring(L"角色 · ") + CharacterName(m.characterId);
+    const std::wstring ch = m.isHost
+        ? L"房主(原生选角)"
+        : (m.characterId.empty() ? L"未选角" : std::wstring(CharacterName(m.characterId)));
+    if (flow_.GetPhase() == Phase::RoomWaiting) {
+        return ch + (m.ready ? L"  ·  ✔ 已准备" : L"  ·  未准备");
     }
-    if (phase == Phase::SortieSetup) return m.loadoutConfirmed ? L"配装已确认" : L"编辑中 / 待确认";
-    if (phase == Phase::Cutscene) return m.cutsceneReady ? L"过场已就绪" : L"过场资源载入中";
-    if (phase == Phase::WorldGate) {
-        if (m.worldSynced) return L"世界已同步";
-        if (m.worldReady) return L"世界已暂停 · 待同步";
-        return L"等待世界加载";
+    return ch + L"  ·  联机中";
+}
+
+bool CoopOverlay::IsInRoomAsGuest() const {
+    if (backend_) return backend_->InActiveRoom() && !backend_->IsHost();
+    return flow_.InRoom() && !IsLocalHost();
+}
+
+bool CoopOverlay::IsNativeCampaignMenuLocked(std::wstring* reasonOut) const {
+    if (!flow_.InRoom()) return false;
+    const auto local = LocalMember();
+    if (!local.isHost) {
+        if (reasonOut) *reasonOut = L"客机已锁定选关，请先在 Insert 大厅完成选角与准备，等待房主开局";
+        return true;
     }
-    if (phase == Phase::InGame) return L"游戏中";
-    if (phase == Phase::StorySaveSelect || phase == Phase::StartAuthorized) {
-        return m.characterId.empty() ? L"已选角" : std::wstring(L"角色 · ") + CharacterName(m.characterId);
+    bool allGuestsReady = true;
+    for (const auto& m : flow_.Snapshot()) {
+        if (m.isHost) continue;
+        if (m.characterId.empty() || !m.ready) {
+            allGuestsReady = false;
+            break;
+        }
     }
-    if (!m.characterId.empty()) return std::wstring(L"角色 · ") + CharacterName(m.characterId);
-    return m.isHost ? L"房主操作中" : L"等待房主";
+    const bool unlocked = flow_.AllReady() && allGuestsReady;
+    if (!unlocked) {
+        if (reasonOut) {
+            *reasonOut = (flow_.MemberCount() < 2 && !flow_.SoloTest())
+                ? L"房主战役入口已封锁：等待好友入房并准备（单人验锁可点 Insert 面板内「单人验锁」）"
+                : L"房主战役入口已封锁：等待全部成员选角并点击「我准备好了」";
+        }
+        return true;
+    }
+    return false;
+}
+
+std::string CoopOverlay::GetLocalSelectedCharacter() const {
+    const std::string fromFlow = LocalMember().characterId;
+    return !fromFlow.empty() ? fromFlow : localPreferredChar_;
 }
 
 std::wstring CoopOverlay::StatusLine() const {
     if (!flow_.InRoom()) return L"";
     const auto local = LocalMember();
-    const Phase phase = flow_.GetPhase();
-    const int n = flow_.MemberCount();
-    switch (phase) {
-        case Phase::RoomWaiting:
-            if (n < 2) return L"正在等队友。邀请他们，或按 F1 添加模拟好友（仅 UI 原型）。";
-            if (!flow_.AllReady()) return local.ready ? L"你已准备好，正在等队友准备。" : L"全员准备后，房主才能选择 剧情 / 挑战 / 训练场。";
-            return L"全员已准备。请房主选择一种模式。";
-        case Phase::StoryCharacterSelect:
-            return flow_.AllCharactersSelected() ? L"全员已选好角色，正在等待房主选择存档…" : L"每人可选不同角色；先选好的人只会等待，不会自行进入游戏。";
-        case Phase::StorySaveSelect:
-            return L"全员已选角。房主选择新游戏 / 继续 / 读取房主存档；客人不选自己的剧情槽。";
-        case Phase::ChallengeTypeSelect:
-            return L"房主选择挑战类型；客人不能在本地另起一套挑战入口。";
-        case Phase::ChallengeResumePrompt:
-            return L"游戏先询问是否从“中断数据”继续。只有房主回答；客人自己的中断数据不参与。";
-        case Phase::ChallengeSaveSelect:
-            return L"房主选择用于本次挑战的存档槽；客人只读跟随，不写自己的存档。";
-        case Phase::ChallengeStageSelect:
-            return L"房主选择章节与难度；客人只读跟随。选好后所有人再选本局角色。";
-        case Phase::TrainingSetup:
-            return L"先按挑战场同样原则映射；真实训练菜单待后续截图补齐。";
-        case Phase::CharacterPreset:
-            return flow_.AllCharactersSelected() ? L"全员选好本局角色。房主可以进入出击设置。" : L"所有人在联机面板选自己的本局角色；全齐后房主才能进入出击设置。";
-        case Phase::SortieSetup: {
-            if (flow_.AllLoadoutConfirmed()) return L"全员已确认配装。房主可以开始出击，客人开始入口被屏蔽。";
-            if (local.loadoutConfirmed) return L"你已确认配装，正在等其他玩家确认。";
-            return L"角色已锁定，只能编辑自己的装备；确认后再由房主开始出击。";
+    const bool locked = IsNativeCampaignMenuLocked();
+    if (local.isHost) {
+        if (flow_.MemberCount() < 2 && !flow_.SoloTest()) {
+            return L"🔒 原生战役入口已物理封锁：邀请好友进房（或点下方单人验锁），全员准备后自动解锁。";
         }
-        case Phase::StartAuthorized: return L"全部条件满足，房主先进入；客人收到开始命令后跟随同一入口。";
-        case Phase::Cutscene: return flow_.AllCutsceneReady() ? L"全员过场已就绪：只有房主可以跳过或自然看完；客人看/跳完也会等待下一次统一推进。" : L"房主先等所有客人的过场资源就绪，再开始并允许跳过。";
-        case Phase::WorldGate: return flow_.AllWorldReady() && flow_.AllWorldSynced() ? L"全员世界已加载并应用基线。房主可以发放 GO。" : L"世界出现后立即冻结，等待所有人加载并应用世界基线；不齐不放行。";
-        case Phase::InGame: return L"入场门已通过；后续才进入角色/战斗同步与 Boss 等人齐的 E 闸门。";
-        default: return L"";
+        if (locked) {
+            return L"🔒 原生战役入口已物理封锁：等待所有队友选好角色并全员点击「准备」。";
+        }
+        return L"✔ 全员已就绪！原生战役入口已解锁，按 Insert 隐藏面板直接用游戏原生 UI 选存档/角色/关卡/配装进入。";
     }
+    if (local.characterId.empty()) {
+        return L"🔒 客机已锁定原生选关入口：请先从下方 4 名角色中选择你的本局角色。";
+    }
+    if ((guestSimMode_ || onTitleScreen_) && !guestLoadoutDone_) {
+        return L"下一步：点击下方「下一步：自动选档与配装」，将直接弹出原生存档界面与配装界面。";
+    }
+    if (!local.ready) {
+        return L"✔ 存档与配装已完成！请点击右下角「我准备好了」，等待房主开局。";
+    }
+    return !locked
+        ? L"✔ 全员已就绪！等待房主进入关卡并拉所有人同步（播片仅房主可跳过）。"
+        : L"你已准备就绪，正在等待其余队友与房主准备…";
 }
 
 void CoopOverlay::DrawHeader(HDC dc) {
     SetBkMode(dc, TRANSPARENT);
-    FillRect(dc, 0, 0, kWidth, kHeight, kBg);
-    FillRect(dc, 28, 18, 4, 30, kAccent);
-    Text(dc, 44, 13, 500, 34, L"多人联机", fontTitle_, kText, DT_LEFT | DT_VCENTER | DT_SINGLELINE);
-    Text(dc, 44, 43, 600, 20, L"NINJA GAIDEN 4 · NG4 CO-OP · 基础验证 0.1", fontTiny_, kMuted);
-    const std::wstring modeBadge = flow_.SoloTest() ? L"SOLO TEST · 单人流程联调"
-        : (backend_ && backend_->IsLocalTest()) ? L"LOCAL LOOPBACK · 本地测试"
-        : backend_ ? L"Steam 好友房 · B2/C2"
-        : devMode_ ? L"C · UI 原型 · 本地模拟" : L"基础验证版 · 未联网";
+    // Backdrop grid/border/corner-ticks/diamonds are pre-rendered in bgCache_ by Render().
+
+    // Title block with vertical crimson spine
+    FillRect(dc, 28, 17, 4, 34, kAccentHi);
+    FillRect(dc, 34, 17, 1, 34, kBorder);
+    Text(dc, 46, 13, 430, 32, L"NG4 CO-OP · 多人联机大厅", fontTitle_, kText, DT_LEFT | DT_VCENTER | DT_SINGLELINE);
+    Text(dc, 46, 43, 560, 18, L"NINJA GAIDEN 4 · 0.9.6 · 阶段D：战区波次/门禁清场/过场同步/Home集合/章节收尾", fontTiny_, kMuted);
+
+    // Environment badge (Pure Vanilla vs Mod-Enhanced) + Connection badge
+    const bool pureVanilla = !hasPlayableAyane_ && !hasSeoriUnlocker_;
+    const std::wstring envBadge = pureVanilla ? L"纯原版模式 · 八云/隼龙"
+        : (hasSeoriUnlocker_ ? L"Mod增强 · 全4角色" : L"Mod增强 · 含绫音");
+    const int envW = TextWidth(dc, envBadge, fontSmall_) + 24;
+    const std::wstring modeBadge = guestSimMode_ ? L"GUEST SIM · 客机测试"
+        : flow_.SoloTest() ? L"SOLO TEST · 单人验锁"
+        : (backend_ && backend_->IsLocalTest()) ? L"LOCAL LOOPBACK"
+        : backend_ ? L"STEAM 好友房 · 4P"
+        : devMode_ ? L"本地 UI 预览" : L"未联网";
     const int badgeW = TextWidth(dc, modeBadge, fontSmall_) + 26;
-    Pill(dc, kWidth - 28 - badgeW - 100, 18, badgeW, modeBadge,
-         backend_ ? RGB(23, 45, 37) : RGB(48, 35, 38), backend_ ? kGreen : kAmber);
-    Text(dc, kWidth - 128, 18, 100, 24, L"Insert 关闭", fontSmall_, kMuted, DT_RIGHT | DT_VCENTER | DT_SINGLELINE);
-    FillRect(dc, 28, 60, kWidth - 56, 1, kBorder);
-    FillRect(dc, 28, 60, 120, 2, kAccent);
+    const int modeX = kWidth - 28 - badgeW - 96;
+    Pill(dc, modeX - envW - 10, 19, envW, envBadge,
+         pureVanilla ? RGB(34, 24, 38) : RGB(44, 16, 28), pureVanilla ? kBlue : kAccentHi);
+    Pill(dc, modeX, 19, badgeW, modeBadge,
+         backend_ ? RGB(15, 44, 34) : RGB(48, 22, 30), backend_ ? kGreen : kAmber);
+    if (backend_) DrawCyberHexDot(dc, modeX - 2, 31, kGreen);
+    Text(dc, kWidth - 122, 19, 94, 24, L"Insert 隐藏", fontSmall_, kMuted, DT_RIGHT | DT_VCENTER | DT_SINGLELINE);
+
+    // Razor crimson divider with glowing crimson anchor bar + telemetry dots
+    FillRect(dc, 28, 62, kWidth - 56, 1, kBorderDim);
+    FillRect(dc, 28, 61, 168, 2, kAccent);
+    FillRect(dc, kWidth - 36, 61, 3, 3, kAccentHi);
+    FillRect(dc, kWidth - 44, 61, 3, 3, kBorder);
 }
 
 void CoopOverlay::DrawHome(HDC dc) {
     if (homeTab_ == 0) {
-        Panel(dc, 28, 126, kWidth - 56, 494, kPanel, kBorder, 12);
-        FillRect(dc, 28, 126, kWidth - 56, 4, kAccent);
-        Text(dc, 64, 166, 800, 44, L"和好友一起，完成同一条忍者之路。", fontHero_, kText);
-        Text(dc, 64, 222, 890, 54, L"不修改游戏主菜单，只增加一个按 Insert 开关的联机面板。房间内由房主决定模式与关卡；客人的原存档只读，自己的角色与装备仍归自己。", fontBody_, kMuted);
-        Button(dc, A_CREATE_ROOM, 64, 300, 272, 52,
+        Panel(dc, 28, 122, kWidth - 56, 502, kPanel, kBorder, 0);
+        DrawCornerTicks(dc, 28, 122, kWidth - 56, 502, 6, kAccent);
+        FillHGradient(dc, 29, 123, kWidth - 58, 4, kAccentHi, kAccentDim);
+        // Decorative diamond watermark on right side (nod to NG4 shuriken crest)
+        DrawDiamond(dc, kWidth - 130, 232, 46, RGB(34, 13, 24), kBorderDim);
+        DrawDiamond(dc, kWidth - 130, 232, 26, RGB(46, 14, 28), kBorder);
+        DrawDiamond(dc, kWidth - 130, 232, 8, kAccent, kAccentHi);
+
+        Text(dc, 64, 158, 720, 44, L"和好友一起，完成同一条忍者之路。", fontHero_, kText);
+        Text(dc, 64, 212, 760, 50, L"纯原版与 Mod 环境均可直接联机。房间内由房主掌控开局与播片；客机存档受底层拦截保护，不污染个人进度，局内换装与武器切换全员实时可见。", fontBody_, kMuted);
+        Button(dc, A_CREATE_ROOM, 64, 284, 270, 52,
                (backend_ && backend_->IsLocalTest()) ? L"创建本地回环房间" : backend_ ? L"创建 Steam 好友房间" : L"创建房间（本地 UI 原型）", 1);
-        Button(dc, A_TAB_JOIN, 350, 300, 290, 52, backend_ ? L"加入房间 · 房间 ID / Steam 邀请" : L"加入房间 · Steam 阶段开放", 2, backend_ != nullptr);
-        FillRect(dc, 64, 382, 912, 1, kBorder);
-        const wchar_t* cols[] = {L"01  房主权威", L"02  不锁单人", L"03  原档隔离"};
-        const wchar_t* sub[] = {L"关卡、过场与开始时机由房主决定", L"未进入房间时原版菜单完全不锁", L"客人原档只读；新奖励默认不保存"};
+        Button(dc, A_TAB_JOIN, 348, 284, 290, 52, backend_ ? L"加入房间 · 房间 ID / Steam 邀请" : L"加入房间 · Steam 阶段开放", 3, backend_ != nullptr);
+        Button(dc, A_GUEST_SIM_TOGGLE, 652, 284, 324, 52, L"客机模拟测试 · 血海摩天楼", 0);
+        FillRect(dc, 64, 366, 912, 1, kBorderDim);
+        const wchar_t* cols[] = {L"01  房主权威与门禁", L"02  实时换装与配装", L"03  客机存档零污染"};
+        const wchar_t* sub[] = {L"全员准备解锁开局，进关自动暂停等齐队友同步释放", L"局内更换服装、武器皮肤与配装，队友视野即时刷新", L"拦截客机 SaveData 写入，消耗道具与进度不覆盖原档"};
         for (int i = 0; i < 3; ++i) {
-            const int x = 64 + i * 308;
-            Text(dc, x, 408, 280, 26, cols[i], fontH2_, i == 1 ? kGreen : i == 0 ? kAccent : kBlue);
-            Text(dc, x, 440, 270, 48, sub[i], fontBody_, kMuted);
+            const int x = 64 + i * 306;
+            DrawDiamond(dc, x + 5, 404, 4, i == 1 ? kGreen : i == 0 ? kAccentHi : kBlue, kBorder);
+            Text(dc, x + 16, 392, 276, 26, cols[i], fontH2_, i == 1 ? kGreen : i == 0 ? kAccentHi : kBlue);
+            Text(dc, x, 424, 282, 54, sub[i], fontBody_, kMuted);
         }
-        Text(dc, 64, 550, 900, 40, backend_ ? L"B2：Steam 真实好友房 + 成员/准备同步。C2：房间内流程与真实菜单门控正在接入；未进房时绝不改原版菜单。"
-            : L"本次交付的是基础验证版：WINMM 受管入口 + UI/流程原型。它尚未接入真实菜单 Hook、游戏战斗或 Steam 房间。", fontSmall_, kMuted);
+        Panel(dc, 64, 506, 912, 86, RGB(18, 12, 24), kBorderDim, 0);
+        FillRect(dc, 64, 506, 3, 86, hasPlayableAyane_ ? kGreen : kBlue);
+        const std::wstring envLine = (!hasPlayableAyane_ && !hasSeoriUnlocker_)
+            ? L"当前检测：纯原版《忍者龙剑传 4》（未安装角色 Mod）— 已自动启用原版兼容，八云与隼龙可完整联机，Mod 角色已安全置灰。"
+            : (hasSeoriUnlocker_
+                ? L"当前检测：Mod 增强环境（Playable Ayane + Seori Unlocker）— 已启用全 4 角色独立联机与八云/绫音濑织语音自动分离。"
+                : L"当前检测：Mod 增强环境（Playable Ayane）— 已启用八云 / 隼龙 / 绫音联机与语音自动分离。");
+        Text(dc, 82, 518, 876, 30, envLine, fontSmall_, kText);
+        Text(dc, 82, 552, 876, 28, L"提示：可在顶部「设置」标签随时开关右上角 PING/丢包 HUD，或开启单人存档保护测试。", fontSmall_, kMuted);
     } else if (homeTab_ == 1) {
-        Panel(dc, 28, 126, kWidth - 56, 494, kPanel, kBorder, 12);
-        Text(dc, 64, 164, 800, 36, L"加入 Steam 好友房间", fontHero_, kText);
-        Text(dc, 64, 216, 890, 26, backend_ ? L"方式：Steam 原生邀请自动进入；或复制好友给的 64 位房间 ID，再点下面的按钮。"
-            : L"本地 UI 原型未连接 Steam。B2 接入后这里读取 Steam 好友邀请或房间 ID。", fontBody_, kMuted);
-        Panel(dc, 64, 280, 520, 48, RGB(17, 17, 24), kBorder, 8);
-        Text(dc, 82, 280, 480, 48, backend_ ? L"请先从好友消息复制 Lobby ID，再点右侧“从剪贴板加入”"
-            : L"房间 ID / Steam 邀请将在联网阶段填入", fontBody_, kDim, DT_LEFT | DT_VCENTER | DT_SINGLELINE);
-        Button(dc, A_JOIN_LOBBY, 600, 280, 360, 48, L"从剪贴板加入房间", 1, backend_ != nullptr);
-        Button(dc, A_TAB_ROOM, 64, 350, 190, 42, L"返回房间页", 0);
-        Text(dc, 64, 420, 900, 50, backend_ ? L"B2：真实 Steam 好友房（最多 4 人）。房主创建后点“邀请好友”打开 Steam 原生邀请；成员变更与准备状态会同步到面板。"
-            : L"B 探针负责验证：Steam 初始化、大厅创建/加入、原生好友邀请、P2P 握手。当前界面按钮不发送网络请求。", fontSmall_, kMuted);
+        Panel(dc, 28, 122, kWidth - 56, 502, kPanel, kBorder, 0);
+        DrawCornerTicks(dc, 28, 122, kWidth - 56, 502, 6, kAccent);
+        FillHGradient(dc, 29, 123, kWidth - 58, 4, kAccentHi, kAccentDim);
+        Text(dc, 64, 160, 800, 36, L"加入 Steam 好友房间", fontHero_, kText);
+        Text(dc, 64, 212, 890, 26, backend_ ? L"方式：接受 Steam 好友邀请自动入房；或复制好友发来的 64 位房间 ID，再点下方按钮加入。"
+            : L"本地 UI 原型未连接 Steam。", fontBody_, kMuted);
+        Panel(dc, 64, 276, 520, 48, RGB(14, 10, 18), kBorderDim, 0);
+        Text(dc, 82, 276, 480, 48, backend_ ? L"请先复制好友发来的 Lobby ID，再点右侧「从剪贴板加入」"
+            : L"房间 ID / Steam 邀请将在联网阶段填入", fontBody_, kMuted, DT_LEFT | DT_VCENTER | DT_SINGLELINE);
+        Button(dc, A_JOIN_LOBBY, 600, 276, 360, 48, L"从剪贴板加入房间", 1, backend_ != nullptr);
+        Button(dc, A_TAB_ROOM, 64, 348, 190, 42, L"返回房间页", 0);
+        Text(dc, 64, 420, 900, 50, L"支持最多 4 人同屏联机（房主 + 3 位客机）。入房后客机需在面板中选择角色，房主使用游戏原生界面选存档/关卡。", fontSmall_, kMuted);
     } else {
-        Panel(dc, 28, 126, kWidth - 56, 494, kPanel, kBorder, 12);
-        Text(dc, 64, 162, 800, 36, L"设置与边界", fontHero_, kText);
+        Panel(dc, 28, 122, kWidth - 56, 502, kPanel, kBorder, 0);
+        DrawCornerTicks(dc, 28, 122, kWidth - 56, 502, 6, kAccent);
+        FillHGradient(dc, 29, 123, kWidth - 58, 4, kAccentHi, kAccentDim);
+        Text(dc, 64, 152, 800, 36, L"联机设置与实时工具", fontHero_, kText);
+
+        // Interactive Setting 1: Ping / Packet-Loss HUD Toggle
+        Panel(dc, 64, 206, 912, 74, RGB(28, 18, 35), kBorderDim, 0);
+        FillRect(dc, 64, 206, 4, 74, showNetMetrics_ ? kGreen : kDim);
+        Text(dc, 84, 218, 560, 26, L"右上角网络监控 HUD（实时显示 PING 延迟与丢包率）", fontH2_, kText);
+        Text(dc, 84, 246, 560, 24, L"独立透明浮层，不遮挡战斗画面，修改后自动写入 ng4coop-unified.ini。", fontSmall_, kMuted);
+        Button(dc, A_TOGGLE_NET_METRICS, 690, 221, 264, 44,
+               showNetMetrics_ ? L"延迟/丢包显示：已开启" : L"延迟/丢包显示：已关闭",
+               showNetMetrics_ ? 1 : 2);
+
+        // Interactive Setting 2: Save Guard Solo Test Toggle + Telemetry
+        Panel(dc, 64, 294, 912, 82, RGB(28, 18, 35), kBorderDim, 0);
+        FillRect(dc, 64, 294, 4, 82, saveGuardActive_ ? kGreen : kAmber);
+        Text(dc, 84, 304, 580, 26, L"客机存档写入隔离保护（SaveDataManager 底层拦截）", fontH2_, kText);
+        wchar_t sgBuf[256]{};
+        std::swprintf(sgBuf, 256,
+                      L"挂钩：%ls | 状态：%ls | 已拦截：%llu 次（请点游戏内【保存】或过检查点触发，吃药不写盘）",
+                      saveGuardInstalled_ ? L"正常" : L"待初始化",
+                      saveGuardActive_ ? L"拦截中" : L"客机自动生效",
+                      static_cast<unsigned long long>(saveWritesBlocked_));
+        Text(dc, 84, 336, 580, 28, sgBuf, fontSmall_, saveGuardActive_ ? kGreen : kMuted);
+        Button(dc, A_TOGGLE_SOLO_SAVE_GUARD, 690, 313, 264, 44,
+               soloSaveGuardTest_ ? L"单人测试拦截：开启中" : L"单人测试存档拦截：关",
+               soloSaveGuardTest_ ? 1 : 0);
+
+        // Interactive Setting 3: Co-op Death / Spectator / 5s Auto-Revive Solo Test Toggle
+        Panel(dc, 64, 388, 912, 82, RGB(28, 18, 35), kBorderDim, 0);
+        FillRect(dc, 64, 388, 4, 82, soloDeathReviveTest_ ? kGreen : kBlue);
+        Text(dc, 84, 398, 580, 26, L"联机死亡保护 / 观战队友 / 5 秒自动复活（回生香原生优先）", fontH2_, kText);
+        Text(dc, 84, 430, 580, 28, L"有回生香自动原处复活；无回生香屏蔽结算菜单、自动观战队友并5秒后复活（局内按 F12 可直接模拟阵亡）。", fontSmall_, kMuted);
+        Button(dc, A_TOGGLE_SOLO_DEATH_TEST, 690, 407, 264, 44,
+               soloDeathReviveTest_ ? L"单人死亡测试：开启中" : L"单人死亡测试：关",
+               soloDeathReviveTest_ ? 1 : 0);
+
+        // Static Reference Rows
         struct Row { const wchar_t* k; const wchar_t* v; };
         const Row rows[] = {
-            {L"面板开关", L"Insert 打开/关闭；Esc 仅关面板，不暂停其他玩家的游戏。"},
-            {L"锁定规则", L"只有已进入房间并处于对应流程时，才锁定角色选择等控件。"},
-            {L"挑战角色", L"在联机面板先选角；原版出击设置锁“操控角色”，只允许“更改装备”。"},
-            {L"存档规则", L"客人原档完全不动；本次联机新奖励默认不保存（已确认）。"},
-            {L"渲染", L"进程内 Win32 覆盖窗；不碰 dxgi / ReShade，不修改主菜单。"},
+            {L"播片/章节同步", L"客机自动同步房主章节与开局；过场仅房主可跳过，房主跳过后全员同步跳过。"},
+            {L"常用快捷键", L"Insert 大厅 | F2 暂停门 | F3 敌人同步 | F4 雷达 | F5 UDP | F8 生成P2 | F9 镜像 | F12 模拟阵亡"},
         };
-        int y = 224;
+        int y = 488;
         for (const auto& row : rows) {
-            Text(dc, 64, y, 160, 28, row.k, fontH2_, kAccent);
-            Text(dc, 228, y, 700, 36, row.v, fontBody_, kText);
-            y += 56;
+            Text(dc, 64, y, 150, 26, row.k, fontH2_, kAccentHi);
+            Text(dc, 220, y, 756, 36, row.v, fontSmall_, kText);
+            y += 46;
         }
-        Text(dc, 64, 560, 900, 26, L"原型阶段：界面与流程状态机构建在独立模块中；游戏菜单的实际锁定尚待动态验证。", fontSmall_, kMuted);
     }
 }
 
-void CoopOverlay::DrawCharacters(HDC dc, int top, int width, bool preset) {
+void CoopOverlay::DrawCharacters(HDC dc, int top, int width, bool) {
     const int gap = 14;
     const int cardW = (width - gap * 3) / 4;
     const auto local = LocalMember();
     for (int i = 0; i < 4; ++i) {
         const int x = 28 + i * (cardW + gap);
         const int id = A_CHAR_BASE + i;
-        hits_.push_back(HitArea{{x, top, x + cardW, top + 104}, id, true});
-        const bool selected = local.characterId == kCharacters[i].id;
-        const bool hover = hoverId_ == id;
-        COLORREF fill = selected ? RGB(70, 27, 39) : (hover ? RGB(42, 37, 53) : RGB(26, 25, 35));
-        COLORREF border = selected ? kAccent : (hover ? RGB(110, 89, 108) : kBorder);
-        Panel(dc, x, top, cardW, 104, fill, border, 9);
-        if (selected) FillRect(dc, x + 1, top + 1, cardW - 2, 3, kAccent);
-        Text(dc, x + 18, top + 22, cardW - 36, 34, preset ? kCharacters[i].name : kCharacters[i].name, fontH1_, selected ? kText : RGB(224, 219, 228));
-        Text(dc, x + 18, top + 58, cardW - 36, 22, kCharacters[i].subtitle, fontSmall_, selected ? kAccent : kMuted);
-        if (selected) Pill(dc, x + cardW - 86, top + 68, 68, L"已选", kAccentDim, kAccent);
+        const bool allowed = (i == 0 || i == 1) ||
+                             (i == 2 && hasPlayableAyane_) ||
+                             (i == 3 && hasSeoriUnlocker_);
+        hits_.push_back(HitArea{{x, top, x + cardW, top + 104}, id, allowed});
+        const bool selected = allowed && local.characterId == kCharacters[i].id;
+        const bool hover = allowed && hoverId_ == id;
+        if (!allowed) {
+            Panel(dc, x, top, cardW, 104, RGB(18, 13, 22), RGB(50, 32, 42), 0);
+            FillRect(dc, x + 1, top + 1, 3, 102, RGB(58, 38, 48));
+            Text(dc, x + 18, top + 18, cardW - 36, 34, kCharacters[i].name, fontH1_, kDim);
+            Text(dc, x + 18, top + 54, cardW - 36, 20, kCharacters[i].subtitle, fontSmall_, RGB(84, 66, 76));
+            Pill(dc, x + cardW - 108, top + 72, 94, i == 2 ? L"需 Ayane Mod" : L"需 Seori Mod",
+                 RGB(32, 20, 28), kDim);
+            continue;
+        }
+        if (selected) {
+            FillHGradient(dc, x, top, cardW, 104, RGB(64, 14, 28), RGB(124, 20, 42));
+            HPEN p = CreatePen(PS_SOLID, 1, kAccentHi);
+            HGDIOBJ oldP = SelectObject(dc, p);
+            HGDIOBJ oldB = SelectObject(dc, GetStockObject(HOLLOW_BRUSH));
+            Rectangle(dc, x, top, x + cardW, top + 104);
+            SelectObject(dc, oldB);
+            SelectObject(dc, oldP);
+            DeleteObject(p);
+            FillRect(dc, x + 1, top + 1, 4, 102, kAccentHi);
+            DrawCyberHexDot(dc, x + cardW - 20, top + 20, kGreen);
+        } else {
+            COLORREF fill = hover ? RGB(42, 18, 32) : kPanel;
+            COLORREF border = hover ? kAccent : kBorderDim;
+            Panel(dc, x, top, cardW, 104, fill, border, 0);
+            FillRect(dc, x + 1, top + 1, 3, 102, hover ? kAccent : kBorderDim);
+        }
+        Text(dc, x + 18, top + 20, cardW - 44, 34, kCharacters[i].name, fontH1_, selected ? RGB(255, 248, 250) : kText);
+        Text(dc, x + 18, top + 56, cardW - 36, 22, kCharacters[i].subtitle, fontSmall_, selected ? kAccentHi : kMuted);
+        if (selected) Pill(dc, x + cardW - 84, top + 70, 70, L"✔ 已选", RGB(16, 46, 34), kGreen);
     }
 }
 
 void CoopOverlay::DrawRoomWaiting(HDC dc, int y, int w) {
     const auto local = LocalMember();
-    if (flow_.MemberCount() < 2 && !flow_.SoloTest()) {
-        Panel(dc, 28, y, w, 94, kPanel, kBorder, 10);
-        Text(dc, 54, y + 20, 620, 30, L"先邀请一位好友进入房间", fontH2_, kText);
-        Text(dc, 54, y + 52, 620, 24, L"至少 2 人，全员准备后由房主选择 剧情 / 挑战 / 训练场。", fontBody_, kMuted);
-        if (devMode_) Button(dc, A_DEV_ADD_FRIEND, 724, y + 22, 252, 48, L"＋ 添加模拟好友（F1）", 0);
-        else if (backend_) Button(dc, A_INVITE, 724, y + 22, 252, 48, L"邀请 Steam 好友", 0);
+    const bool menuLocked = IsNativeCampaignMenuLocked();
+
+    if (!local.isHost) {
+        // Guest View: Mandatory 4-Character Selector + Locked Stage + Save Isolation Warning!
+        Text(dc, 28, y, w, 24,
+             local.characterId.empty()
+                 ? L"步骤 1（客机必选）：请先从以下 4 名角色中选择你的本局角色（兼容服装与角色 Mod）"
+                 : (std::wstring(L"步骤 1（已选 ") + CharacterName(local.characterId) + L"）：随时可切换角色（切换后需重新点准备）"),
+             fontH2_, local.characterId.empty() ? kAmber : kText);
+        DrawCharacters(dc, y + 30, w, true);
+
+        const int boxY = y + 148;
+        const int boxH = 128;
+        const bool showGuestRail = guestSimMode_ || !local.isHost;
+        if (showGuestRail) {
+            const COLORREF boxBorder = guestLoadoutDone_ ? kGreen : (guestSimMode_ ? kBlue : kAccentDim);
+            Panel(dc, 28, boxY, w, boxH, RGB(24, 18, 34), boxBorder, 0);
+            FillRect(dc, 28, boxY, 5, boxH, boxBorder);
+            const std::wstring headerText = guestSimMode_
+                ? L"客机直通流程（模拟测试 · 目标：Chapter 01 血海东京摩天楼 | 存档保护已开启）"
+                : L"🔒 客机直通流程（已锁定手动选关 · 房主统一开局与跳过播片）";
+            Text(dc, 48, boxY + 10, w - 44, 24, headerText, fontH2_, guestLoadoutDone_ ? kGreen : (guestSimMode_ ? kBlue : kText));
+
+            const std::wstring s1 = (local.characterId.empty() ? L"[1/3 待选]" : L"[1/3 完成]") +
+                std::wstring(L" 选择角色 → ") +
+                (guestLoadoutDone_ ? L"[2/3 完成] 已选存档并退出配装 → [3/3] 点击右下角「我准备好了」！"
+                                   : (guestSimStage_ >= 4 ? L"[2/3 配装中] 改完装备按 B(关闭) 返回自动解锁准备"
+                                      : (guestSimStage_ >= 2 ? L"[2/3 选档中] 在游戏原生界面选择你的存档槽"
+                                         : L"[2/3 待进行] 点右侧按钮直接弹出【≡ 加载 ≡】→【≡ 更改装备 ≡】")));
+            Text(dc, 48, boxY + 38, w - 340, 26, s1, fontSmall_,
+                 guestLoadoutDone_ ? kGreen : (local.characterId.empty() ? kAmber : kText),
+                 DT_LEFT | DT_VCENTER | DT_SINGLELINE | DT_END_ELLIPSIS);
+
+            if (!guestLoadoutDone_) {
+                const bool canStartFlow = !local.characterId.empty() && onTitleScreen_;
+                const std::wstring btnText = local.characterId.empty()
+                    ? L"请先在上方选择角色"
+                    : (!onTitleScreen_ ? L"请先返回游戏主菜单" : L"下一步：自动选档与配装");
+                Button(dc, A_GUEST_START_NATIVE_FLOW, 28 + w - 284, boxY + 36, 264, 40, btnText, 1, canStartFlow);
+            } else {
+                Button(dc, A_GUEST_REOPEN_EQUIP, 28 + w - 284, boxY + 36, 264, 40, L"重新打开原生配装界面", 0, true);
+            }
+
+            Panel(dc, 48, boxY + 84, w - 68, 34, RGB(54, 38, 18), RGB(140, 96, 36), 0);
+            Text(dc, 62, boxY + 84, w - 96, 34,
+                 L"⚠ 存档隔离保护：联机道具消耗与关卡进度不计入客机个人存档；配装完按 B(关闭) 自动弹出本面板。",
+                 fontSmall_, kAmber, DT_LEFT | DT_VCENTER | DT_SINGLELINE);
+        }
         return;
     }
-    if (!flow_.AllReady()) {
-        Panel(dc, 28, y, w, 94, kPanel, kBorder, 10);
-        const std::wstring msg = local.ready ? L"你已准备，等待好友按下准备。" : L"全员准备后，房主选择模式；现在仍可在单人菜单自由操作，未加任何锁。";
-        Text(dc, 54, y + 20, 900, 30, msg, fontH2_, kText);
-        Text(dc, 54, y + 52, 900, 24, L"底部右侧可切换“我准备好了”。先准备的人只会等待，不会自行启动。", fontBody_, kMuted);
-        return;
+
+    // Host View: NO character picker needed here (Host picks character directly in game UI before stage!).
+    if (menuLocked) {
+        Panel(dc, 28, y, w, 176, RGB(32, 26, 24), RGB(120, 82, 44), 10);
+        FillRect(dc, 28, y, 5, 176, kAmber);
+        const std::wstring title = (flow_.MemberCount() < 2 && !flow_.SoloTest())
+            ? L"🔒 房主战役入口已物理封锁 · 等待好友进房并准备"
+            : L"🔒 房主战役入口已物理封锁 · 等待全部成员点击「我准备好了」";
+        Text(dc, 48, y + 16, w - 40, 30, title, fontH1_, kAmber);
+        Text(dc, 48, y + 54, w - 40, 44,
+             L"房主无需在联机面板选角色——全员准备完毕后，原生游戏入口将立即解锁，你可直接使用游戏原生 UI 正常选择存档、角色（含各角色服装）、关卡与配装开局！",
+             fontBody_, kText);
+        Text(dc, 48, y + 106, w - 40, 26,
+             L"当前准备进度：" + std::to_wstring(flow_.ReadyCount()) + L"/" + std::to_wstring(flow_.MemberCount()) +
+             L"（此时按 Insert 退回主菜单点「继续/故事/挑战」会被物理拦截并弹出锁定提示）",
+             fontSmall_, kMuted);
+        if (flow_.MemberCount() < 2) {
+            Button(dc, A_SOLO_TEST_TOGGLE, 48, y + 136, 340, 32,
+                   flow_.SoloTest() ? L"单人验锁模式：已开（点此恢复多人要求）" : L"单人验锁：开启单人解锁测试（今晚可单测）",
+                   flow_.SoloTest() ? 0 : 3);
+        }
+    } else {
+        Panel(dc, 28, y, w, 176, RGB(20, 42, 33), RGB(58, 150, 102), 10);
+        FillRect(dc, 28, y, 5, 176, kGreen);
+        Text(dc, 48, y + 16, w - 40, 32,
+             L"✔ 全员准备完毕！原生战役入口已解锁 — 请直接用游戏 UI 开局", fontH1_, kGreen);
+        Text(dc, 48, y + 56, w - 40, 44,
+             L"1. 按 Insert 隐藏面板，直接使用游戏原生菜单选择存档、人物与服装、关卡与配装，正常进入关卡。\n"
+             L"2. 进入关卡后自动拉队友同步（支持独立 4 人角色/服装模型），过场仅房主可跳，章节结束后房主决定存档或续战。",
+             fontBody_, kText);
+        if (flow_.MemberCount() < 2 && flow_.SoloTest()) {
+            Button(dc, A_SOLO_TEST_TOGGLE, 48, y + 132, 300, 34, L"单人验锁：重新封锁入口（对比测试）", 0);
+            Button(dc, A_HOST_RALLY_PEERS, 362, y + 132, 260, 34, L"集合：拉全员到房主身边 (Home)", 3);
+        } else {
+            Button(dc, A_HOST_RALLY_PEERS, 48, y + 132, 260, 34, L"集合：拉全员到房主身边 (Home)", 3);
+        }
     }
-    Text(dc, 28, y, w, 24, local.isHost ? L"全员已准备 · 请房主选择模式" : L"全员已准备 · 等待房主选择模式（你只读跟随）", fontH2_, kText);
-    const int bw = (w - 28) / 3;
-    Button(dc, A_MODE_STORY, 28, y + 36, bw, 126, L"剧情模式\n选角 → 选存档 → 从头 / 按存档点开始", 3, local.isHost);
-    Button(dc, A_MODE_CHALLENGE, 28 + bw + 14, y + 36, bw, 126, L"挑战模式\n类型 → 续战确认 → 选档 → 选关 → 出击设置", 3, local.isHost);
-    Button(dc, A_MODE_TRAINING, 28 + 2 * (bw + 14), y + 36, bw, 126, L"训练场\n面板选角 → 房主开始 → 入场门", 3, local.isHost);
+
+    // Bottom info strip for Host
+    Panel(dc, 28, y + 190, w, 84, kPanel, kBorderDim, 0);
+    FillRect(dc, 28, y + 190, 3, 84, kAccent);
+    Text(dc, 48, y + 200, w - 40, 24, L"本局联机同步机制（0.9.6）", fontH2_, kText);
+    Text(dc, 48, y + 228, w - 40, 38,
+         L"• 实时换装与配装同步：局内切换服装、武器皮肤与配装，全员即时刷新；纯原版无 Mod 也能安全游玩。\n"
+         L"• 进关自动暂停同步：房主进关自动冻结等齐队友；客机底层拦截存档写入，绝不污染原档（F2 手动解除暂停）。",
+         fontSmall_, kMuted);
 }
 
 void CoopOverlay::DrawStoryCharacter(HDC dc, int y, int w) {
@@ -1020,7 +1564,7 @@ void CoopOverlay::DrawChallengeType(HDC dc, int y, int w) {
     Text(dc, 28, y + 192, w, 24, L"截图中的原版挑战类型：章节挑战 / 炼狱挑战 / 挑战任务 / 深渊之路。", fontSmall_, kMuted);
 }
 
-void CoopOverlay::DrawResumePrompt(HDC dc, int y, int w) {
+void CoopOverlay::DrawResumePrompt(HDC dc, int y, int) {
     Panel(dc, 170, y + 4, 700, 214, kPanel, kBorder, 12);
     FillRect(dc, 170, y + 4, 700, 3, kAccent);
     Text(dc, 194, y + 30, 652, 38, L"是否从中断数据开始重启游戏？", fontHero_, kText, DT_CENTER | DT_SINGLELINE);
@@ -1132,25 +1676,121 @@ void CoopOverlay::DrawInGame(HDC dc, int y, int w) {
     Button(dc, A_LEAVE_ROOM, 318, y + 140, 180, 44, L"离开房间", 0);
 }
 
+void CoopOverlay::SetRuntimeStatusLine(const std::wstring& status) {
+    if (runtimeStatus_ == status) return;
+    runtimeStatus_ = status;
+    if (hwnd_ && visible_) InvalidateRect(hwnd_, nullptr, FALSE);
+}
+
+void CoopOverlay::SetModEnvironment(bool hasPlayableAyane, bool hasSeoriUnlocker) {
+    if (hasPlayableAyane_ == hasPlayableAyane && hasSeoriUnlocker_ == hasSeoriUnlocker) return;
+    hasPlayableAyane_ = hasPlayableAyane;
+    hasSeoriUnlocker_ = hasSeoriUnlocker;
+    if (hwnd_ && visible_) InvalidateRect(hwnd_, nullptr, FALSE);
+}
+
+void CoopOverlay::SetShowNetMetrics(bool enabled) {
+    showNetMetrics_ = enabled;
+    showNetMetricsDirty_ = false;
+    if (hwnd_ && visible_) InvalidateRect(hwnd_, nullptr, FALSE);
+}
+
+bool CoopOverlay::ConsumeShowNetMetricsChanged(bool& outValue) {
+    if (!showNetMetricsDirty_) return false;
+    showNetMetricsDirty_ = false;
+    outValue = showNetMetrics_;
+    return true;
+}
+
+void CoopOverlay::SetSoloSaveGuardTest(bool enabled) {
+    if (soloSaveGuardTest_ == enabled) return;
+    soloSaveGuardTest_ = enabled;
+    if (hwnd_ && visible_) InvalidateRect(hwnd_, nullptr, FALSE);
+}
+
+void CoopOverlay::SetSaveGuardTelemetry(bool installed, bool active, std::uint64_t blockedCount) {
+    if (saveGuardInstalled_ == installed && saveGuardActive_ == active &&
+        saveWritesBlocked_ == blockedCount) {
+        return;
+    }
+    saveGuardInstalled_ = installed;
+    saveGuardActive_ = active;
+    saveWritesBlocked_ = blockedCount;
+    MarkDirty();
+}
+
+void CoopOverlay::SetGuestSimStage(int stage) {
+    if (guestSimStage_ == stage) return;
+    guestSimStage_ = stage;
+    MarkDirty();
+}
+
+void CoopOverlay::SetGuestFlowTelemetry(int stage, bool loadoutDone, bool onTitleScreen) {
+    if (guestSimStage_ == stage && guestLoadoutDone_ == loadoutDone &&
+        onTitleScreen_ == onTitleScreen) {
+        return;
+    }
+    guestSimStage_ = stage;
+    guestLoadoutDone_ = loadoutDone;
+    onTitleScreen_ = onTitleScreen;
+    MarkDirty();
+}
+
+bool CoopOverlay::ConsumeGuestStartFlowRequest() {
+    if (!guestStartFlowReq_) return false;
+    guestStartFlowReq_ = false;
+    return true;
+}
+
+bool CoopOverlay::ConsumeGuestReopenEquipRequest() {
+    if (!guestReopenEquipReq_) return false;
+    guestReopenEquipReq_ = false;
+    return true;
+}
+
+bool CoopOverlay::ConsumeHostRallyRequest() {
+    if (!hostRallyRequested_) return false;
+    hostRallyRequested_ = false;
+    return true;
+}
+
 void CoopOverlay::DrawFooter(HDC dc) {
     SetBkMode(dc, TRANSPARENT);
-    FillRect(dc, 28, 648, kWidth - 56, 1, kBorder);
+    FillRect(dc, 28, 646, kWidth - 56, 1, kBorderDim);
     if (!flow_.InRoom()) {
-        Text(dc, 28, 660, 500, 24, L"Insert 关闭面板 · 不暂停其他玩家 · Esc 只隐藏", fontSmall_, kMuted, DT_LEFT | DT_VCENTER | DT_SINGLELINE);
-        Text(dc, kWidth - 300, 660, 272, 24, L"基础验证版 0.1 · UI/WINMM", fontSmall_, kDim, DT_RIGHT | DT_VCENTER | DT_SINGLELINE);
+        if (!runtimeStatus_.empty()) {
+            Text(dc, 28, 656, kWidth - 230, 26, runtimeStatus_, fontSmall_, kMuted, DT_LEFT | DT_VCENTER | DT_SINGLELINE | DT_END_ELLIPSIS);
+        } else {
+            Text(dc, 28, 656, 500, 26, L"Insert 关闭面板 · Esc 隐藏 · 不暂停其他玩家", fontSmall_, kMuted, DT_LEFT | DT_VCENTER | DT_SINGLELINE);
+        }
+        Button(dc, A_TOGGLE_NET_METRICS, kWidth - 196, 653, 168, 30,
+               showNetMetrics_ ? L"延迟/丢包 HUD：开" : L"延迟/丢包 HUD：关",
+               showNetMetrics_ ? 3 : 2);
         return;
     }
     const auto local = LocalMember();
     const Phase phase = flow_.GetPhase();
     if (phase == Phase::RoomWaiting) {
-        Button(dc, A_INVITE, 28, 656, 104, 32, L"邀请好友", 0);
-        Button(dc, A_COPY_ID, 142, 656, 134, 32, L"复制房间 ID", 0);
-        Button(dc, A_LEAVE_ROOM, 286, 656, 96, 32, L"离开房间", 2);
-        Button(dc, A_READY_TOGGLE, kWidth - 206, 656, 178, 32, local.ready ? L"取消准备" : L"我准备好了", local.ready ? 0 : 1);
+        Button(dc, A_INVITE, 28, 654, 96, 32, L"邀请好友", 0, IsLocalHost());
+        Button(dc, A_COPY_ID, 132, 654, 118, 32, L"复制房间 ID", 0);
+        Button(dc, A_LEAVE_ROOM, 258, 654, 88, 32, L"离开房间", 2);
+        Button(dc, A_TOGGLE_NET_METRICS, 354, 654, 148, 32,
+               showNetMetrics_ ? L"延迟HUD：开" : L"延迟HUD：关",
+               showNetMetrics_ ? 3 : 2);
+        if (!runtimeStatus_.empty()) {
+            Text(dc, 512, 658, 314, 24, runtimeStatus_, fontTiny_, kMuted, DT_LEFT | DT_VCENTER | DT_SINGLELINE | DT_END_ELLIPSIS);
+        }
+        const bool needGuestLoadout = !local.isHost && (guestSimMode_ || onTitleScreen_) && !guestLoadoutDone_;
+        const bool canReady = local.ready || local.isHost || (!local.characterId.empty() && !needGuestLoadout);
+        const std::wstring readyLabel = local.ready ? L"取消准备"
+            : (local.isHost ? L"我准备好了"
+               : (local.characterId.empty() ? L"请先选角色"
+                  : (needGuestLoadout ? L"请先选档配装" : L"我准备好了")));
+        Button(dc, A_READY_TOGGLE, kWidth - 206, 654, 178, 32, readyLabel, local.ready ? 0 : 1, canReady);
     } else {
-        if (IsLocalHost()) Button(dc, A_ABORT_TO_LOBBY, 28, 656, 238, 32, L"取消本次并回到等待房间", 2);
-        Button(dc, A_LEAVE_ROOM, 276, 656, 100, 32, L"离开房间", 2);
-        if (devMode_) Text(dc, kWidth - 446, 660, 418, 24, L"UI 原型 · F1 模拟好友加入 · F2 模拟好友下一步", fontTiny_, kMuted, DT_RIGHT | DT_VCENTER | DT_SINGLELINE);
+        if (IsLocalHost()) Button(dc, A_ABORT_TO_LOBBY, 28, 654, 238, 32, L"取消本次并回到等待房间", 2);
+        Button(dc, A_LEAVE_ROOM, 276, 654, 100, 32, L"离开房间", 2);
+        if (devMode_) Text(dc, kWidth - 446, 658, 418, 24, L"UI 原型 · F1 模拟好友加入 · F2 模拟好友下一步", fontTiny_, kMuted, DT_RIGHT | DT_VCENTER | DT_SINGLELINE);
     }
 }
 
@@ -1171,11 +1811,14 @@ void CoopOverlay::DrawRoom(HDC dc) {
     int rowY = 244;
     for (const auto& m : flow_.Snapshot()) {
         const int rowH = 30;
-        FillRect(dc, 40, rowY, w - 24, 1, RGB(39, 36, 50));
-        const COLORREF dotColor = m.isHost ? kAccent : kBlue;
-        FillRect(dc, 48, rowY + 12, 6, 6, dotColor);
-        if (m.isHost) Pill(dc, 60, rowY + 3, 48, L"房主", kAccentDim, kAccent);
-        Text(dc, m.isHost ? 114 : 62, rowY + 4, 340, 24, Utf8ToWide(m.name), fontBody_, kText, DT_LEFT | DT_VCENTER | DT_SINGLELINE);
+        FillRect(dc, 40, rowY, w - 24, 1, kBorderDim);
+        if (m.ready) {
+            DrawCyberHexDot(dc, 50, rowY + 15, kGreen);
+        } else {
+            DrawDiamond(dc, 50, rowY + 15, 4, m.isHost ? kAccent : kBlue, kBorder);
+        }
+        if (m.isHost) Pill(dc, 62, rowY + 3, 48, L"房主", kAccentDim, kAccentHi);
+        Text(dc, m.isHost ? 116 : 64, rowY + 4, 340, 24, Utf8ToWide(m.name), fontBody_, kText, DT_LEFT | DT_VCENTER | DT_SINGLELINE);
         const std::wstring status = MemberStatus(m);
         bool good = false, warn = false;
         switch (flow_.GetPhase()) {
@@ -1215,9 +1858,18 @@ void CoopOverlay::DrawRoom(HDC dc) {
 }
 
 void CoopOverlay::Render(HDC target, int width, int height) {
+    EnsureBgCache(target, width, height);
     HDC dc = CreateCompatibleDC(target);
     HBITMAP bmp = CreateCompatibleBitmap(target, width, height);
     HGDIOBJ oldBmp = SelectObject(dc, bmp);
+    // Copy pre-rendered NG4 obsidian micro-grid + scarlet frame + corner crosshairs
+    if (bgCache_) {
+        HDC bgDc = CreateCompatibleDC(target);
+        HGDIOBJ oldBg = SelectObject(bgDc, bgCache_);
+        BitBlt(dc, 0, 0, width, height, bgDc, 0, 0, SRCCOPY);
+        SelectObject(bgDc, oldBg);
+        DeleteDC(bgDc);
+    }
     hits_.clear();
     SetBkMode(dc, TRANSPARENT);
     DrawHeader(dc);

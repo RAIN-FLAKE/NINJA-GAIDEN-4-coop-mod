@@ -1,6 +1,8 @@
 #pragma once
 
+#include <cstdint>
 #include <string>
+#include <vector>
 
 namespace ng4coop {
 
@@ -33,6 +35,11 @@ public:
     // One-shot user-facing status (create/join/disconnect/invite result).
     virtual std::string TakeNotice() = 0;
     virtual bool IsLocalTest() const { return false; }
+    // Read-only Steam Lobby metadata used by the unified P2P transport layer.
+    virtual bool InActiveRoom() const { return false; }
+    virtual bool IsHost() const { return false; }
+    virtual std::uint64_t HostSteamId() const { return 0; }
+    virtual std::vector<std::uint64_t> PeerSteamIds() const { return {}; }
 };
 
 } // namespace ng4coop

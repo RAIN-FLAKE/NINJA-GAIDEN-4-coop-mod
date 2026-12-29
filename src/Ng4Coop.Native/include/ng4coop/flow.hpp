@@ -63,6 +63,7 @@ public:
     bool LeaveRoom(const std::string& id);
     void EndSession();
     bool SetReady(const std::string& id, bool ready);
+    bool SetLobbyCharacter(const std::string& id, const std::string& characterId);
     bool HostChooseMode(const std::string& hostId, GameMode mode);
 
     bool ConfirmStoryCharacter(const std::string& id, const std::string& characterId);

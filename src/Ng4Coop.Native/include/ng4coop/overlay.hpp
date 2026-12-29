@@ -31,6 +31,34 @@ public:
     HWND Handle() const { return hwnd_; }
     void SetRoomBackend(RoomBackend* backend);
     bool HasRoomBackend() const { return backend_ != nullptr; }
+    // Optional live runtime telemetry string rendered in the panel footer.
+    void SetRuntimeStatusLine(const std::wstring& status);
+    // Pure vanilla vs modded environment info (disables unowned mod characters cleanly).
+    void SetModEnvironment(bool hasPlayableAyane, bool hasSeoriUnlocker);
+    // Interactive runtime toggles controlled from INS Settings tab:
+    void SetShowNetMetrics(bool enabled);
+    bool ShowNetMetrics() const { return showNetMetrics_; }
+    bool ConsumeShowNetMetricsChanged(bool& outValue);
+    void SetSoloSaveGuardTest(bool enabled);
+    bool SoloSaveGuardTest() const { return soloSaveGuardTest_; }
+    bool SoloDeathReviveTest() const { return soloDeathReviveTest_; }
+    void SetSaveGuardTelemetry(bool installed, bool active, std::uint64_t blockedCount);
+    // Solo Guest Auto-Entry Test Mode & Direct Native-UI Guest Rail.
+    bool IsGuestSimMode() const { return guestSimMode_; }
+    bool IsGuestSimLaunchAuthorized() const { return guestSimLaunchAuthorized_; }
+    bool ShouldRunGuestAutoEntry() const { return guestSimMode_ || IsInRoomAsGuest(); }
+    void SetGuestSimStage(int stage);
+    void SetGuestFlowTelemetry(int stage, bool loadoutDone, bool onTitleScreen);
+    bool ConsumeGuestStartFlowRequest();
+    bool ConsumeGuestReopenEquipRequest();
+    bool ConsumeHostRallyRequest();
+    // Live physical native-menu lock query: true when in a co-op room as Guest
+    // or as Host before all teammates have picked a character & clicked Ready.
+    bool IsNativeCampaignMenuLocked(std::wstring* reasonOut = nullptr) const;
+    // Selected character id ("yakumo"/"ryu"/"ayane"/"seori") or empty.
+    std::string GetLocalSelectedCharacter() const;
+    // True when currently in a room as non-host (used to auto-enable Guest Save Guard).
+    bool IsInRoomAsGuest() const;
     // C2-read bridge: apply a character-selector confirmation observed in the
     // original game's read-only helper log. Only valid while Flow is in a
     // character-select phase and in a room; never called outside the room.
@@ -54,6 +82,10 @@ private:
     LRESULT HandleMessage(UINT message, WPARAM wParam, LPARAM lParam);
     void CreateFonts();
     void DestroyFonts();
+    void DestroyBgCache();
+    void EnsureBgCache(HDC refDc, int width, int height);
+    void MarkDirty();
+    std::uint64_t ComputeRenderStateHash() const;
     void PollInsert();
     void OnClick(int x, int y);
     void Activate(int actionId, bool enabled);
@@ -62,7 +94,12 @@ private:
 
     // Drawing helpers
     void FillRect(HDC dc, int x, int y, int w, int h, COLORREF color);
-    void Panel(HDC dc, int x, int y, int w, int h, COLORREF fill, COLORREF border, int radius = 10);
+    void FillHGradient(HDC dc, int x, int y, int w, int h, COLORREF left, COLORREF right);
+    void DrawMicroGrid(HDC dc, int x, int y, int w, int h, int step, COLORREF color);
+    void DrawCornerTicks(HDC dc, int x, int y, int w, int h, int len, COLORREF color);
+    void DrawDiamond(HDC dc, int cx, int cy, int r, COLORREF fill, COLORREF border);
+    void DrawCyberHexDot(HDC dc, int cx, int cy, COLORREF color);
+    void Panel(HDC dc, int x, int y, int w, int h, COLORREF fill, COLORREF border, int radius = 0);
     void Text(HDC dc, int x, int y, int w, int h, const std::wstring& text, HFONT font, COLORREF color,
               UINT format = DT_LEFT | DT_TOP | DT_WORDBREAK, HBRUSH* outBrush = nullptr);
     int TextWidth(HDC dc, const std::wstring& text, HFONT font);
@@ -116,13 +153,38 @@ private:
     std::wstring windowClass_;
     RoomBackend* backend_ = nullptr;
     std::string localId_ = "host";
+    std::string localPreferredChar_;
     std::string lastGateKey_;
     void UpdateC2GateDryRun();
     bool IsLocalHost() const { return !localId_.empty() && localId_ == flow_.HostId(); }
     int hoverId_ = 0;
     int pressedId_ = 0;
     int homeTab_ = 0;
+    bool hasPlayableAyane_ = true;
+    bool hasSeoriUnlocker_ = true;
+    bool showNetMetrics_ = true;
+    bool showNetMetricsDirty_ = false;
+    bool soloSaveGuardTest_ = false;
+    bool soloDeathReviveTest_ = false;
+    bool saveGuardInstalled_ = false;
+    bool saveGuardActive_ = false;
+    std::uint64_t saveWritesBlocked_ = 0;
+    bool guestSimMode_ = false;
+    bool guestSimLaunchAuthorized_ = false;
+    ULONGLONG guestSimLaunchAtMs_ = 0;
+    int guestSimStage_ = 0;
+    bool guestLoadoutDone_ = false;
+    bool guestStartFlowReq_ = false;
+    bool guestReopenEquipReq_ = false;
+    bool hostRallyRequested_ = false;
+    bool onTitleScreen_ = true;
+    bool dirty_ = true;
+    std::uint64_t lastRenderStateHash_ = 0;
+    HBITMAP bgCache_ = nullptr;
+    int bgCacheW_ = 0;
+    int bgCacheH_ = 0;
     std::wstring notice_;
+    std::wstring runtimeStatus_;
     std::vector<HitArea> hits_;
     int nextHitId_ = 0;
 

@@ -99,6 +99,20 @@ bool C2Observer::ReadNewBytes() {
 }
 
 void C2Observer::HandleLine(const std::string& line) {
+    // Track live Seori vs Yakumo/Ryu/Ayane identity from DINPUT8.log (for voice separation).
+    if (line.find("Seori prototype v1 request roster=3") != std::string::npos ||
+        line.find("Seori resource NewPlayer -> Seori_Player") != std::string::npos ||
+        line.find("seori=1") != std::string::npos) {
+        seoriActive_ = true;
+    } else if (line.find("Seori prototype v1 request roster=0") != std::string::npos ||
+               line.find("Seori prototype v1 request roster=1") != std::string::npos ||
+               line.find("Seori prototype v1 request roster=2") != std::string::npos ||
+               line.find("seori=0") != std::string::npos ||
+               line.find("player spawn begin id=1") != std::string::npos ||
+               line.find("player spawn begin id=2") != std::string::npos) {
+        seoriActive_ = false;
+    }
+
     struct Rule { const char* needle; const char* tag; C2ObservationKind kind; };
     static constexpr Rule rules[] = {
         {"Campaign title probe ", "title_probe", C2ObservationKind::TitleProbe},

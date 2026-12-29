@@ -104,6 +104,35 @@ public:
     std::string LocalId() const override { std::lock_guard<std::recursive_mutex> lock(mu_); return localId_; }
     std::string RoomCode() const override { std::lock_guard<std::recursive_mutex> lock(mu_); return roomCode_; }
     std::string TakeNotice() override;
+    bool InActiveRoom() const override {
+        std::lock_guard<std::recursive_mutex> lock(mu_);
+        return (state_ == State::Host || state_ == State::Guest) && lobby_.IsValid();
+    }
+    bool IsHost() const override {
+        std::lock_guard<std::recursive_mutex> lock(mu_);
+        return state_ == State::Host && lobby_.IsValid();
+    }
+    std::uint64_t HostSteamId() const override {
+        std::lock_guard<std::recursive_mutex> lock(mu_);
+        if (state_ == State::Host) return mySteamId_.ConvertToUint64();
+        if (state_ == State::Guest) return host_.ConvertToUint64();
+        return 0;
+    }
+    std::vector<std::uint64_t> PeerSteamIds() const override {
+        std::lock_guard<std::recursive_mutex> lock(mu_);
+        std::vector<std::uint64_t> peers;
+        if (!steamResolved_ || !mm_ || !flatGetLobbyMemberByIndex_ ||
+            (state_ != State::Host && state_ != State::Guest) || !lobby_.IsValid()) {
+            return peers;
+        }
+        const uint64_t self = mySteamId_.ConvertToUint64();
+        const int count = mm_->GetNumLobbyMembers(lobby_);
+        for (int i = 0; i < count; ++i) {
+            const uint64_t member = flatGetLobbyMemberByIndex_(mm_, lobby_.ConvertToUint64(), i);
+            if (member && member != self) peers.push_back(member);
+        }
+        return peers;
+    }
 
 private:
     enum class State { Idle, Creating, Joining, Host, Guest };
@@ -405,7 +434,8 @@ void SteamRoomBackend::LocalChooseCharacter(FlowDirector& flow, const std::strin
     std::lock_guard<std::recursive_mutex> lock(mu_);
     if (state_ != State::Host && state_ != State::Guest) return;
     bool ok = false;
-    if (flow.GetPhase() == Phase::StoryCharacterSelect) ok = flow.ConfirmStoryCharacter(localId_, characterId);
+    if (flow.GetPhase() == Phase::RoomWaiting) ok = flow.SetLobbyCharacter(localId_, characterId);
+    else if (flow.GetPhase() == Phase::StoryCharacterSelect) ok = flow.ConfirmStoryCharacter(localId_, characterId);
     else if (flow.GetPhase() == Phase::CharacterPreset) ok = flow.ChooseCharacter(localId_, characterId);
     else { Notify("当前阶段不能选择本局角色。"); return; }
     if (!ok) { Notify(flow.LastError()); return; }
@@ -467,7 +497,8 @@ bool SteamRoomBackend::PumpHost(FlowDirector& flow) {
             const std::string characterId = BeforeBar(choice);
             if (!characterId.empty()) {
                 bool ok = false;
-                if (flow.GetPhase() == Phase::StoryCharacterSelect) ok = flow.ConfirmStoryCharacter(m.id, characterId);
+                if (flow.GetPhase() == Phase::RoomWaiting) ok = flow.SetLobbyCharacter(m.id, characterId);
+                else if (flow.GetPhase() == Phase::StoryCharacterSelect) ok = flow.ConfirmStoryCharacter(m.id, characterId);
                 else if (flow.GetPhase() == Phase::CharacterPreset) ok = flow.ChooseCharacter(m.id, characterId);
                 if (ok) changed = true;
             }

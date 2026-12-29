@@ -38,6 +38,7 @@ public:
     C2ObservationKind LastKind() const { return lastKind_; }
     const std::string& LastLine() const { return lastLine_; }
     C2ObservedScreen LastScreen() const { return lastScreen_; }
+    bool IsSeoriActive() const { return seoriActive_; }
     // Every matching line is queued; call once after each Poll and handle all
     // of them. A Poll may read several lines at once (e.g. selector
     // confirmation followed by campaign picker visibility in the same batch).
@@ -61,6 +62,7 @@ private:
     bool started_ = false;
     bool missingLogged_ = false;
     bool limitLogged_ = false;
+    bool seoriActive_ = false;
 };
 
 } // namespace ng4coop

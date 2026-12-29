@@ -1,0 +1,22 @@
+{
+  "spec": "ng4mm-mod/1",
+  "id": "ng4-coop-unified-0-9-9",
+  "name": "NG4 Co-op Unified (0.9.9 M1 · 机关门禁黑板信号 + 关卡进度同步 + 防穿门卡墙保护)",
+  "version": "0.9.9",
+  "author": "NG4 Co-op project",
+  "kind": "ng4-steam-coop",
+  "description": "统一主线 0.9.9（M1 · 协议 v7）：1) 钩入 BlackboardManager::SendSignal（0xA1D960，覆盖门/开关/升降机/交互点/战区门禁等 244 处调用），可靠双向广播并回放非战斗世界信号，带 thread_local 防回环与 80ms 去重；2) 读取并同步 ProgressCounter（0xC0A3F0/0xC0A390/0x9A04D0）关卡进度节点至 StageSyncPacket (80B)，客机在同一 missionId 下单向追赶房主进度；3) 增加 P2 防穿门/卡墙保护：距离 >2.5m 且持续 400ms 无法缩短 0.5m 时瞬移绕过未开障碍物；4) 移除未用常量警告。",
+  "tags": ["联机", "统一主线", "P2P", "存档保护", "实时换装", "原版适配"],
+  "sortOrder": 50,
+  "gameBuild": "22187166",
+  "dependencies": [],
+  "modules": [
+    {
+      "id": "winmm-coop-unified",
+      "type": "native-proxy",
+      "description": "统一主线受管 WINMM 入口：完整 39 导出转发，内建猩红风 Insert 面板、Steam 房、P2P 同步、存档保护、实时换装配装同步与纯原版适配。",
+      "targetPath": "WINMM.dll",
+      "sourcePath": "modules/winmm-coop-unified/payload/WINMM.dll"
+    }
+  ]
+}
